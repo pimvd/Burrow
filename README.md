@@ -144,7 +144,13 @@ link that carries the whole playlist in itself — no server is involved. Only
 YouTube (`yt`) and Apple Music (`am`) items can travel; files from the device stay
 behind. The tile editor shares one, and opening one goes through the parental gate
 to `PlaylistLinkImportView`, which adds nothing until the parent picks a profile and
-confirms. The free limits apply as they do everywhere else.
+confirms. Several playlists can travel together as
+`burrow://playlists?playlist=<query>&playlist=<query>`, each value one playlist
+link's query escaped once more: the website's playlist pages let a parent tick
+several and add them in one go, and the import screen lists them with a switch
+each and adds one tile per playlist. The free limits apply as they do everywhere
+else; when the tiles run out part way, the ones that fit are added and the
+parent is told why the rest is not.
 
 **Deleting is reversible for 14 days.** `TrashService` soft-deletes tiles and
 purges expired ones on launch, taking their media files, their usage rows and

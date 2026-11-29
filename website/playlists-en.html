@@ -24,11 +24,19 @@
     table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-variant-numeric: tabular-nums; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4e4e4; vertical-align: middle; }
     th { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: #666; font-weight: 600; }
-    td:nth-child(2), th:nth-child(2) { text-align: right; }
-    td:nth-child(3) { white-space: nowrap; }
+    .count { text-align: right; }
+    td.ages { white-space: nowrap; }
     .sub { display: block; color: #666; font-size: 0.8em; }
-    td:last-child, th:last-child { text-align: right; }
-    td:first-child a { font-weight: 600; text-decoration: none; }
+    .action { text-align: right; }
+    .name a { font-weight: 600; text-decoration: none; }
+    .pick, .js-only, .bulk { display: none; }
+    .js .pick { display: table-cell; width: 28px; padding-right: 0; }
+    .js .js-only { display: block; }
+    .pick input { width: 22px; height: 22px; margin: 0; accent-color: #67879f; vertical-align: middle; }
+    .js .bulk:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.94); border-top: 1px solid #ddd; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .bulk a.add { display: inline-flex; align-items: center; text-align: center; }
+    .bulk .badge { flex: none; min-width: 1.4em; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #fff; color: #4c6a80; font-size: 0.9em; text-align: center; }
+    body.picking { padding-bottom: 80px; }
     ol { color: #444; }
     .note { color: #666; font-size: 0.9em; }
     .art { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
@@ -37,8 +45,8 @@
     p.store a { display: inline-block; line-height: 0; }
     p.store img { height: 44px; width: auto; }
     @media (max-width: 520px) {
-      th:nth-child(2), td:nth-child(2) { display: none; }
-      td:nth-child(3) { white-space: normal; }
+      .count { display: none; }
+      td.ages { white-space: normal; }
       th, td { padding: 8px 4px; }
       a.add.small { padding: 4px 10px; }
       .name { gap: 8px; }
@@ -50,8 +58,42 @@
       a.add { background: #92adc4; color: #111; }
       a.lang { border-color: #92adc4; color: #92adc4; }
       a.lang[aria-current] { background: #92adc4; color: #111; }
+      .pick input { accent-color: #92adc4; }
+      .js .bulk:not([hidden]) { background: rgba(17, 17, 17, 0.94); border-color: #333; }
+      .bulk .badge { background: #111; color: #92adc4; }
     }
   </style>
+  <script>
+    document.documentElement.classList.add("js");
+    addEventListener("DOMContentLoaded", function () {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("input[name=pick]"));
+      var all = document.getElementById("pick-all");
+      var bar = document.querySelector(".bulk");
+      var button = document.getElementById("add-selected");
+      var badge = button.querySelector(".badge");
+      function update() {
+        var picked = boxes.filter(function (box) { return box.checked; });
+        all.checked = picked.length === boxes.length;
+        all.indeterminate = picked.length > 0 && !all.checked;
+        bar.hidden = picked.length === 0;
+        document.body.classList.toggle("picking", picked.length > 0);
+        badge.textContent = picked.length;
+        button.href = picked.length === 1
+          ? "burrow://playlist?" + picked[0].value
+          : "burrow://playlists?" + picked.map(function (box) {
+              return "playlist=" + encodeURIComponent(box.value);
+            }).join("&");
+      }
+      boxes.forEach(function (box) { box.addEventListener("change", update); });
+      all.addEventListener("change", function () {
+        boxes.forEach(function (box) { box.checked = all.checked; });
+        update();
+      });
+      // The browser may bring ticks back when the page is opened again.
+      addEventListener("pageshow", update);
+      update();
+    });
+  </script>
 </head>
 <body>
   <h1>Burrow — Playlists</h1>
@@ -66,6 +108,7 @@
   </nav>
 
   <p>Ready-made playlists for Burrow, in English. Open this page on the iPhone or iPad that has Burrow and tap <em>Add</em>. Burrow asks for the grown-up's year of birth, shows you the playlist, and adds it as a tile, with its own picture, only once you choose one or more profiles and tap <em>Add tile</em>.</p>
+  <p class="js-only">To add several playlists in one go, tick them in the table and tap <em>Add selected to Burrow</em>. Burrow lists them all and adds them with <em>Add tiles</em>.</p>
 
   <p class="store"><a href="https://apps.apple.com/app/id6837952478"><picture>
     <source srcset="badges/app-store-en-us-white.svg" media="(prefers-color-scheme: dark)">
@@ -74,47 +117,55 @@
 
   <table>
     <thead>
-      <tr><th>Playlist</th><th>Items</th><th>Ages</th><th></th></tr>
+      <tr><th class="pick"><input type="checkbox" id="pick-all" aria-label="Select all" title="Select all"></th><th>Playlist</th><th class="count">Items</th><th>Ages</th><th></th></tr>
     </thead>
     <tbody>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Peppa%20Pig&amp;type=video&amp;icon=music.note&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FDdz0PwWUl9w%2Fhq720.jpg&amp;item=yt:Ddz0PwWUl9w:It%27s%20Peppa%20Pig&amp;item=yt:vJj3Ch79tNs:Bing%20Bong%20Zoo&amp;item=yt:NfyHwt84ouI:Peppa%20and%20Friends&amp;item=yt:n7Bb3q8arsY:Class%20of%20Madame%20Gazelle&amp;item=yt:js6sZ8uQGI4:Festival%20Fun&amp;item=yt:HA5N5NuyJ64:Traffic&amp;item=yt:hy2rA7NnEq4:Lullaby&amp;item=yt:vyo943xvysE:Time%20for%20Bed" aria-label="Peppa Pig"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/Ddz0PwWUl9w/hq720.jpg" alt="" loading="lazy" style="background:#bd8773"><span><a href="#peppa-pig">Peppa Pig</a><span class="sub">Video tile</span></span></div></td>
-        <td>8</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=Peppa%20Pig&amp;type=video&amp;icon=music.note&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FDdz0PwWUl9w%2Fhq720.jpg&amp;item=yt:Ddz0PwWUl9w:It%27s%20Peppa%20Pig&amp;item=yt:vJj3Ch79tNs:Bing%20Bong%20Zoo&amp;item=yt:NfyHwt84ouI:Peppa%20and%20Friends&amp;item=yt:n7Bb3q8arsY:Class%20of%20Madame%20Gazelle&amp;item=yt:js6sZ8uQGI4:Festival%20Fun&amp;item=yt:HA5N5NuyJ64:Traffic&amp;item=yt:hy2rA7NnEq4:Lullaby&amp;item=yt:vyo943xvysE:Time%20for%20Bed">Add</a></td>
+        <td class="count">8</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Peppa%20Pig&amp;type=video&amp;icon=music.note&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FDdz0PwWUl9w%2Fhq720.jpg&amp;item=yt:Ddz0PwWUl9w:It%27s%20Peppa%20Pig&amp;item=yt:vJj3Ch79tNs:Bing%20Bong%20Zoo&amp;item=yt:NfyHwt84ouI:Peppa%20and%20Friends&amp;item=yt:n7Bb3q8arsY:Class%20of%20Madame%20Gazelle&amp;item=yt:js6sZ8uQGI4:Festival%20Fun&amp;item=yt:HA5N5NuyJ64:Traffic&amp;item=yt:hy2rA7NnEq4:Lullaby&amp;item=yt:vyo943xvysE:Time%20for%20Bed">Add</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Bluey&amp;type=video&amp;icon=dog.fill&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FJXOTmWl5t3A%2Fhq720.jpg&amp;item=yt:JXOTmWl5t3A:Bluey%20Theme%20Song&amp;item=yt:AKDyau3hadE:Keepy%20Uppy&amp;item=yt:uxkzq6MmrLg:Dance%20Mode&amp;item=yt:EspjGsFA1kE:Burger%20Dog&amp;item=yt:zeZAtpelckU:Chattermax&amp;item=yt:otK1-Is4Xkc:Cat%20Squad&amp;item=yt:jl7GToe_1aU:Here%20Come%20the%20Grannies&amp;item=yt:guGJu-3vSwY:Cricket" aria-label="Bluey"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/JXOTmWl5t3A/hq720.jpg" alt="" loading="lazy" style="background:#78828e"><span><a href="#bluey">Bluey</a><span class="sub">Video tile</span></span></div></td>
-        <td>8</td>
-        <td>2–8</td>
-        <td><a class="add small" href="burrow://playlist?name=Bluey&amp;type=video&amp;icon=dog.fill&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FJXOTmWl5t3A%2Fhq720.jpg&amp;item=yt:JXOTmWl5t3A:Bluey%20Theme%20Song&amp;item=yt:AKDyau3hadE:Keepy%20Uppy&amp;item=yt:uxkzq6MmrLg:Dance%20Mode&amp;item=yt:EspjGsFA1kE:Burger%20Dog&amp;item=yt:zeZAtpelckU:Chattermax&amp;item=yt:otK1-Is4Xkc:Cat%20Squad&amp;item=yt:jl7GToe_1aU:Here%20Come%20the%20Grannies&amp;item=yt:guGJu-3vSwY:Cricket">Add</a></td>
+        <td class="count">8</td>
+        <td class="ages">2–8</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Bluey&amp;type=video&amp;icon=dog.fill&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FJXOTmWl5t3A%2Fhq720.jpg&amp;item=yt:JXOTmWl5t3A:Bluey%20Theme%20Song&amp;item=yt:AKDyau3hadE:Keepy%20Uppy&amp;item=yt:uxkzq6MmrLg:Dance%20Mode&amp;item=yt:EspjGsFA1kE:Burger%20Dog&amp;item=yt:zeZAtpelckU:Chattermax&amp;item=yt:otK1-Is4Xkc:Cat%20Squad&amp;item=yt:jl7GToe_1aU:Here%20Come%20the%20Grannies&amp;item=yt:guGJu-3vSwY:Cricket">Add</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Hey%20Duggee&amp;type=video&amp;icon=star.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FW6JE8E_GS6s%2Fhq720.jpg&amp;item=yt:W6JE8E_GS6s:The%20Stick%20Song&amp;item=yt:PjuXQXrrC50:The%20Enid%20Song&amp;item=yt:cMCrQLMCuO8:The%20Badges%20Song&amp;item=yt:6YCbHgLwCas:The%20Singing%20Badge&amp;item=yt:-rNKzzPulyM:The%20Welcome%20Badge&amp;item=yt:f1w7D6Edex4:Squirrel%20Club&amp;item=yt:oStaJTHgHMU:The%20Tooth%20Brushing%20Song&amp;item=yt:-wHNmbMZcf8:Duggee%27s%20Bedtime%20Song" aria-label="Hey Duggee"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/W6JE8E_GS6s/hq720.jpg" alt="" loading="lazy" style="background:#bfaf87"><span><a href="#hey-duggee">Hey Duggee</a><span class="sub">Video tile</span></span></div></td>
-        <td>8</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=Hey%20Duggee&amp;type=video&amp;icon=star.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FW6JE8E_GS6s%2Fhq720.jpg&amp;item=yt:W6JE8E_GS6s:The%20Stick%20Song&amp;item=yt:PjuXQXrrC50:The%20Enid%20Song&amp;item=yt:cMCrQLMCuO8:The%20Badges%20Song&amp;item=yt:6YCbHgLwCas:The%20Singing%20Badge&amp;item=yt:-rNKzzPulyM:The%20Welcome%20Badge&amp;item=yt:f1w7D6Edex4:Squirrel%20Club&amp;item=yt:oStaJTHgHMU:The%20Tooth%20Brushing%20Song&amp;item=yt:-wHNmbMZcf8:Duggee%27s%20Bedtime%20Song">Add</a></td>
+        <td class="count">8</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Hey%20Duggee&amp;type=video&amp;icon=star.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FW6JE8E_GS6s%2Fhq720.jpg&amp;item=yt:W6JE8E_GS6s:The%20Stick%20Song&amp;item=yt:PjuXQXrrC50:The%20Enid%20Song&amp;item=yt:cMCrQLMCuO8:The%20Badges%20Song&amp;item=yt:6YCbHgLwCas:The%20Singing%20Badge&amp;item=yt:-rNKzzPulyM:The%20Welcome%20Badge&amp;item=yt:f1w7D6Edex4:Squirrel%20Club&amp;item=yt:oStaJTHgHMU:The%20Tooth%20Brushing%20Song&amp;item=yt:-wHNmbMZcf8:Duggee%27s%20Bedtime%20Song">Add</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=The%20Wiggles&amp;type=video&amp;icon=car.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FWdVeON97jxw%2Fhq720.jpg&amp;item=yt:WdVeON97jxw:Fruit%20Salad&amp;item=yt:GvHgU5k47ig:Hot%20Potato&amp;item=yt:2CD5KiaFXPY:Big%20Red%20Car&amp;item=yt:lJ0-90SgZGU:Wake%20Up%20Jeff%21&amp;item=yt:UlX1IdvMYe4:Skidamarink&amp;item=yt:NmsMcVdQCn8:Rock-a-Bye%20Your%20Bear&amp;item=yt:RPJyksECPUU:Twinkle%2C%20Twinkle%2C%20Little%20Star" aria-label="The Wiggles"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/WdVeON97jxw/hq720.jpg" alt="" loading="lazy" style="background:#7b9679"><span><a href="#the-wiggles">The Wiggles</a><span class="sub">Video tile</span></span></div></td>
-        <td>7</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=The%20Wiggles&amp;type=video&amp;icon=car.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FWdVeON97jxw%2Fhq720.jpg&amp;item=yt:WdVeON97jxw:Fruit%20Salad&amp;item=yt:GvHgU5k47ig:Hot%20Potato&amp;item=yt:2CD5KiaFXPY:Big%20Red%20Car&amp;item=yt:lJ0-90SgZGU:Wake%20Up%20Jeff%21&amp;item=yt:UlX1IdvMYe4:Skidamarink&amp;item=yt:NmsMcVdQCn8:Rock-a-Bye%20Your%20Bear&amp;item=yt:RPJyksECPUU:Twinkle%2C%20Twinkle%2C%20Little%20Star">Add</a></td>
+        <td class="count">7</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=The%20Wiggles&amp;type=video&amp;icon=car.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FWdVeON97jxw%2Fhq720.jpg&amp;item=yt:WdVeON97jxw:Fruit%20Salad&amp;item=yt:GvHgU5k47ig:Hot%20Potato&amp;item=yt:2CD5KiaFXPY:Big%20Red%20Car&amp;item=yt:lJ0-90SgZGU:Wake%20Up%20Jeff%21&amp;item=yt:UlX1IdvMYe4:Skidamarink&amp;item=yt:NmsMcVdQCn8:Rock-a-Bye%20Your%20Bear&amp;item=yt:RPJyksECPUU:Twinkle%2C%20Twinkle%2C%20Little%20Star">Add</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Sesame%20Street&amp;type=video&amp;icon=heart.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Ff9e2vZCZzrU%2Fhq720.jpg&amp;item=yt:h83AEMWKuhM:Hello%20Song&amp;item=yt:f9e2vZCZzrU:Elmo%27s%20Song&amp;item=yt:783EsrHchXA:The%20Alphabet%20Song&amp;item=yt:Ye8mB6VsUHw:C%20is%20for%20Cookie&amp;item=yt:Mh85R-S-dh8:Rubber%20Duckie&amp;item=yt:Cmm8VnPaspM:Natasha%27s%20Lullaby&amp;item=yt:3LXSI-_q5ck:Baby%20Band%20Bedtime%20Songs" aria-label="Sesame Street"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/f9e2vZCZzrU/hq720.jpg" alt="" loading="lazy" style="background:#988caf"><span><a href="#sesame-street">Sesame Street</a><span class="sub">Video tile</span></span></div></td>
-        <td>7</td>
-        <td>2–6</td>
-        <td><a class="add small" href="burrow://playlist?name=Sesame%20Street&amp;type=video&amp;icon=heart.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Ff9e2vZCZzrU%2Fhq720.jpg&amp;item=yt:h83AEMWKuhM:Hello%20Song&amp;item=yt:f9e2vZCZzrU:Elmo%27s%20Song&amp;item=yt:783EsrHchXA:The%20Alphabet%20Song&amp;item=yt:Ye8mB6VsUHw:C%20is%20for%20Cookie&amp;item=yt:Mh85R-S-dh8:Rubber%20Duckie&amp;item=yt:Cmm8VnPaspM:Natasha%27s%20Lullaby&amp;item=yt:3LXSI-_q5ck:Baby%20Band%20Bedtime%20Songs">Add</a></td>
+        <td class="count">7</td>
+        <td class="ages">2–6</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Sesame%20Street&amp;type=video&amp;icon=heart.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Ff9e2vZCZzrU%2Fhq720.jpg&amp;item=yt:h83AEMWKuhM:Hello%20Song&amp;item=yt:f9e2vZCZzrU:Elmo%27s%20Song&amp;item=yt:783EsrHchXA:The%20Alphabet%20Song&amp;item=yt:Ye8mB6VsUHw:C%20is%20for%20Cookie&amp;item=yt:Mh85R-S-dh8:Rubber%20Duckie&amp;item=yt:Cmm8VnPaspM:Natasha%27s%20Lullaby&amp;item=yt:3LXSI-_q5ck:Baby%20Band%20Bedtime%20Songs">Add</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Bedtime%20songs&amp;type=video&amp;icon=moon.stars.fill&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FOKbpLQp509Y%2Fhq720.jpg&amp;item=yt:yCjJyiqpAuU:Twinkle%20Twinkle%20Little%20Star&amp;item=yt:LFrKYjrIDs8:Rain%20Rain%20Go%20Away&amp;item=yt:tbbKjDjMDok:Little%20Snowflake&amp;item=yt:ij_eHTvhIlE:Beddy-Bye%20Butterfly&amp;item=yt:f_raDpgx_3M:Hush%20Little%20Baby&amp;item=yt:OKbpLQp509Y:Sweet%20Dreams" aria-label="Bedtime songs"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/OKbpLQp509Y/hq720.jpg" alt="" loading="lazy" style="background:#67879f"><span><a href="#bedtime-songs">Bedtime songs</a><span class="sub">Video tile</span></span></div></td>
-        <td>6</td>
-        <td>1–4</td>
-        <td><a class="add small" href="burrow://playlist?name=Bedtime%20songs&amp;type=video&amp;icon=moon.stars.fill&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FOKbpLQp509Y%2Fhq720.jpg&amp;item=yt:yCjJyiqpAuU:Twinkle%20Twinkle%20Little%20Star&amp;item=yt:LFrKYjrIDs8:Rain%20Rain%20Go%20Away&amp;item=yt:tbbKjDjMDok:Little%20Snowflake&amp;item=yt:ij_eHTvhIlE:Beddy-Bye%20Butterfly&amp;item=yt:f_raDpgx_3M:Hush%20Little%20Baby&amp;item=yt:OKbpLQp509Y:Sweet%20Dreams">Add</a></td>
+        <td class="count">6</td>
+        <td class="ages">1–4</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Bedtime%20songs&amp;type=video&amp;icon=moon.stars.fill&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FOKbpLQp509Y%2Fhq720.jpg&amp;item=yt:yCjJyiqpAuU:Twinkle%20Twinkle%20Little%20Star&amp;item=yt:LFrKYjrIDs8:Rain%20Rain%20Go%20Away&amp;item=yt:tbbKjDjMDok:Little%20Snowflake&amp;item=yt:ij_eHTvhIlE:Beddy-Bye%20Butterfly&amp;item=yt:f_raDpgx_3M:Hush%20Little%20Baby&amp;item=yt:OKbpLQp509Y:Sweet%20Dreams">Add</a></td>
       </tr>
     </tbody>
   </table>
+
+  <div class="bulk" hidden><a class="add" id="add-selected" href="#">Add selected to Burrow<span class="badge"></span></a></div>
 
   <p class="note">The free version adds the first three items of a playlist; the unlock adds them all. Everything plays from YouTube, so it needs an internet connection and keeps working only for as long as YouTube allows it. The ages are a rough guide.</p>
 

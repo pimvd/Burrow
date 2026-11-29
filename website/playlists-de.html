@@ -24,11 +24,19 @@
     table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-variant-numeric: tabular-nums; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4e4e4; vertical-align: middle; }
     th { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: #666; font-weight: 600; }
-    td:nth-child(2), th:nth-child(2) { text-align: right; }
-    td:nth-child(3) { white-space: nowrap; }
+    .count { text-align: right; }
+    td.ages { white-space: nowrap; }
     .sub { display: block; color: #666; font-size: 0.8em; }
-    td:last-child, th:last-child { text-align: right; }
-    td:first-child a { font-weight: 600; text-decoration: none; }
+    .action { text-align: right; }
+    .name a { font-weight: 600; text-decoration: none; }
+    .pick, .js-only, .bulk { display: none; }
+    .js .pick { display: table-cell; width: 28px; padding-right: 0; }
+    .js .js-only { display: block; }
+    .pick input { width: 22px; height: 22px; margin: 0; accent-color: #67879f; vertical-align: middle; }
+    .js .bulk:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.94); border-top: 1px solid #ddd; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .bulk a.add { display: inline-flex; align-items: center; text-align: center; }
+    .bulk .badge { flex: none; min-width: 1.4em; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #fff; color: #4c6a80; font-size: 0.9em; text-align: center; }
+    body.picking { padding-bottom: 80px; }
     ol { color: #444; }
     .note { color: #666; font-size: 0.9em; }
     .art { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
@@ -37,8 +45,8 @@
     p.store a { display: inline-block; line-height: 0; }
     p.store img { height: 44px; width: auto; }
     @media (max-width: 520px) {
-      th:nth-child(2), td:nth-child(2) { display: none; }
-      td:nth-child(3) { white-space: normal; }
+      .count { display: none; }
+      td.ages { white-space: normal; }
       th, td { padding: 8px 4px; }
       a.add.small { padding: 4px 10px; }
       .name { gap: 8px; }
@@ -50,8 +58,42 @@
       a.add { background: #92adc4; color: #111; }
       a.lang { border-color: #92adc4; color: #92adc4; }
       a.lang[aria-current] { background: #92adc4; color: #111; }
+      .pick input { accent-color: #92adc4; }
+      .js .bulk:not([hidden]) { background: rgba(17, 17, 17, 0.94); border-color: #333; }
+      .bulk .badge { background: #111; color: #92adc4; }
     }
   </style>
+  <script>
+    document.documentElement.classList.add("js");
+    addEventListener("DOMContentLoaded", function () {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("input[name=pick]"));
+      var all = document.getElementById("pick-all");
+      var bar = document.querySelector(".bulk");
+      var button = document.getElementById("add-selected");
+      var badge = button.querySelector(".badge");
+      function update() {
+        var picked = boxes.filter(function (box) { return box.checked; });
+        all.checked = picked.length === boxes.length;
+        all.indeterminate = picked.length > 0 && !all.checked;
+        bar.hidden = picked.length === 0;
+        document.body.classList.toggle("picking", picked.length > 0);
+        badge.textContent = picked.length;
+        button.href = picked.length === 1
+          ? "burrow://playlist?" + picked[0].value
+          : "burrow://playlists?" + picked.map(function (box) {
+              return "playlist=" + encodeURIComponent(box.value);
+            }).join("&");
+      }
+      boxes.forEach(function (box) { box.addEventListener("change", update); });
+      all.addEventListener("change", function () {
+        boxes.forEach(function (box) { box.checked = all.checked; });
+        update();
+      });
+      // The browser may bring ticks back when the page is opened again.
+      addEventListener("pageshow", update);
+      update();
+    });
+  </script>
 </head>
 <body>
   <h1>Burrow — Playlists</h1>
@@ -66,6 +108,7 @@
   </nav>
 
   <p>Fertige Playlists für Burrow, auf Deutsch. Öffne diese Seite auf dem iPhone oder iPad mit Burrow und tippe auf <em>Hinzufügen</em>. Burrow fragt nach dem Geburtsjahr eines Erwachsenen, zeigt dir die Playlist und fügt sie erst als Kachel mit eigenem Bild hinzu, wenn du ein oder mehrere Profile wählst und auf <em>Kachel hinzufügen</em> tippst.</p>
+  <p class="js-only">Um mehrere Playlists auf einmal hinzuzufügen, hake sie in der Tabelle an und tippe auf <em>Auswahl zu Burrow hinzufügen</em>. Burrow zeigt sie alle und fügt sie mit <em>Kacheln hinzufügen</em> hinzu.</p>
 
   <p class="store"><a href="https://apps.apple.com/app/id6837952478"><picture>
     <source srcset="badges/app-store-de-de-white.svg" media="(prefers-color-scheme: dark)">
@@ -74,53 +117,62 @@
 
   <table>
     <thead>
-      <tr><th>Playlist</th><th>Titel</th><th>Alter</th><th></th></tr>
+      <tr><th class="pick"><input type="checkbox" id="pick-all" aria-label="Alle auswählen" title="Alle auswählen"></th><th>Playlist</th><th class="count">Titel</th><th>Alter</th><th></th></tr>
     </thead>
     <tbody>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Rolf%20Zuckowski&amp;type=video&amp;icon=music.note&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FXaKPbXXbtWY%2Fhq720.jpg&amp;item=yt:XaKPbXXbtWY:Wie%20sch%C3%B6n%2C%20dass%20du%20geboren%20bist&amp;item=yt:WJ0uJo5kJ04:Die%20Jahresuhr&amp;item=yt:F56pJMKVHPg:Guten%20Morgen%2C%20liebe%20Sonne&amp;item=yt:JwVuIKssSVY:Immer%20wieder%20kommt%20ein%20neuer%20Fr%C3%BChling&amp;item=yt:0Hhlk6QfzSk:Stups%2C%20der%20kleine%20Osterhase&amp;item=yt:uwFzOvCTWAk:Ich%20schaff%20das%20schon%21&amp;item=yt:9RMjtCutjC4:Winterkinder&amp;item=yt:IFZqDcFU4Ow:In%20der%20Weihnachtsb%C3%A4ckerei" aria-label="Rolf Zuckowski"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/XaKPbXXbtWY/hq720.jpg" alt="" loading="lazy" style="background:#67879f"><span><a href="#rolf-zuckowski">Rolf Zuckowski</a><span class="sub">Videokachel</span></span></div></td>
-        <td>8</td>
-        <td>Jedes Alter</td>
-        <td><a class="add small" href="burrow://playlist?name=Rolf%20Zuckowski&amp;type=video&amp;icon=music.note&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FXaKPbXXbtWY%2Fhq720.jpg&amp;item=yt:XaKPbXXbtWY:Wie%20sch%C3%B6n%2C%20dass%20du%20geboren%20bist&amp;item=yt:WJ0uJo5kJ04:Die%20Jahresuhr&amp;item=yt:F56pJMKVHPg:Guten%20Morgen%2C%20liebe%20Sonne&amp;item=yt:JwVuIKssSVY:Immer%20wieder%20kommt%20ein%20neuer%20Fr%C3%BChling&amp;item=yt:0Hhlk6QfzSk:Stups%2C%20der%20kleine%20Osterhase&amp;item=yt:uwFzOvCTWAk:Ich%20schaff%20das%20schon%21&amp;item=yt:9RMjtCutjC4:Winterkinder&amp;item=yt:IFZqDcFU4Ow:In%20der%20Weihnachtsb%C3%A4ckerei">Hinzufügen</a></td>
+        <td class="count">8</td>
+        <td class="ages">Jedes Alter</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Rolf%20Zuckowski&amp;type=video&amp;icon=music.note&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FXaKPbXXbtWY%2Fhq720.jpg&amp;item=yt:XaKPbXXbtWY:Wie%20sch%C3%B6n%2C%20dass%20du%20geboren%20bist&amp;item=yt:WJ0uJo5kJ04:Die%20Jahresuhr&amp;item=yt:F56pJMKVHPg:Guten%20Morgen%2C%20liebe%20Sonne&amp;item=yt:JwVuIKssSVY:Immer%20wieder%20kommt%20ein%20neuer%20Fr%C3%BChling&amp;item=yt:0Hhlk6QfzSk:Stups%2C%20der%20kleine%20Osterhase&amp;item=yt:uwFzOvCTWAk:Ich%20schaff%20das%20schon%21&amp;item=yt:9RMjtCutjC4:Winterkinder&amp;item=yt:IFZqDcFU4Ow:In%20der%20Weihnachtsb%C3%A4ckerei">Hinzufügen</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Sandm%C3%A4nnchen&amp;type=video&amp;icon=moon.stars.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fgt_jbFGz8YM%2Fhq720.jpg&amp;item=yt:gt_jbFGz8YM:Mimi%20Sandm%C3%A4dchen-Lied&amp;item=yt:4kURvhfja8U:Meine%20Schmusedecke&amp;item=yt:aaOuMpI6BV8:Kitzelkanon&amp;item=yt:6mL0Vw1_TkA:An%20den%20B%C3%A4umen%20kann%20man%20sehen&amp;item=yt:348S1BdxgE0:Tier-ABC&amp;item=yt:UACyA-doYUw:Lokf%C3%BChrerlied&amp;item=yt:VKP9peIUYjA:Der%20Eierbecher&amp;item=yt:VMonBnu_64g:Rabe%20Socke%20%E2%80%93%20Oh%2C%20es%20riecht%20gut" aria-label="Sandmännchen"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/gt_jbFGz8YM/hq720.jpg" alt="" loading="lazy" style="background:#988caf"><span><a href="#sandm-nnchen">Sandmännchen</a><span class="sub">Videokachel</span></span></div></td>
-        <td>8</td>
-        <td>2–6</td>
-        <td><a class="add small" href="burrow://playlist?name=Sandm%C3%A4nnchen&amp;type=video&amp;icon=moon.stars.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fgt_jbFGz8YM%2Fhq720.jpg&amp;item=yt:gt_jbFGz8YM:Mimi%20Sandm%C3%A4dchen-Lied&amp;item=yt:4kURvhfja8U:Meine%20Schmusedecke&amp;item=yt:aaOuMpI6BV8:Kitzelkanon&amp;item=yt:6mL0Vw1_TkA:An%20den%20B%C3%A4umen%20kann%20man%20sehen&amp;item=yt:348S1BdxgE0:Tier-ABC&amp;item=yt:UACyA-doYUw:Lokf%C3%BChrerlied&amp;item=yt:VKP9peIUYjA:Der%20Eierbecher&amp;item=yt:VMonBnu_64g:Rabe%20Socke%20%E2%80%93%20Oh%2C%20es%20riecht%20gut">Hinzufügen</a></td>
+        <td class="count">8</td>
+        <td class="ages">2–6</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Sandm%C3%A4nnchen&amp;type=video&amp;icon=moon.stars.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fgt_jbFGz8YM%2Fhq720.jpg&amp;item=yt:gt_jbFGz8YM:Mimi%20Sandm%C3%A4dchen-Lied&amp;item=yt:4kURvhfja8U:Meine%20Schmusedecke&amp;item=yt:aaOuMpI6BV8:Kitzelkanon&amp;item=yt:6mL0Vw1_TkA:An%20den%20B%C3%A4umen%20kann%20man%20sehen&amp;item=yt:348S1BdxgE0:Tier-ABC&amp;item=yt:UACyA-doYUw:Lokf%C3%BChrerlied&amp;item=yt:VKP9peIUYjA:Der%20Eierbecher&amp;item=yt:VMonBnu_64g:Rabe%20Socke%20%E2%80%93%20Oh%2C%20es%20riecht%20gut">Hinzufügen</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Maus%20%26%20Elefant&amp;type=video&amp;icon=play.rectangle.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FgpiPIJ7oZ1E%2Fhq720.jpg&amp;item=yt:gpiPIJ7oZ1E:Ich%20frag%20die%20Maus&amp;item=yt:ZM-MGRHgdc8:Wei%C3%9Ft%20du%2C%20wie%20der%20Sommer%20riecht%3F&amp;item=yt:vdgaDID8C9Q:Nulli%20und%20Priesemut%20%E2%80%93%20Freundschaftslied&amp;item=yt:D4noeU4gFTg:Wundersch%C3%B6ner%20Tag&amp;item=yt:HxZ93RsSD8I:Freundschaft%20ist%20f%C3%BCrs%20Leben%20da&amp;item=yt:8qECvufuwmg:Hasenohren&amp;item=yt:63v0QVu92EY:Die%20Vogelhochzeit&amp;item=yt:YKT4hsLKIIQ:Musik%20machen%20mit%20Gl%C3%A4sern" aria-label="Maus &amp; Elefant"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/gpiPIJ7oZ1E/hq720.jpg" alt="" loading="lazy" style="background:#bd8773"><span><a href="#maus-elefant">Maus &amp; Elefant</a><span class="sub">Videokachel</span></span></div></td>
-        <td>8</td>
-        <td>3–8</td>
-        <td><a class="add small" href="burrow://playlist?name=Maus%20%26%20Elefant&amp;type=video&amp;icon=play.rectangle.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FgpiPIJ7oZ1E%2Fhq720.jpg&amp;item=yt:gpiPIJ7oZ1E:Ich%20frag%20die%20Maus&amp;item=yt:ZM-MGRHgdc8:Wei%C3%9Ft%20du%2C%20wie%20der%20Sommer%20riecht%3F&amp;item=yt:vdgaDID8C9Q:Nulli%20und%20Priesemut%20%E2%80%93%20Freundschaftslied&amp;item=yt:D4noeU4gFTg:Wundersch%C3%B6ner%20Tag&amp;item=yt:HxZ93RsSD8I:Freundschaft%20ist%20f%C3%BCrs%20Leben%20da&amp;item=yt:8qECvufuwmg:Hasenohren&amp;item=yt:63v0QVu92EY:Die%20Vogelhochzeit&amp;item=yt:YKT4hsLKIIQ:Musik%20machen%20mit%20Gl%C3%A4sern">Hinzufügen</a></td>
+        <td class="count">8</td>
+        <td class="ages">3–8</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Maus%20%26%20Elefant&amp;type=video&amp;icon=play.rectangle.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FgpiPIJ7oZ1E%2Fhq720.jpg&amp;item=yt:gpiPIJ7oZ1E:Ich%20frag%20die%20Maus&amp;item=yt:ZM-MGRHgdc8:Wei%C3%9Ft%20du%2C%20wie%20der%20Sommer%20riecht%3F&amp;item=yt:vdgaDID8C9Q:Nulli%20und%20Priesemut%20%E2%80%93%20Freundschaftslied&amp;item=yt:D4noeU4gFTg:Wundersch%C3%B6ner%20Tag&amp;item=yt:HxZ93RsSD8I:Freundschaft%20ist%20f%C3%BCrs%20Leben%20da&amp;item=yt:8qECvufuwmg:Hasenohren&amp;item=yt:63v0QVu92EY:Die%20Vogelhochzeit&amp;item=yt:YKT4hsLKIIQ:Musik%20machen%20mit%20Gl%C3%A4sern">Hinzufügen</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Kinderlieder&amp;type=video&amp;icon=figure.dance&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FNThaerOW5aI%2Fhq720.jpg&amp;item=yt:VgfBPDxFdm4:Hallo%2C%20hallo%2C%20sch%C3%B6n%2C%20dass%20du%20da%20bist&amp;item=yt:NThaerOW5aI:Alle%20meine%20Entchen&amp;item=yt:IzUFJ9VnkE8:H%C3%A4nschen%20klein&amp;item=yt:TN6b_eh2I84:H%C3%A4schen%20in%20der%20Grube&amp;item=yt:i6QjhRGBNz0:Kommt%20ein%20Vogel%20geflogen&amp;item=yt:gwA9GfYIYus:Aramsamsam&amp;item=yt:PUpi9XoOvq8:Kopf%2C%20Schultern%2C%20Knie%20und%20Fu%C3%9F&amp;item=yt:JQDITBpR3ws:Wenn%20du%20fr%C3%B6hlich%20bist" aria-label="Kinderlieder"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/NThaerOW5aI/hq720.jpg" alt="" loading="lazy" style="background:#7b9679"><span><a href="#kinderlieder">Kinderlieder</a><span class="sub">Videokachel</span></span></div></td>
-        <td>8</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=Kinderlieder&amp;type=video&amp;icon=figure.dance&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FNThaerOW5aI%2Fhq720.jpg&amp;item=yt:VgfBPDxFdm4:Hallo%2C%20hallo%2C%20sch%C3%B6n%2C%20dass%20du%20da%20bist&amp;item=yt:NThaerOW5aI:Alle%20meine%20Entchen&amp;item=yt:IzUFJ9VnkE8:H%C3%A4nschen%20klein&amp;item=yt:TN6b_eh2I84:H%C3%A4schen%20in%20der%20Grube&amp;item=yt:i6QjhRGBNz0:Kommt%20ein%20Vogel%20geflogen&amp;item=yt:gwA9GfYIYus:Aramsamsam&amp;item=yt:PUpi9XoOvq8:Kopf%2C%20Schultern%2C%20Knie%20und%20Fu%C3%9F&amp;item=yt:JQDITBpR3ws:Wenn%20du%20fr%C3%B6hlich%20bist">Hinzufügen</a></td>
+        <td class="count">8</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Kinderlieder&amp;type=video&amp;icon=figure.dance&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FNThaerOW5aI%2Fhq720.jpg&amp;item=yt:VgfBPDxFdm4:Hallo%2C%20hallo%2C%20sch%C3%B6n%2C%20dass%20du%20da%20bist&amp;item=yt:NThaerOW5aI:Alle%20meine%20Entchen&amp;item=yt:IzUFJ9VnkE8:H%C3%A4nschen%20klein&amp;item=yt:TN6b_eh2I84:H%C3%A4schen%20in%20der%20Grube&amp;item=yt:i6QjhRGBNz0:Kommt%20ein%20Vogel%20geflogen&amp;item=yt:gwA9GfYIYus:Aramsamsam&amp;item=yt:PUpi9XoOvq8:Kopf%2C%20Schultern%2C%20Knie%20und%20Fu%C3%9F&amp;item=yt:JQDITBpR3ws:Wenn%20du%20fr%C3%B6hlich%20bist">Hinzufügen</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Schlaflieder&amp;type=video&amp;icon=star.fill&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fq4dPLd_7Qa4%2Fhq720.jpg&amp;item=yt:isr0-Z5n8Bs:La-Le-Lu&amp;item=yt:q4dPLd_7Qa4:Wei%C3%9Ft%20du%2C%20wie%20viel%20Sternlein%20stehen&amp;item=yt:Fqttq7MWtL8:Der%20Mond%20ist%20aufgegangen&amp;item=yt:gqaKD0MyDKs:Schlaf%2C%20Kindlein%2C%20schlaf&amp;item=yt:e0Hlf1LvBgc:Wenn%20du%20schl%C3%A4fst" aria-label="Schlaflieder"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/q4dPLd_7Qa4/hq720.jpg" alt="" loading="lazy" style="background:#78828e"><span><a href="#schlaflieder">Schlaflieder</a><span class="sub">Videokachel</span></span></div></td>
-        <td>5</td>
-        <td>1–4</td>
-        <td><a class="add small" href="burrow://playlist?name=Schlaflieder&amp;type=video&amp;icon=star.fill&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fq4dPLd_7Qa4%2Fhq720.jpg&amp;item=yt:isr0-Z5n8Bs:La-Le-Lu&amp;item=yt:q4dPLd_7Qa4:Wei%C3%9Ft%20du%2C%20wie%20viel%20Sternlein%20stehen&amp;item=yt:Fqttq7MWtL8:Der%20Mond%20ist%20aufgegangen&amp;item=yt:gqaKD0MyDKs:Schlaf%2C%20Kindlein%2C%20schlaf&amp;item=yt:e0Hlf1LvBgc:Wenn%20du%20schl%C3%A4fst">Hinzufügen</a></td>
+        <td class="count">5</td>
+        <td class="ages">1–4</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Schlaflieder&amp;type=video&amp;icon=star.fill&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fq4dPLd_7Qa4%2Fhq720.jpg&amp;item=yt:isr0-Z5n8Bs:La-Le-Lu&amp;item=yt:q4dPLd_7Qa4:Wei%C3%9Ft%20du%2C%20wie%20viel%20Sternlein%20stehen&amp;item=yt:Fqttq7MWtL8:Der%20Mond%20ist%20aufgegangen&amp;item=yt:gqaKD0MyDKs:Schlaf%2C%20Kindlein%2C%20schlaf&amp;item=yt:e0Hlf1LvBgc:Wenn%20du%20schl%C3%A4fst">Hinzufügen</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Benjamin%20Bl%C3%BCmchen&amp;type=video&amp;icon=balloon.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FybDJQ52Umg4%2Fhq720.jpg&amp;item=yt:ybDJQ52Umg4:Benjamin%2C%20du%20lieber%20Elefant&amp;item=yt:-MEf3U4NTUg:Auf%20%E2%80%99ner%20sch%C3%B6nen%20gr%C3%BCnen%20Wiese&amp;item=yt:wIRMf7NBkp8:Ballonfahrerlied&amp;item=yt:_416TSusW9o:Doktor%20Elefant&amp;item=yt:K6X0b5-283g:Auf%20dem%20Bauernhof&amp;item=yt:Yg6_nmUPNXI:Heut%20kocht%20f%C3%BCr%20uns%20ein%20Elefant&amp;item=yt:ZK2GxFsku3I:Auf%20der%20Baustelle&amp;item=yt:AGW4VN2hriI:Schnell%2C%20die%20Feuerwehr" aria-label="Benjamin Blümchen"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/ybDJQ52Umg4/hq720.jpg" alt="" loading="lazy" style="background:#bfaf87"><span><a href="#benjamin-bl-mchen">Benjamin Blümchen</a><span class="sub">Videokachel</span></span></div></td>
-        <td>8</td>
-        <td>2–6</td>
-        <td><a class="add small" href="burrow://playlist?name=Benjamin%20Bl%C3%BCmchen&amp;type=video&amp;icon=balloon.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FybDJQ52Umg4%2Fhq720.jpg&amp;item=yt:ybDJQ52Umg4:Benjamin%2C%20du%20lieber%20Elefant&amp;item=yt:-MEf3U4NTUg:Auf%20%E2%80%99ner%20sch%C3%B6nen%20gr%C3%BCnen%20Wiese&amp;item=yt:wIRMf7NBkp8:Ballonfahrerlied&amp;item=yt:_416TSusW9o:Doktor%20Elefant&amp;item=yt:K6X0b5-283g:Auf%20dem%20Bauernhof&amp;item=yt:Yg6_nmUPNXI:Heut%20kocht%20f%C3%BCr%20uns%20ein%20Elefant&amp;item=yt:ZK2GxFsku3I:Auf%20der%20Baustelle&amp;item=yt:AGW4VN2hriI:Schnell%2C%20die%20Feuerwehr">Hinzufügen</a></td>
+        <td class="count">8</td>
+        <td class="ages">2–6</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Benjamin%20Bl%C3%BCmchen&amp;type=video&amp;icon=balloon.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FybDJQ52Umg4%2Fhq720.jpg&amp;item=yt:ybDJQ52Umg4:Benjamin%2C%20du%20lieber%20Elefant&amp;item=yt:-MEf3U4NTUg:Auf%20%E2%80%99ner%20sch%C3%B6nen%20gr%C3%BCnen%20Wiese&amp;item=yt:wIRMf7NBkp8:Ballonfahrerlied&amp;item=yt:_416TSusW9o:Doktor%20Elefant&amp;item=yt:K6X0b5-283g:Auf%20dem%20Bauernhof&amp;item=yt:Yg6_nmUPNXI:Heut%20kocht%20f%C3%BCr%20uns%20ein%20Elefant&amp;item=yt:ZK2GxFsku3I:Auf%20der%20Baustelle&amp;item=yt:AGW4VN2hriI:Schnell%2C%20die%20Feuerwehr">Hinzufügen</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Peppa%20Wutz&amp;type=video&amp;icon=heart.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FLrQqdP9-iTU%2Fhq720.jpg&amp;item=yt:5oVWPUL_jpM:Zahnputz-Song&amp;item=yt:VRhEj1iIlMw:Danke%20und%20Bitte&amp;item=yt:dGeuoZlV-wY:Nicht%20weinen%2C%20Baby%20Alexander&amp;item=yt:LrQqdP9-iTU:Pizzalied&amp;item=yt:V5P3QGQGB2Y:Das%20Strandlied&amp;item=yt:O_rQGfgsnxI:Kleine%20Welt&amp;item=yt:ne9JRxuUxJM:Polizeiauto-Lied&amp;item=yt:KdMRBh2yzm4:Ich%20m%C3%B6chte%20sein%20wie%20Papa%20Wutz" aria-label="Peppa Wutz"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/LrQqdP9-iTU/hq720.jpg" alt="" loading="lazy" style="background:#bd8773"><span><a href="#peppa-wutz">Peppa Wutz</a><span class="sub">Videokachel</span></span></div></td>
-        <td>8</td>
-        <td>2–6</td>
-        <td><a class="add small" href="burrow://playlist?name=Peppa%20Wutz&amp;type=video&amp;icon=heart.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FLrQqdP9-iTU%2Fhq720.jpg&amp;item=yt:5oVWPUL_jpM:Zahnputz-Song&amp;item=yt:VRhEj1iIlMw:Danke%20und%20Bitte&amp;item=yt:dGeuoZlV-wY:Nicht%20weinen%2C%20Baby%20Alexander&amp;item=yt:LrQqdP9-iTU:Pizzalied&amp;item=yt:V5P3QGQGB2Y:Das%20Strandlied&amp;item=yt:O_rQGfgsnxI:Kleine%20Welt&amp;item=yt:ne9JRxuUxJM:Polizeiauto-Lied&amp;item=yt:KdMRBh2yzm4:Ich%20m%C3%B6chte%20sein%20wie%20Papa%20Wutz">Hinzufügen</a></td>
+        <td class="count">8</td>
+        <td class="ages">2–6</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Peppa%20Wutz&amp;type=video&amp;icon=heart.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FLrQqdP9-iTU%2Fhq720.jpg&amp;item=yt:5oVWPUL_jpM:Zahnputz-Song&amp;item=yt:VRhEj1iIlMw:Danke%20und%20Bitte&amp;item=yt:dGeuoZlV-wY:Nicht%20weinen%2C%20Baby%20Alexander&amp;item=yt:LrQqdP9-iTU:Pizzalied&amp;item=yt:V5P3QGQGB2Y:Das%20Strandlied&amp;item=yt:O_rQGfgsnxI:Kleine%20Welt&amp;item=yt:ne9JRxuUxJM:Polizeiauto-Lied&amp;item=yt:KdMRBh2yzm4:Ich%20m%C3%B6chte%20sein%20wie%20Papa%20Wutz">Hinzufügen</a></td>
       </tr>
     </tbody>
   </table>
+
+  <div class="bulk" hidden><a class="add" id="add-selected" href="#">Auswahl zu Burrow hinzufügen<span class="badge"></span></a></div>
 
   <p class="note">Die kostenlose Version fügt die ersten drei Titel einer Playlist hinzu, die Freischaltung alle. Alles läuft über YouTube, braucht also eine Internetverbindung und funktioniert nur so lange, wie YouTube es erlaubt. Die Altersangaben sind ein grober Richtwert.</p>
 

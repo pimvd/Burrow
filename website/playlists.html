@@ -24,11 +24,19 @@
     table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-variant-numeric: tabular-nums; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4e4e4; vertical-align: middle; }
     th { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: #666; font-weight: 600; }
-    td:nth-child(2), th:nth-child(2) { text-align: right; }
-    td:nth-child(3) { white-space: nowrap; }
+    .count { text-align: right; }
+    td.ages { white-space: nowrap; }
     .sub { display: block; color: #666; font-size: 0.8em; }
-    td:last-child, th:last-child { text-align: right; }
-    td:first-child a { font-weight: 600; text-decoration: none; }
+    .action { text-align: right; }
+    .name a { font-weight: 600; text-decoration: none; }
+    .pick, .js-only, .bulk { display: none; }
+    .js .pick { display: table-cell; width: 28px; padding-right: 0; }
+    .js .js-only { display: block; }
+    .pick input { width: 22px; height: 22px; margin: 0; accent-color: #67879f; vertical-align: middle; }
+    .js .bulk:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.94); border-top: 1px solid #ddd; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .bulk a.add { display: inline-flex; align-items: center; text-align: center; }
+    .bulk .badge { flex: none; min-width: 1.4em; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #fff; color: #4c6a80; font-size: 0.9em; text-align: center; }
+    body.picking { padding-bottom: 80px; }
     ol { color: #444; }
     .note { color: #666; font-size: 0.9em; }
     .art { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
@@ -37,8 +45,8 @@
     p.store a { display: inline-block; line-height: 0; }
     p.store img { height: 44px; width: auto; }
     @media (max-width: 520px) {
-      th:nth-child(2), td:nth-child(2) { display: none; }
-      td:nth-child(3) { white-space: normal; }
+      .count { display: none; }
+      td.ages { white-space: normal; }
       th, td { padding: 8px 4px; }
       a.add.small { padding: 4px 10px; }
       .name { gap: 8px; }
@@ -50,8 +58,42 @@
       a.add { background: #92adc4; color: #111; }
       a.lang { border-color: #92adc4; color: #92adc4; }
       a.lang[aria-current] { background: #92adc4; color: #111; }
+      .pick input { accent-color: #92adc4; }
+      .js .bulk:not([hidden]) { background: rgba(17, 17, 17, 0.94); border-color: #333; }
+      .bulk .badge { background: #111; color: #92adc4; }
     }
   </style>
+  <script>
+    document.documentElement.classList.add("js");
+    addEventListener("DOMContentLoaded", function () {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("input[name=pick]"));
+      var all = document.getElementById("pick-all");
+      var bar = document.querySelector(".bulk");
+      var button = document.getElementById("add-selected");
+      var badge = button.querySelector(".badge");
+      function update() {
+        var picked = boxes.filter(function (box) { return box.checked; });
+        all.checked = picked.length === boxes.length;
+        all.indeterminate = picked.length > 0 && !all.checked;
+        bar.hidden = picked.length === 0;
+        document.body.classList.toggle("picking", picked.length > 0);
+        badge.textContent = picked.length;
+        button.href = picked.length === 1
+          ? "burrow://playlist?" + picked[0].value
+          : "burrow://playlists?" + picked.map(function (box) {
+              return "playlist=" + encodeURIComponent(box.value);
+            }).join("&");
+      }
+      boxes.forEach(function (box) { box.addEventListener("change", update); });
+      all.addEventListener("change", function () {
+        boxes.forEach(function (box) { box.checked = all.checked; });
+        update();
+      });
+      // The browser may bring ticks back when the page is opened again.
+      addEventListener("pageshow", update);
+      update();
+    });
+  </script>
 </head>
 <body>
   <h1>Burrow — Playlists</h1>
@@ -66,6 +108,7 @@
   </nav>
 
   <p>Kant-en-klare playlists voor Burrow, in het Nederlands. Open deze pagina op de iPhone of iPad met Burrow en tik op <em>Voeg toe</em>. Burrow vraagt naar het geboortejaar van de volwassene, laat de playlist zien en voegt hem pas als tegel toe, met een eigen plaatje, als je een of meer profielen kiest en op <em>Tegel toevoegen</em> tikt.</p>
+  <p class="js-only">Wil je er meerdere tegelijk toevoegen? Vink ze aan in de tabel en tik op <em>Geselecteerde toevoegen aan Burrow</em>. Burrow laat ze allemaal zien en voegt ze toe met <em>Tegels toevoegen</em>.</p>
 
   <p class="store"><a href="https://apps.apple.com/app/id6837952478"><picture>
     <source srcset="badges/app-store-nl-nl-white.svg" media="(prefers-color-scheme: dark)">
@@ -74,83 +117,97 @@
 
   <table>
     <thead>
-      <tr><th>Playlist</th><th>Items</th><th>Leeftijd</th><th></th></tr>
+      <tr><th class="pick"><input type="checkbox" id="pick-all" aria-label="Alles selecteren" title="Alles selecteren"></th><th>Playlist</th><th class="count">Items</th><th>Leeftijd</th><th></th></tr>
     </thead>
     <tbody>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Efteling&amp;type=music&amp;icon=crown.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fv9hofUN08Gw%2Fhq720.jpg&amp;item=yt:v9hofUN08Gw:Carnaval%20Festival&amp;item=yt:1wa2eEVR6PA:Menuet%20in%20G%20%E2%80%93%20Muzikale%20Paddenstoelen&amp;item=yt:uFTBxIglWCY:Joris%20en%20de%20Draak&amp;item=yt:FGA_dT-V_Hw:De%20Rode%20Schoentjes&amp;item=yt:HbPWLR0epTs:De%20magische%20Klok&amp;item=yt:yjhDUpDPfbY:Villa%20Volta&amp;item=yt:BGx_MyHJW64:Vriendenlied&amp;item=yt:iu7zMa7Iehg:Winter%20Efteling%20Ouverture" aria-label="Efteling"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/v9hofUN08Gw/hq720.jpg" alt="" loading="lazy" style="background:#988caf"><span><a href="#efteling">Efteling</a><span class="sub">Muziektegel</span></span></div></td>
-        <td>8</td>
-        <td>Alle leeftijden</td>
-        <td><a class="add small" href="burrow://playlist?name=Efteling&amp;type=music&amp;icon=crown.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fv9hofUN08Gw%2Fhq720.jpg&amp;item=yt:v9hofUN08Gw:Carnaval%20Festival&amp;item=yt:1wa2eEVR6PA:Menuet%20in%20G%20%E2%80%93%20Muzikale%20Paddenstoelen&amp;item=yt:uFTBxIglWCY:Joris%20en%20de%20Draak&amp;item=yt:FGA_dT-V_Hw:De%20Rode%20Schoentjes&amp;item=yt:HbPWLR0epTs:De%20magische%20Klok&amp;item=yt:yjhDUpDPfbY:Villa%20Volta&amp;item=yt:BGx_MyHJW64:Vriendenlied&amp;item=yt:iu7zMa7Iehg:Winter%20Efteling%20Ouverture">Voeg toe</a></td>
+        <td class="count">8</td>
+        <td class="ages">Alle leeftijden</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Efteling&amp;type=music&amp;icon=crown.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fv9hofUN08Gw%2Fhq720.jpg&amp;item=yt:v9hofUN08Gw:Carnaval%20Festival&amp;item=yt:1wa2eEVR6PA:Menuet%20in%20G%20%E2%80%93%20Muzikale%20Paddenstoelen&amp;item=yt:uFTBxIglWCY:Joris%20en%20de%20Draak&amp;item=yt:FGA_dT-V_Hw:De%20Rode%20Schoentjes&amp;item=yt:HbPWLR0epTs:De%20magische%20Klok&amp;item=yt:yjhDUpDPfbY:Villa%20Volta&amp;item=yt:BGx_MyHJW64:Vriendenlied&amp;item=yt:iu7zMa7Iehg:Winter%20Efteling%20Ouverture">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Efteling%20rides&amp;type=video&amp;icon=sparkles&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FZYvTqDzZcPk%2Fhq720.jpg&amp;item=yt:40ppGVR5nZQ:Sprookjesbos&amp;item=yt:ZYvTqDzZcPk:Droomvlucht&amp;item=yt:VRHWrWhC6qo:Carnaval%20Festival&amp;item=yt:mXdXR82IkvQ:Fata%20Morgana&amp;item=yt:95PBLcebK0M:Symbolica&amp;item=yt:NkGXAFAe3ig:Max%20%26%20Moritz" aria-label="Efteling rides"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/ZYvTqDzZcPk/hq720.jpg" alt="" loading="lazy" style="background:#67879f"><span><a href="#efteling-rides">Efteling rides</a><span class="sub">Videotegel</span></span></div></td>
-        <td>6</td>
-        <td>3+</td>
-        <td><a class="add small" href="burrow://playlist?name=Efteling%20rides&amp;type=video&amp;icon=sparkles&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FZYvTqDzZcPk%2Fhq720.jpg&amp;item=yt:40ppGVR5nZQ:Sprookjesbos&amp;item=yt:ZYvTqDzZcPk:Droomvlucht&amp;item=yt:VRHWrWhC6qo:Carnaval%20Festival&amp;item=yt:mXdXR82IkvQ:Fata%20Morgana&amp;item=yt:95PBLcebK0M:Symbolica&amp;item=yt:NkGXAFAe3ig:Max%20%26%20Moritz">Voeg toe</a></td>
+        <td class="count">6</td>
+        <td class="ages">3+</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Efteling%20rides&amp;type=video&amp;icon=sparkles&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FZYvTqDzZcPk%2Fhq720.jpg&amp;item=yt:40ppGVR5nZQ:Sprookjesbos&amp;item=yt:ZYvTqDzZcPk:Droomvlucht&amp;item=yt:VRHWrWhC6qo:Carnaval%20Festival&amp;item=yt:mXdXR82IkvQ:Fata%20Morgana&amp;item=yt:95PBLcebK0M:Symbolica&amp;item=yt:NkGXAFAe3ig:Max%20%26%20Moritz">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Jokie%20%26%20Jet&amp;type=video&amp;icon=party.popper.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fzmq1x18-UG0%2Fhq720.jpg&amp;item=yt:zmq1x18-UG0:Spelen%20in%20de%20speeltuin&amp;item=yt:LWCkOnZzsqE:De%20dierendans&amp;item=yt:3N4qBCkeB4o:Hieperdepiep&amp;item=yt:67v7rBPr-MI:Pretpark&amp;item=yt:3vcRyGk2tjc:Brandweer&amp;item=yt:Z_0QoWbEJGA:Duiken&amp;item=yt:piO5cqtfqTI:Kermis" aria-label="Jokie &amp; Jet"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/zmq1x18-UG0/hq720.jpg" alt="" loading="lazy" style="background:#bd8773"><span><a href="#jokie-jet">Jokie &amp; Jet</a><span class="sub">Videotegel</span></span></div></td>
-        <td>7</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=Jokie%20%26%20Jet&amp;type=video&amp;icon=party.popper.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fzmq1x18-UG0%2Fhq720.jpg&amp;item=yt:zmq1x18-UG0:Spelen%20in%20de%20speeltuin&amp;item=yt:LWCkOnZzsqE:De%20dierendans&amp;item=yt:3N4qBCkeB4o:Hieperdepiep&amp;item=yt:67v7rBPr-MI:Pretpark&amp;item=yt:3vcRyGk2tjc:Brandweer&amp;item=yt:Z_0QoWbEJGA:Duiken&amp;item=yt:piO5cqtfqTI:Kermis">Voeg toe</a></td>
+        <td class="count">7</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Jokie%20%26%20Jet&amp;type=video&amp;icon=party.popper.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2Fzmq1x18-UG0%2Fhq720.jpg&amp;item=yt:zmq1x18-UG0:Spelen%20in%20de%20speeltuin&amp;item=yt:LWCkOnZzsqE:De%20dierendans&amp;item=yt:3N4qBCkeB4o:Hieperdepiep&amp;item=yt:67v7rBPr-MI:Pretpark&amp;item=yt:3vcRyGk2tjc:Brandweer&amp;item=yt:Z_0QoWbEJGA:Duiken&amp;item=yt:piO5cqtfqTI:Kermis">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Julianatoren&amp;type=video&amp;icon=balloon.2.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FM6hSJ-HyqqY%2Fhq720.jpg&amp;item=yt:NiG2XOYIJ30:De%20Julianatoren%20is%20t%C3%A9%20gek%21&amp;item=yt:2pnNRBN6orw:Hieperdepiep%20Hoera&amp;item=yt:7A7yp5qAmUc:Jul%20%26%20Julia%20en%20de%20magische%20Lentebloem&amp;item=yt:wfJtPDXU0Oc:Het%20is%20Lente&amp;item=yt:M6hSJ-HyqqY:Cowboydans" aria-label="Julianatoren"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/M6hSJ-HyqqY/hq720.jpg" alt="" loading="lazy" style="background:#bfaf87"><span><a href="#julianatoren">Julianatoren</a><span class="sub">Videotegel</span></span></div></td>
-        <td>5</td>
-        <td>2–6</td>
-        <td><a class="add small" href="burrow://playlist?name=Julianatoren&amp;type=video&amp;icon=balloon.2.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FM6hSJ-HyqqY%2Fhq720.jpg&amp;item=yt:NiG2XOYIJ30:De%20Julianatoren%20is%20t%C3%A9%20gek%21&amp;item=yt:2pnNRBN6orw:Hieperdepiep%20Hoera&amp;item=yt:7A7yp5qAmUc:Jul%20%26%20Julia%20en%20de%20magische%20Lentebloem&amp;item=yt:wfJtPDXU0Oc:Het%20is%20Lente&amp;item=yt:M6hSJ-HyqqY:Cowboydans">Voeg toe</a></td>
+        <td class="count">5</td>
+        <td class="ages">2–6</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Julianatoren&amp;type=video&amp;icon=balloon.2.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FM6hSJ-HyqqY%2Fhq720.jpg&amp;item=yt:NiG2XOYIJ30:De%20Julianatoren%20is%20t%C3%A9%20gek%21&amp;item=yt:2pnNRBN6orw:Hieperdepiep%20Hoera&amp;item=yt:7A7yp5qAmUc:Jul%20%26%20Julia%20en%20de%20magische%20Lentebloem&amp;item=yt:wfJtPDXU0Oc:Het%20is%20Lente&amp;item=yt:M6hSJ-HyqqY:Cowboydans">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Studio%20100%20hits&amp;type=video&amp;icon=music.mic&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FZRMTC9Tzj2c%2Fhq720.jpg&amp;item=yt:ZRMTC9Tzj2c:K3%20%E2%80%93%20Alle%20Kleuren&amp;item=yt:6fMwrdWmExg:K3%20%E2%80%93%2010.000%20luchtballonnen&amp;item=yt:_9ZWV6SjzO0:K3%20%E2%80%93%20Waterval&amp;item=yt:qhBVYe5nB54:Kabouter%20Plop%20%E2%80%93%20Kabouterdans&amp;item=yt:xZEMDZSBkZg:Kabouter%20Plop%20%E2%80%93%20De%20Regendans&amp;item=yt:O_mjKdxkQZk:Samson%20%26%20Gert%20%E2%80%93%20Wij%20gaan%20vliegen&amp;item=yt:eVMaFXbYrMk:Piet%20Piraat%20%E2%80%93%20Wij%20zijn%20zeepiraten&amp;item=yt:1vVTJbH7HMM:Mega%20Mindy%20%E2%80%93%20Mega%20Mindy%20Tijd&amp;item=yt:rOu7kt5b76M:Maya%20de%20Bij%20%E2%80%93%20Daar%20heb%20je%20Maya%20de%20Bij" aria-label="Studio 100 hits"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/ZRMTC9Tzj2c/hq720.jpg" alt="" loading="lazy" style="background:#78828e"><span><a href="#studio-100-hits">Studio 100 hits</a><span class="sub">Videotegel</span></span></div></td>
-        <td>9</td>
-        <td>3–8</td>
-        <td><a class="add small" href="burrow://playlist?name=Studio%20100%20hits&amp;type=video&amp;icon=music.mic&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FZRMTC9Tzj2c%2Fhq720.jpg&amp;item=yt:ZRMTC9Tzj2c:K3%20%E2%80%93%20Alle%20Kleuren&amp;item=yt:6fMwrdWmExg:K3%20%E2%80%93%2010.000%20luchtballonnen&amp;item=yt:_9ZWV6SjzO0:K3%20%E2%80%93%20Waterval&amp;item=yt:qhBVYe5nB54:Kabouter%20Plop%20%E2%80%93%20Kabouterdans&amp;item=yt:xZEMDZSBkZg:Kabouter%20Plop%20%E2%80%93%20De%20Regendans&amp;item=yt:O_mjKdxkQZk:Samson%20%26%20Gert%20%E2%80%93%20Wij%20gaan%20vliegen&amp;item=yt:eVMaFXbYrMk:Piet%20Piraat%20%E2%80%93%20Wij%20zijn%20zeepiraten&amp;item=yt:1vVTJbH7HMM:Mega%20Mindy%20%E2%80%93%20Mega%20Mindy%20Tijd&amp;item=yt:rOu7kt5b76M:Maya%20de%20Bij%20%E2%80%93%20Daar%20heb%20je%20Maya%20de%20Bij">Voeg toe</a></td>
+        <td class="count">9</td>
+        <td class="ages">3–8</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Studio%20100%20hits&amp;type=video&amp;icon=music.mic&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FZRMTC9Tzj2c%2Fhq720.jpg&amp;item=yt:ZRMTC9Tzj2c:K3%20%E2%80%93%20Alle%20Kleuren&amp;item=yt:6fMwrdWmExg:K3%20%E2%80%93%2010.000%20luchtballonnen&amp;item=yt:_9ZWV6SjzO0:K3%20%E2%80%93%20Waterval&amp;item=yt:qhBVYe5nB54:Kabouter%20Plop%20%E2%80%93%20Kabouterdans&amp;item=yt:xZEMDZSBkZg:Kabouter%20Plop%20%E2%80%93%20De%20Regendans&amp;item=yt:O_mjKdxkQZk:Samson%20%26%20Gert%20%E2%80%93%20Wij%20gaan%20vliegen&amp;item=yt:eVMaFXbYrMk:Piet%20Piraat%20%E2%80%93%20Wij%20zijn%20zeepiraten&amp;item=yt:1vVTJbH7HMM:Mega%20Mindy%20%E2%80%93%20Mega%20Mindy%20Tijd&amp;item=yt:rOu7kt5b76M:Maya%20de%20Bij%20%E2%80%93%20Daar%20heb%20je%20Maya%20de%20Bij">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Bumba&amp;type=video&amp;icon=figure.dance&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FabfLZW5rqDQ%2Fhq720.jpg&amp;item=yt:CKslYf-VVho:Zwaai%2C%20spring%2C%20stamp%2C%20klap&amp;item=yt:abfLZW5rqDQ:De%20Bumba%20Dans&amp;item=yt:2YAbykYBe74:Bumba%20trein&amp;item=yt:SnCnDmW08r8:De%20Knuffeldans&amp;item=yt:5fAZ6iNX0l8:Het%20Orkest&amp;item=yt:DXFucH5wzOs:De%20Bumba%20stopdans&amp;item=yt:pbV98FF1j-M:Bumba%20naar%20bed" aria-label="Bumba"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/abfLZW5rqDQ/hq720.jpg" alt="" loading="lazy" style="background:#7b9679"><span><a href="#bumba">Bumba</a><span class="sub">Videotegel</span></span></div></td>
-        <td>7</td>
-        <td>1–4</td>
-        <td><a class="add small" href="burrow://playlist?name=Bumba&amp;type=video&amp;icon=figure.dance&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FabfLZW5rqDQ%2Fhq720.jpg&amp;item=yt:CKslYf-VVho:Zwaai%2C%20spring%2C%20stamp%2C%20klap&amp;item=yt:abfLZW5rqDQ:De%20Bumba%20Dans&amp;item=yt:2YAbykYBe74:Bumba%20trein&amp;item=yt:SnCnDmW08r8:De%20Knuffeldans&amp;item=yt:5fAZ6iNX0l8:Het%20Orkest&amp;item=yt:DXFucH5wzOs:De%20Bumba%20stopdans&amp;item=yt:pbV98FF1j-M:Bumba%20naar%20bed">Voeg toe</a></td>
+        <td class="count">7</td>
+        <td class="ages">1–4</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Bumba&amp;type=video&amp;icon=figure.dance&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FabfLZW5rqDQ%2Fhq720.jpg&amp;item=yt:CKslYf-VVho:Zwaai%2C%20spring%2C%20stamp%2C%20klap&amp;item=yt:abfLZW5rqDQ:De%20Bumba%20Dans&amp;item=yt:2YAbykYBe74:Bumba%20trein&amp;item=yt:SnCnDmW08r8:De%20Knuffeldans&amp;item=yt:5fAZ6iNX0l8:Het%20Orkest&amp;item=yt:DXFucH5wzOs:De%20Bumba%20stopdans&amp;item=yt:pbV98FF1j-M:Bumba%20naar%20bed">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Maya%20de%20Bij&amp;type=video&amp;icon=ladybug.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FrOu7kt5b76M%2Fhq720.jpg&amp;item=yt:rOu7kt5b76M:Daar%20heb%20je%20Maya%20de%20Bij&amp;item=yt:DodTU2nJIOg:Ik%20heb%20een%20vriend&amp;item=yt:GKl9ZcG6eQQ:De%20Maya%20Dans&amp;item=yt:JHAUeUbo5oM:Poesje%20Mauw&amp;item=yt:xjgDiw93tIY:We%20stegen%20met%20een%20zucht&amp;item=yt:gifUNhTViXA:Lang%20zal%20ze%20leven" aria-label="Maya de Bij"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/rOu7kt5b76M/hq720.jpg" alt="" loading="lazy" style="background:#bfaf87"><span><a href="#maya-de-bij">Maya de Bij</a><span class="sub">Videotegel</span></span></div></td>
-        <td>6</td>
-        <td>2–6</td>
-        <td><a class="add small" href="burrow://playlist?name=Maya%20de%20Bij&amp;type=video&amp;icon=ladybug.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FrOu7kt5b76M%2Fhq720.jpg&amp;item=yt:rOu7kt5b76M:Daar%20heb%20je%20Maya%20de%20Bij&amp;item=yt:DodTU2nJIOg:Ik%20heb%20een%20vriend&amp;item=yt:GKl9ZcG6eQQ:De%20Maya%20Dans&amp;item=yt:JHAUeUbo5oM:Poesje%20Mauw&amp;item=yt:xjgDiw93tIY:We%20stegen%20met%20een%20zucht&amp;item=yt:gifUNhTViXA:Lang%20zal%20ze%20leven">Voeg toe</a></td>
+        <td class="count">6</td>
+        <td class="ages">2–6</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Maya%20de%20Bij&amp;type=video&amp;icon=ladybug.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FrOu7kt5b76M%2Fhq720.jpg&amp;item=yt:rOu7kt5b76M:Daar%20heb%20je%20Maya%20de%20Bij&amp;item=yt:DodTU2nJIOg:Ik%20heb%20een%20vriend&amp;item=yt:GKl9ZcG6eQQ:De%20Maya%20Dans&amp;item=yt:JHAUeUbo5oM:Poesje%20Mauw&amp;item=yt:xjgDiw93tIY:We%20stegen%20met%20een%20zucht&amp;item=yt:gifUNhTViXA:Lang%20zal%20ze%20leven">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=nijntje&amp;type=video&amp;icon=hare.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2F20J8DUJMgA4%2Fhq720.jpg&amp;item=yt:20J8DUJMgA4:Dans%20mee%20met%20nijntje&amp;item=yt:KSzKwXPb82c:nijntje%20liedje&amp;item=yt:FmyZFwJdnzk:De%20seizoenen&amp;item=yt:zXp5wXoZECs:Zeg%20ken%20jij%20Boris%20Beer%3F&amp;item=yt:hhYiTVmZh_8:Mijn%20liefste%20hond" aria-label="nijntje"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/20J8DUJMgA4/hq720.jpg" alt="" loading="lazy" style="background:#988caf"><span><a href="#nijntje">nijntje</a><span class="sub">Videotegel</span></span></div></td>
-        <td>5</td>
-        <td>1–4</td>
-        <td><a class="add small" href="burrow://playlist?name=nijntje&amp;type=video&amp;icon=hare.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2F20J8DUJMgA4%2Fhq720.jpg&amp;item=yt:20J8DUJMgA4:Dans%20mee%20met%20nijntje&amp;item=yt:KSzKwXPb82c:nijntje%20liedje&amp;item=yt:FmyZFwJdnzk:De%20seizoenen&amp;item=yt:zXp5wXoZECs:Zeg%20ken%20jij%20Boris%20Beer%3F&amp;item=yt:hhYiTVmZh_8:Mijn%20liefste%20hond">Voeg toe</a></td>
+        <td class="count">5</td>
+        <td class="ages">1–4</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=nijntje&amp;type=video&amp;icon=hare.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2F20J8DUJMgA4%2Fhq720.jpg&amp;item=yt:20J8DUJMgA4:Dans%20mee%20met%20nijntje&amp;item=yt:KSzKwXPb82c:nijntje%20liedje&amp;item=yt:FmyZFwJdnzk:De%20seizoenen&amp;item=yt:zXp5wXoZECs:Zeg%20ken%20jij%20Boris%20Beer%3F&amp;item=yt:hhYiTVmZh_8:Mijn%20liefste%20hond">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Woezel%20%26%20Pip&amp;type=video&amp;icon=dog.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FIPWVrWyoHP0%2Fhq720.jpg&amp;item=yt:FmnnSZrB9lY:Allerbeste%20vriendjes&amp;item=yt:xKkAwMkE6Fs:Vriendjesclublied&amp;item=yt:GbkLA6nDIFA:Het%20Vriendjeslied&amp;item=yt:IPWVrWyoHP0:Tovertuindans&amp;item=yt:bdoqrqD3esw:Liedje%20van%20geluk&amp;item=yt:GzPb9-Z0hqU:Land%20van%20je%20ogen%20dicht" aria-label="Woezel &amp; Pip"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/IPWVrWyoHP0/hq720.jpg" alt="" loading="lazy" style="background:#7b9679"><span><a href="#woezel-pip">Woezel &amp; Pip</a><span class="sub">Videotegel</span></span></div></td>
-        <td>6</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=Woezel%20%26%20Pip&amp;type=video&amp;icon=dog.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FIPWVrWyoHP0%2Fhq720.jpg&amp;item=yt:FmnnSZrB9lY:Allerbeste%20vriendjes&amp;item=yt:xKkAwMkE6Fs:Vriendjesclublied&amp;item=yt:GbkLA6nDIFA:Het%20Vriendjeslied&amp;item=yt:IPWVrWyoHP0:Tovertuindans&amp;item=yt:bdoqrqD3esw:Liedje%20van%20geluk&amp;item=yt:GzPb9-Z0hqU:Land%20van%20je%20ogen%20dicht">Voeg toe</a></td>
+        <td class="count">6</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Woezel%20%26%20Pip&amp;type=video&amp;icon=dog.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FIPWVrWyoHP0%2Fhq720.jpg&amp;item=yt:FmnnSZrB9lY:Allerbeste%20vriendjes&amp;item=yt:xKkAwMkE6Fs:Vriendjesclublied&amp;item=yt:GbkLA6nDIFA:Het%20Vriendjeslied&amp;item=yt:IPWVrWyoHP0:Tovertuindans&amp;item=yt:bdoqrqD3esw:Liedje%20van%20geluk&amp;item=yt:GzPb9-Z0hqU:Land%20van%20je%20ogen%20dicht">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Juf%20Roos&amp;type=video&amp;icon=music.note&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FvzvbBIt_r6c%2Fhq720.jpg&amp;item=yt:hI8IPM76vrw:In%20de%20Maneschijn&amp;item=yt:vzvbBIt_r6c:Ik%20zag%20twee%20beren%20broodjes%20smeren&amp;item=yt:YdfbFy9uVrU:Het%20regent%2C%20het%20regent&amp;item=yt:oRWWJaBHYoY:Poesje%20Mauw&amp;item=yt:JuqCZxmzJDQ:Hop%20paardje%20hop&amp;item=yt:zy1coEWIGSw:Zo%20gaat%20de%20molen&amp;item=yt:t1y0H2hoTvQ:Helikopter&amp;item=yt:o-rrtNC0mSo:Kleurenlied&amp;item=yt:LfSjL_YrTrA:Hokey%20Pokey" aria-label="Juf Roos"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/vzvbBIt_r6c/hq720.jpg" alt="" loading="lazy" style="background:#bd8773"><span><a href="#juf-roos">Juf Roos</a><span class="sub">Videotegel</span></span></div></td>
-        <td>9</td>
-        <td>1–4</td>
-        <td><a class="add small" href="burrow://playlist?name=Juf%20Roos&amp;type=video&amp;icon=music.note&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FvzvbBIt_r6c%2Fhq720.jpg&amp;item=yt:hI8IPM76vrw:In%20de%20Maneschijn&amp;item=yt:vzvbBIt_r6c:Ik%20zag%20twee%20beren%20broodjes%20smeren&amp;item=yt:YdfbFy9uVrU:Het%20regent%2C%20het%20regent&amp;item=yt:oRWWJaBHYoY:Poesje%20Mauw&amp;item=yt:JuqCZxmzJDQ:Hop%20paardje%20hop&amp;item=yt:zy1coEWIGSw:Zo%20gaat%20de%20molen&amp;item=yt:t1y0H2hoTvQ:Helikopter&amp;item=yt:o-rrtNC0mSo:Kleurenlied&amp;item=yt:LfSjL_YrTrA:Hokey%20Pokey">Voeg toe</a></td>
+        <td class="count">9</td>
+        <td class="ages">1–4</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Juf%20Roos&amp;type=video&amp;icon=music.note&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FvzvbBIt_r6c%2Fhq720.jpg&amp;item=yt:hI8IPM76vrw:In%20de%20Maneschijn&amp;item=yt:vzvbBIt_r6c:Ik%20zag%20twee%20beren%20broodjes%20smeren&amp;item=yt:YdfbFy9uVrU:Het%20regent%2C%20het%20regent&amp;item=yt:oRWWJaBHYoY:Poesje%20Mauw&amp;item=yt:JuqCZxmzJDQ:Hop%20paardje%20hop&amp;item=yt:zy1coEWIGSw:Zo%20gaat%20de%20molen&amp;item=yt:t1y0H2hoTvQ:Helikopter&amp;item=yt:o-rrtNC0mSo:Kleurenlied&amp;item=yt:LfSjL_YrTrA:Hokey%20Pokey">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Kinderen%20voor%20Kinderen&amp;type=video&amp;icon=star.fill&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FgvHpI_6Bq_4%2Fhq720.jpg&amp;item=yt:N2Rl9hEJVKE:Hupsakee&amp;item=yt:fAElk6S2gZg:Raar%20maar%20waar&amp;item=yt:xtgl2E7BVPg:Haai-alarm%21&amp;item=yt:cPDKS45RhkA:Red%20de%20bij&amp;item=yt:Agy0kqdMBDE:Reis%20mee%21&amp;item=yt:iYHe2V-zwkQ:Baila%20bailalaa&amp;item=yt:gvHpI_6Bq_4:Lekker%20eigenwijs" aria-label="Kinderen voor Kinderen"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/gvHpI_6Bq_4/hq720.jpg" alt="" loading="lazy" style="background:#67879f"><span><a href="#kinderen-voor-kinderen">Kinderen voor Kinderen</a><span class="sub">Videotegel</span></span></div></td>
-        <td>7</td>
-        <td>5+</td>
-        <td><a class="add small" href="burrow://playlist?name=Kinderen%20voor%20Kinderen&amp;type=video&amp;icon=star.fill&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FgvHpI_6Bq_4%2Fhq720.jpg&amp;item=yt:N2Rl9hEJVKE:Hupsakee&amp;item=yt:fAElk6S2gZg:Raar%20maar%20waar&amp;item=yt:xtgl2E7BVPg:Haai-alarm%21&amp;item=yt:cPDKS45RhkA:Red%20de%20bij&amp;item=yt:Agy0kqdMBDE:Reis%20mee%21&amp;item=yt:iYHe2V-zwkQ:Baila%20bailalaa&amp;item=yt:gvHpI_6Bq_4:Lekker%20eigenwijs">Voeg toe</a></td>
+        <td class="count">7</td>
+        <td class="ages">5+</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Kinderen%20voor%20Kinderen&amp;type=video&amp;icon=star.fill&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FgvHpI_6Bq_4%2Fhq720.jpg&amp;item=yt:N2Rl9hEJVKE:Hupsakee&amp;item=yt:fAElk6S2gZg:Raar%20maar%20waar&amp;item=yt:xtgl2E7BVPg:Haai-alarm%21&amp;item=yt:cPDKS45RhkA:Red%20de%20bij&amp;item=yt:Agy0kqdMBDE:Reis%20mee%21&amp;item=yt:iYHe2V-zwkQ:Baila%20bailalaa&amp;item=yt:gvHpI_6Bq_4:Lekker%20eigenwijs">Voeg toe</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Disney&amp;type=video&amp;icon=wand.and.stars&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FcPAbx5kgCJo%2Fhq720.jpg&amp;item=yt:moSFlvxnbgk:Let%20It%20Go&amp;item=yt:cPAbx5kgCJo:How%20Far%20I%27ll%20Go&amp;item=yt:79DijItQXMM:You%27re%20Welcome&amp;item=yt:bvWRMAU6V-c:We%20Don%27t%20Talk%20About%20Bruno&amp;item=yt:c6rP-YP4c5I:Try%20Everything" aria-label="Disney"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/cPAbx5kgCJo/hq720.jpg" alt="" loading="lazy" style="background:#78828e"><span><a href="#disney">Disney</a><span class="sub">Videotegel</span></span></div></td>
-        <td>5</td>
-        <td>4+</td>
-        <td><a class="add small" href="burrow://playlist?name=Disney&amp;type=video&amp;icon=wand.and.stars&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FcPAbx5kgCJo%2Fhq720.jpg&amp;item=yt:moSFlvxnbgk:Let%20It%20Go&amp;item=yt:cPAbx5kgCJo:How%20Far%20I%27ll%20Go&amp;item=yt:79DijItQXMM:You%27re%20Welcome&amp;item=yt:bvWRMAU6V-c:We%20Don%27t%20Talk%20About%20Bruno&amp;item=yt:c6rP-YP4c5I:Try%20Everything">Voeg toe</a></td>
+        <td class="count">5</td>
+        <td class="ages">4+</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Disney&amp;type=video&amp;icon=wand.and.stars&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FcPAbx5kgCJo%2Fhq720.jpg&amp;item=yt:moSFlvxnbgk:Let%20It%20Go&amp;item=yt:cPAbx5kgCJo:How%20Far%20I%27ll%20Go&amp;item=yt:79DijItQXMM:You%27re%20Welcome&amp;item=yt:bvWRMAU6V-c:We%20Don%27t%20Talk%20About%20Bruno&amp;item=yt:c6rP-YP4c5I:Try%20Everything">Voeg toe</a></td>
       </tr>
     </tbody>
   </table>
+
+  <div class="bulk" hidden><a class="add" id="add-selected" href="#">Geselecteerde toevoegen aan Burrow<span class="badge"></span></a></div>
 
   <p class="note">De gratis versie voegt de eerste drie items van een playlist toe; met de ontgrendeling komen ze er allemaal in. Alles speelt af via YouTube, dus er is internet nodig en het werkt zolang YouTube dat toestaat. De leeftijden zijn een ruwe richtlijn.</p>
 

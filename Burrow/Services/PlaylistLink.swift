@@ -21,6 +21,14 @@ import Foundation
 /// only downloaded once the parent adds the playlist; the icon is what the
 /// tile gets when the download fails.
 ///
+/// Several playlists can travel together, for the website's "Add selected":
+///
+///     burrow://playlists?playlist=<query>&playlist=<query>
+///
+/// Each `playlist` value is the query of a single playlist link, from `name=`
+/// on, escaped once more so its own `&` and `=` stay inside it.
+/// `PlaylistLink.playlists(from:)` reads both kinds of link.
+///
 /// The format is meant to be writable by hand, so parsing is forgiving: an item
 /// it cannot read, or one that does not fit the tile type, is left out rather
 /// than failing the whole link.
@@ -34,6 +42,10 @@ struct PlaylistLink: Hashable, Sendable {
 
     static let scheme = "burrow"
     private static let host = "playlist"
+    private static let bundleHost = "playlists"
+
+    /// The most playlists one link may carry.
+    static let maximumPlaylists = 50
 
     /// The most a link may carry: a full playlist, and no more.
     static let maximumItems = ProGate.Limit.mediaItemsPerTile.maximum(hasFullAccess: true)
@@ -128,6 +140,49 @@ struct PlaylistLink: Hashable, Sendable {
         var components = URLComponents()
         components.scheme = Self.scheme
         components.host = Self.host
+        components.percentEncodedQueryItems = percentEncodedQueryItems
+        // Every component is set from known-good values, so this cannot fail.
+        return components.url!
+    }
+
+    /// One link for several playlists: a plain playlist link when there is only
+    /// one, so it reads in any version of the app.
+    static func url(for playlists: [PlaylistLink]) -> URL {
+        if playlists.count == 1 { return playlists[0].url }
+        var components = URLComponents()
+        components.scheme = scheme
+        components.host = bundleHost
+        components.percentEncodedQueryItems = playlists.map { playlist in
+            var single = URLComponents()
+            single.percentEncodedQueryItems = playlist.percentEncodedQueryItems
+            return URLQueryItem(
+                name: "playlist",
+                value: (single.percentEncodedQuery ?? "").addingPercentEncoding(withAllowedCharacters: unescapedCharacters)
+            )
+        }
+        return components.url!
+    }
+
+    /// Reads a playlist link or a link of several playlists. `nil` when it is
+    /// not a Burrow link at all; empty when it is, but no playlist in it could
+    /// be read. A playlist in a bundle that cannot be read is left out.
+    static func playlists(from url: URL) -> [PlaylistLink]? {
+        guard url.scheme?.lowercased() == scheme else { return nil }
+        guard url.host()?.lowercased() == bundleHost else {
+            return PlaylistLink(url: url).map { [$0] } ?? []
+        }
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let playlists = query
+            .filter { $0.name == "playlist" }
+            .compactMap { item in
+                item.value
+                    .flatMap { URL(string: "\(scheme)://\(host)?\($0)") }
+                    .flatMap(PlaylistLink.init(url:))
+            }
+        return Array(playlists.prefix(maximumPlaylists))
+    }
+
+    private var percentEncodedQueryItems: [URLQueryItem] {
         var pairs = [("name", title), ("type", category.rawValue)]
         if let icon { pairs.append(("icon", icon)) }
         if let color { pairs.append(("color", color)) }
@@ -141,14 +196,12 @@ struct PlaylistLink: Hashable, Sendable {
         }
         // Escaped by hand: `URLComponents` leaves `&`, `=` and `+` in a value
         // alone, and each of those would change what the link means.
-        components.percentEncodedQueryItems = pairs.map { name, value in
+        return pairs.map { name, value in
             URLQueryItem(
                 name: name,
                 value: value.addingPercentEncoding(withAllowedCharacters: Self.unescapedCharacters)
             )
         }
-        // Every component is set from known-good values, so this cannot fail.
-        return components.url!
     }
 
     /// Letters, digits, the four unreserved marks, and the colon that

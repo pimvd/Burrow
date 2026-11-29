@@ -70,8 +70,8 @@ struct RootView: View {
             // A playlist link only ever proposes a tile. Adding it happens in
             // the parent area, behind the gate, so a child tapping a link in
             // Messages cannot change their own tiles.
-            guard url.scheme?.lowercased() == PlaylistLink.scheme else { return }
-            router.openParentArea(at: .playlistLink(PlaylistLink(url: url)))
+            guard let playlists = PlaylistLink.playlists(from: url) else { return }
+            router.openParentArea(at: .playlistLinks(playlists))
         }
         .onReceive(NotificationCenter.default.publisher(for: .burrowOpenExportScreen)) { _ in
             // Tapping the monthly reminder goes straight to the export screen,
