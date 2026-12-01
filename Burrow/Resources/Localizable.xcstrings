@@ -906,6 +906,35 @@
         }
       }
     },
+    "Add playlists": {
+      "comment": "Playlist link import title, several playlists",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir listas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des playlists"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists toevoegen"
+          }
+        }
+      }
+    },
     "Add profile": {
       "comment": "Toolbar button",
       "localizations": {
@@ -960,6 +989,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tegel toevoegen"
+          }
+        }
+      }
+    },
+    "Add tiles": {
+      "comment": "Playlist link import button, several playlists",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kacheln hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir mosaicos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter les tuiles"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegels toevoegen"
           }
         }
       }
@@ -6296,6 +6354,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afspeellijst"
+          }
+        }
+      }
+    },
+    "Playlists": {
+      "comment": "Playlist link import section, several playlists",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playlists"
           }
         }
       }

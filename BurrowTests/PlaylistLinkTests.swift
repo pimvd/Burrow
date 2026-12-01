@@ -111,4 +111,62 @@ struct PlaylistLinkTests {
         ))
         #expect(plain.image == nil)
     }
+
+    // MARK: - Several playlists in one link
+
+    @Test("Several playlists travel in one link and read back exactly")
+    func bundleRoundTrip() throws {
+        let playlists = [
+            PlaylistLink(
+                title: "Rock & Roll = fun",
+                category: .music,
+                items: [.init(type: .youtube, identifier: "dQw4w9WgXcQ", title: "Part 1: 50% & more")],
+                icon: "music.note",
+                color: "sage",
+                image: URL(string: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hq720.jpg")
+            ),
+            PlaylistLink(
+                title: "Car",
+                category: .video,
+                items: [.init(type: .youtube, identifier: "abcdefghijk", title: nil)]
+            )
+        ]
+        let url = PlaylistLink.url(for: playlists)
+        #expect(url.host() == "playlists")
+        #expect(PlaylistLink.playlists(from: url) == playlists)
+    }
+
+    @Test("The bundle the website writes reads")
+    func websiteBundle() throws {
+        let url = try #require(URL(string:
+            "burrow://playlists?playlist=name%3DBed%2520time%26type%3Dmusic%26item%3Dyt:dQw4w9WgXcQ:Twinkle"
+            + "&playlist=name%3DCar%26type%3Dvideo%26item%3Dyt:abcdefghijk"
+        ))
+        let parsed = try #require(PlaylistLink.playlists(from: url))
+        #expect(parsed.map(\.title) == ["Bed time", "Car"])
+        #expect(parsed[0].items.first?.title == "Twinkle")
+        #expect(parsed[1].category == .video)
+    }
+
+    @Test("A playlist in a bundle that cannot be read is left out")
+    func bundleBadPlaylist() throws {
+        let url = try #require(URL(string:
+            "burrow://playlists?playlist=type%3Dmusic%26item%3Dyt:short&playlist=name%3DCar%26type%3Dvideo%26item%3Dyt:abcdefghijk"
+        ))
+        #expect(PlaylistLink.playlists(from: url)?.map(\.title) == ["Car"])
+        let empty = try #require(URL(string: "burrow://playlists?playlist=nonsense"))
+        #expect(PlaylistLink.playlists(from: empty) == [])
+    }
+
+    @Test("A single link and other links go through the same reader")
+    func singleThroughBundleReader() throws {
+        let single = try #require(URL(string: "burrow://playlist?name=Car&type=video&item=yt:dQw4w9WgXcQ"))
+        #expect(PlaylistLink.playlists(from: single)?.map(\.title) == ["Car"])
+        let one = PlaylistLink(title: "Car", category: .video, items: [.init(type: .youtube, identifier: "dQw4w9WgXcQ", title: nil)])
+        #expect(PlaylistLink.url(for: [one]) == one.url)
+        let otherBurrow = try #require(URL(string: "burrow://settings"))
+        #expect(PlaylistLink.playlists(from: otherBurrow) == [])
+        let website = try #require(URL(string: "https://example.com"))
+        #expect(PlaylistLink.playlists(from: website) == nil)
+    }
 }

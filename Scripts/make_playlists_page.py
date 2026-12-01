@@ -17,6 +17,14 @@ exists and allows embedding before republishing: YouTube's oEmbed endpoint
 answers 401 for a video that may not be embedded and 404 for one that is gone,
 and names the channel otherwise. Scripts/check_playlists.py does that for
 every file.
+
+The overview table has a checkbox per playlist. Ticking several shows an "Add
+selected" button whose link carries them all, in the app's bundle format:
+burrow://playlists?playlist=<query>&playlist=<query>, each value the query of
+one playlist link escaped once more (see PlaylistLink.playlists(from:)). One
+ticked playlist gets its plain link, which every version of the app reads.
+The checkboxes need JavaScript; without it they stay hidden and each playlist
+keeps its own Add button.
 """
 import html
 import json
@@ -47,8 +55,8 @@ def filename(lang):
     return "playlists.html" if lang == "nl" else f"playlists-{lang}.html"
 
 
-# The words on each page. The button names in the intro (`add`, `add_tile`)
-# must match the app's own String Catalog for that language. Burrow has no
+# The words on each page. The button names in the intros (`add`, `Add tile`,
+# `Add tiles`) must match the app's own String Catalog for that language. Burrow has no
 # Italian translation, so iOS shows it in English, and the Italian page names
 # the English button.
 TEXT = {
@@ -56,6 +64,8 @@ TEXT = {
         "badge": "Download on the App Store",
         "title": "Playlists",
         "intro": "Ready-made playlists for Burrow, in English. Open this page on the iPhone or iPad that has Burrow and tap <em>Add</em>. Burrow asks for the grown-up's year of birth, shows you the playlist, and adds it as a tile, with its own picture, only once you choose one or more profiles and tap <em>Add tile</em>.",
+        "intro_many": "To add several playlists in one go, tick them in the table and tap <em>Add selected to Burrow</em>. Burrow lists them all and adds them with <em>Add tiles</em>.",
+        "select_all": "Select all", "add_selected": "Add selected to Burrow",
         "other": "Playlists in other languages",
         "playlist": "Playlist", "items": "Items", "ages": "Ages",
         "add": "Add", "add_big": "Add to Burrow",
@@ -69,6 +79,8 @@ TEXT = {
         "badge": "Download in de App Store",
         "title": "Playlists",
         "intro": "Kant-en-klare playlists voor Burrow, in het Nederlands. Open deze pagina op de iPhone of iPad met Burrow en tik op <em>Voeg toe</em>. Burrow vraagt naar het geboortejaar van de volwassene, laat de playlist zien en voegt hem pas als tegel toe, met een eigen plaatje, als je een of meer profielen kiest en op <em>Tegel toevoegen</em> tikt.",
+        "intro_many": "Wil je er meerdere tegelijk toevoegen? Vink ze aan in de tabel en tik op <em>Geselecteerde toevoegen aan Burrow</em>. Burrow laat ze allemaal zien en voegt ze toe met <em>Tegels toevoegen</em>.",
+        "select_all": "Alles selecteren", "add_selected": "Geselecteerde toevoegen aan Burrow",
         "other": "Playlists in andere talen",
         "playlist": "Playlist", "items": "Items", "ages": "Leeftijd",
         "add": "Voeg toe", "add_big": "Voeg toe aan Burrow",
@@ -82,6 +94,8 @@ TEXT = {
         "badge": "Laden im App Store",
         "title": "Playlists",
         "intro": "Fertige Playlists für Burrow, auf Deutsch. Öffne diese Seite auf dem iPhone oder iPad mit Burrow und tippe auf <em>Hinzufügen</em>. Burrow fragt nach dem Geburtsjahr eines Erwachsenen, zeigt dir die Playlist und fügt sie erst als Kachel mit eigenem Bild hinzu, wenn du ein oder mehrere Profile wählst und auf <em>Kachel hinzufügen</em> tippst.",
+        "intro_many": "Um mehrere Playlists auf einmal hinzuzufügen, hake sie in der Tabelle an und tippe auf <em>Auswahl zu Burrow hinzufügen</em>. Burrow zeigt sie alle und fügt sie mit <em>Kacheln hinzufügen</em> hinzu.",
+        "select_all": "Alle auswählen", "add_selected": "Auswahl zu Burrow hinzufügen",
         "other": "Playlists in anderen Sprachen",
         "playlist": "Playlist", "items": "Titel", "ages": "Alter",
         "add": "Hinzufügen", "add_big": "Zu Burrow hinzufügen",
@@ -95,6 +109,8 @@ TEXT = {
         "badge": "Télécharger dans l'App Store",
         "title": "Playlists",
         "intro": "Des playlists toutes prêtes pour Burrow, en français. Ouvrez cette page sur l'iPhone ou l'iPad où Burrow est installé et touchez <em>Ajouter</em>. Burrow demande l'année de naissance de l'adulte, vous montre la playlist et ne l'ajoute comme tuile, avec sa propre image, qu'une fois que vous avez choisi un ou plusieurs profils et touché <em>Ajouter la tuile</em>.",
+        "intro_many": "Pour ajouter plusieurs playlists d'un coup, cochez-les dans le tableau et touchez <em>Ajouter la sélection à Burrow</em>. Burrow les affiche toutes et les ajoute avec <em>Ajouter les tuiles</em>.",
+        "select_all": "Tout sélectionner", "add_selected": "Ajouter la sélection à Burrow",
         "other": "Playlists dans d'autres langues",
         "playlist": "Playlist", "items": "Titres", "ages": "Âge",
         "add": "Ajouter", "add_big": "Ajouter à Burrow",
@@ -108,6 +124,8 @@ TEXT = {
         "badge": "Consíguelo en el App Store",
         "title": "Playlists",
         "intro": "Listas listas para usar en Burrow, en español. Abre esta página en el iPhone o iPad que tiene Burrow y toca <em>Añadir</em>. Burrow pide el año de nacimiento de un adulto, te muestra la lista y solo la añade como mosaico, con su propia imagen, cuando eliges uno o más perfiles y tocas <em>Añadir mosaico</em>.",
+        "intro_many": "Para añadir varias listas a la vez, márcalas en la tabla y toca <em>Añadir selección a Burrow</em>. Burrow las muestra todas y las añade con <em>Añadir mosaicos</em>.",
+        "select_all": "Seleccionar todo", "add_selected": "Añadir selección a Burrow",
         "other": "Listas en otros idiomas",
         "playlist": "Lista", "items": "Elementos", "ages": "Edad",
         "add": "Añadir", "add_big": "Añadir a Burrow",
@@ -121,6 +139,8 @@ TEXT = {
         "badge": "Scarica su App Store",
         "title": "Playlist",
         "intro": "Playlist pronte per Burrow, in italiano. Apri questa pagina sull'iPhone o sull'iPad con Burrow e tocca <em>Aggiungi</em>. Burrow chiede l'anno di nascita di un adulto, ti mostra la playlist e la aggiunge come riquadro, con la sua immagine, solo dopo che hai scelto uno o più profili e toccato <em>Add tile</em>. Burrow non è ancora tradotto in italiano, quindi l'app appare in inglese.",
+        "intro_many": "Per aggiungere più playlist in una volta, selezionale nella tabella e tocca <em>Aggiungi selezionate a Burrow</em>. Burrow le mostra tutte e le aggiunge con <em>Add tiles</em>.",
+        "select_all": "Seleziona tutto", "add_selected": "Aggiungi selezionate a Burrow",
         "other": "Playlist in altre lingue",
         "playlist": "Playlist", "items": "Brani", "ages": "Età",
         "add": "Aggiungi", "add_big": "Aggiungi a Burrow",
@@ -178,12 +198,15 @@ def image(playlist):
     return f"https://i.ytimg.com/vi/{playlist['image']}/hq720.jpg"
 
 
-def link(playlist):
+def query(playlist):
     pairs = [("name", playlist["name"]), ("type", playlist["type"]), ("icon", playlist["icon"]),
              ("color", playlist["color"]), ("image", image(playlist))]
     pairs += [("item", f"yt:{video_id}:{title}") for video_id, title in playlist["items"]]
-    query = "&".join(f"{key}={quote(value, safe=SAFE)}" for key, value in pairs)
-    return f"burrow://playlist?{query}"
+    return "&".join(f"{key}={quote(value, safe=SAFE)}" for key, value in pairs)
+
+
+def link(playlist):
+    return f"burrow://playlist?{query(playlist)}"
 
 
 def anchor(playlist):
@@ -196,11 +219,14 @@ def swatch(playlist, size=""):
 
 
 def row(playlist, t):
+    # The checkbox carries the playlist's query; the script on the page puts
+    # the ticked ones together into one link.
     return f"""      <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="{html.escape(query(playlist))}" aria-label="{html.escape(playlist["name"])}"></td>
         <td><div class="name">{swatch(playlist)}<span><a href="#{anchor(playlist)}">{html.escape(playlist["name"])}</a><span class="sub">{t[playlist["type"]]}</span></span></div></td>
-        <td>{len(playlist["items"])}</td>
-        <td>{html.escape(playlist["ages"])}</td>
-        <td><a class="add small" href="{html.escape(link(playlist))}">{t["add"]}</a></td>
+        <td class="count">{len(playlist["items"])}</td>
+        <td class="ages">{html.escape(playlist["ages"])}</td>
+        <td class="action"><a class="add small" href="{html.escape(link(playlist))}">{t["add"]}</a></td>
       </tr>"""
 
 
@@ -248,6 +274,39 @@ def alternates():
     return "\n".join(f'  <link rel="alternate" hreflang="{lang}" href="{filename(lang)}">' for lang in LANGUAGES)
 
 
+# Ticking playlists in the table shows one button that adds them all. One
+# ticked playlist gets its own plain link; several go into a bundle link.
+SCRIPT = """    document.documentElement.classList.add("js");
+    addEventListener("DOMContentLoaded", function () {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("input[name=pick]"));
+      var all = document.getElementById("pick-all");
+      var bar = document.querySelector(".bulk");
+      var button = document.getElementById("add-selected");
+      var badge = button.querySelector(".badge");
+      function update() {
+        var picked = boxes.filter(function (box) { return box.checked; });
+        all.checked = picked.length === boxes.length;
+        all.indeterminate = picked.length > 0 && !all.checked;
+        bar.hidden = picked.length === 0;
+        document.body.classList.toggle("picking", picked.length > 0);
+        badge.textContent = picked.length;
+        button.href = picked.length === 1
+          ? "burrow://playlist?" + picked[0].value
+          : "burrow://playlists?" + picked.map(function (box) {
+              return "playlist=" + encodeURIComponent(box.value);
+            }).join("&");
+      }
+      boxes.forEach(function (box) { box.addEventListener("change", update); });
+      all.addEventListener("change", function () {
+        boxes.forEach(function (box) { box.checked = all.checked; });
+        update();
+      });
+      // The browser may bring ticks back when the page is opened again.
+      addEventListener("pageshow", update);
+      update();
+    });"""
+
+
 PAGE = """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -269,11 +328,19 @@ PAGE = """<!DOCTYPE html>
     table {{ width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-variant-numeric: tabular-nums; }}
     th, td {{ text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4e4e4; vertical-align: middle; }}
     th {{ font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: #666; font-weight: 600; }}
-    td:nth-child(2), th:nth-child(2) {{ text-align: right; }}
-    td:nth-child(3) {{ white-space: nowrap; }}
+    .count {{ text-align: right; }}
+    td.ages {{ white-space: nowrap; }}
     .sub {{ display: block; color: #666; font-size: 0.8em; }}
-    td:last-child, th:last-child {{ text-align: right; }}
-    td:first-child a {{ font-weight: 600; text-decoration: none; }}
+    .action {{ text-align: right; }}
+    .name a {{ font-weight: 600; text-decoration: none; }}
+    .pick, .js-only, .bulk {{ display: none; }}
+    .js .pick {{ display: table-cell; width: 28px; padding-right: 0; }}
+    .js .js-only {{ display: block; }}
+    .pick input {{ width: 22px; height: 22px; margin: 0; accent-color: #67879f; vertical-align: middle; }}
+    .js .bulk:not([hidden]) {{ display: flex; position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.94); border-top: 1px solid #ddd; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }}
+    .bulk a.add {{ display: inline-flex; align-items: center; text-align: center; }}
+    .bulk .badge {{ flex: none; min-width: 1.4em; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #fff; color: #4c6a80; font-size: 0.9em; text-align: center; }}
+    body.picking {{ padding-bottom: 80px; }}
     ol {{ color: #444; }}
     .note {{ color: #666; font-size: 0.9em; }}
     .art {{ width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }}
@@ -282,8 +349,8 @@ PAGE = """<!DOCTYPE html>
     p.store a {{ display: inline-block; line-height: 0; }}
     p.store img {{ height: 44px; width: auto; }}
     @media (max-width: 520px) {{
-      th:nth-child(2), td:nth-child(2) {{ display: none; }}
-      td:nth-child(3) {{ white-space: normal; }}
+      .count {{ display: none; }}
+      td.ages {{ white-space: normal; }}
       th, td {{ padding: 8px 4px; }}
       a.add.small {{ padding: 4px 10px; }}
       .name {{ gap: 8px; }}
@@ -295,8 +362,14 @@ PAGE = """<!DOCTYPE html>
       a.add {{ background: #92adc4; color: #111; }}
       a.lang {{ border-color: #92adc4; color: #92adc4; }}
       a.lang[aria-current] {{ background: #92adc4; color: #111; }}
+      .pick input {{ accent-color: #92adc4; }}
+      .js .bulk:not([hidden]) {{ background: rgba(17, 17, 17, 0.94); border-color: #333; }}
+      .bulk .badge {{ background: #111; color: #92adc4; }}
     }}
   </style>
+  <script>
+{script}
+  </script>
 </head>
 <body>
   <h1>Burrow — {title}</h1>
@@ -306,6 +379,7 @@ PAGE = """<!DOCTYPE html>
   </nav>
 
   <p>{intro}</p>
+  <p class="js-only">{intro_many}</p>
 
   <p class="store"><a href="{store}"><picture>
     <source srcset="badges/app-store-{badge}-white.svg" media="(prefers-color-scheme: dark)">
@@ -314,12 +388,14 @@ PAGE = """<!DOCTYPE html>
 
   <table>
     <thead>
-      <tr><th>{th_playlist}</th><th>{th_items}</th><th>{th_ages}</th><th></th></tr>
+      <tr><th class="pick"><input type="checkbox" id="pick-all" aria-label="{select_all}" title="{select_all}"></th><th>{th_playlist}</th><th class="count">{th_items}</th><th>{th_ages}</th><th></th></tr>
     </thead>
     <tbody>
 {rows}
     </tbody>
   </table>
+
+  <div class="bulk" hidden><a class="add" id="add-selected" href="#">{add_selected}<span class="badge"></span></a></div>
 
   <p class="note">{note}</p>
 {sections}
@@ -342,7 +418,9 @@ def page(lang):
         alternates=alternates(),
         other=t["other"],
         buttons=language_buttons(lang),
-        intro=t["intro"],
+        intro=t["intro"], intro_many=t["intro_many"],
+        select_all=html.escape(t["select_all"]), add_selected=t["add_selected"],
+        script=SCRIPT,
         store=STORE, badge=BADGE[lang], badge_alt=html.escape(t["badge"]),
         th_playlist=t["playlist"], th_items=t["items"], th_ages=t["ages"],
         rows="\n".join(row(p, t) for p in playlists),

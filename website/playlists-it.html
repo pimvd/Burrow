@@ -24,11 +24,19 @@
     table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-variant-numeric: tabular-nums; }
     th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e4e4e4; vertical-align: middle; }
     th { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; color: #666; font-weight: 600; }
-    td:nth-child(2), th:nth-child(2) { text-align: right; }
-    td:nth-child(3) { white-space: nowrap; }
+    .count { text-align: right; }
+    td.ages { white-space: nowrap; }
     .sub { display: block; color: #666; font-size: 0.8em; }
-    td:last-child, th:last-child { text-align: right; }
-    td:first-child a { font-weight: 600; text-decoration: none; }
+    .action { text-align: right; }
+    .name a { font-weight: 600; text-decoration: none; }
+    .pick, .js-only, .bulk { display: none; }
+    .js .pick { display: table-cell; width: 28px; padding-right: 0; }
+    .js .js-only { display: block; }
+    .pick input { width: 22px; height: 22px; margin: 0; accent-color: #67879f; vertical-align: middle; }
+    .js .bulk:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.94); border-top: 1px solid #ddd; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .bulk a.add { display: inline-flex; align-items: center; text-align: center; }
+    .bulk .badge { flex: none; min-width: 1.4em; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #fff; color: #4c6a80; font-size: 0.9em; text-align: center; }
+    body.picking { padding-bottom: 80px; }
     ol { color: #444; }
     .note { color: #666; font-size: 0.9em; }
     .art { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
@@ -37,8 +45,8 @@
     p.store a { display: inline-block; line-height: 0; }
     p.store img { height: 44px; width: auto; }
     @media (max-width: 520px) {
-      th:nth-child(2), td:nth-child(2) { display: none; }
-      td:nth-child(3) { white-space: normal; }
+      .count { display: none; }
+      td.ages { white-space: normal; }
       th, td { padding: 8px 4px; }
       a.add.small { padding: 4px 10px; }
       .name { gap: 8px; }
@@ -50,8 +58,42 @@
       a.add { background: #92adc4; color: #111; }
       a.lang { border-color: #92adc4; color: #92adc4; }
       a.lang[aria-current] { background: #92adc4; color: #111; }
+      .pick input { accent-color: #92adc4; }
+      .js .bulk:not([hidden]) { background: rgba(17, 17, 17, 0.94); border-color: #333; }
+      .bulk .badge { background: #111; color: #92adc4; }
     }
   </style>
+  <script>
+    document.documentElement.classList.add("js");
+    addEventListener("DOMContentLoaded", function () {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("input[name=pick]"));
+      var all = document.getElementById("pick-all");
+      var bar = document.querySelector(".bulk");
+      var button = document.getElementById("add-selected");
+      var badge = button.querySelector(".badge");
+      function update() {
+        var picked = boxes.filter(function (box) { return box.checked; });
+        all.checked = picked.length === boxes.length;
+        all.indeterminate = picked.length > 0 && !all.checked;
+        bar.hidden = picked.length === 0;
+        document.body.classList.toggle("picking", picked.length > 0);
+        badge.textContent = picked.length;
+        button.href = picked.length === 1
+          ? "burrow://playlist?" + picked[0].value
+          : "burrow://playlists?" + picked.map(function (box) {
+              return "playlist=" + encodeURIComponent(box.value);
+            }).join("&");
+      }
+      boxes.forEach(function (box) { box.addEventListener("change", update); });
+      all.addEventListener("change", function () {
+        boxes.forEach(function (box) { box.checked = all.checked; });
+        update();
+      });
+      // The browser may bring ticks back when the page is opened again.
+      addEventListener("pageshow", update);
+      update();
+    });
+  </script>
 </head>
 <body>
   <h1>Burrow — Playlist</h1>
@@ -66,6 +108,7 @@
   </nav>
 
   <p>Playlist pronte per Burrow, in italiano. Apri questa pagina sull'iPhone o sull'iPad con Burrow e tocca <em>Aggiungi</em>. Burrow chiede l'anno di nascita di un adulto, ti mostra la playlist e la aggiunge come riquadro, con la sua immagine, solo dopo che hai scelto uno o più profili e toccato <em>Add tile</em>. Burrow non è ancora tradotto in italiano, quindi l'app appare in inglese.</p>
+  <p class="js-only">Per aggiungere più playlist in una volta, selezionale nella tabella e tocca <em>Aggiungi selezionate a Burrow</em>. Burrow le mostra tutte e le aggiunge con <em>Add tiles</em>.</p>
 
   <p class="store"><a href="https://apps.apple.com/app/id6837952478"><picture>
     <source srcset="badges/app-store-it-it-white.svg" media="(prefers-color-scheme: dark)">
@@ -74,47 +117,55 @@
 
   <table>
     <thead>
-      <tr><th>Playlist</th><th>Brani</th><th>Età</th><th></th></tr>
+      <tr><th class="pick"><input type="checkbox" id="pick-all" aria-label="Seleziona tutto" title="Seleziona tutto"></th><th>Playlist</th><th class="count">Brani</th><th>Età</th><th></th></tr>
     </thead>
     <tbody>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Zecchino%20d%27Oro&amp;type=video&amp;icon=music.mic&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FwoNyVWjndAQ%2Fhq720.jpg&amp;item=yt:woNyVWjndAQ:Il%20coccodrillo%20come%20fa%3F&amp;item=yt:z_aVNv_gNdM:Volevo%20un%20gatto%20nero&amp;item=yt:-F7syuC4RVw:Il%20pulcino%20ballerino&amp;item=yt:2jDOj0Xhcc8:Quarantaquattro%20gatti&amp;item=yt:-xL2Y2HKEI8:Il%20caff%C3%A8%20della%20Peppina&amp;item=yt:huin_8FAJaM:Il%20valzer%20del%20moscerino&amp;item=yt:gMP70rl6A6k:Torero%20Camomillo&amp;item=yt:96hl0OON-DU:Le%20tagliatelle%20di%20nonna%20Pina" aria-label="Zecchino d&#x27;Oro"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/woNyVWjndAQ/hq720.jpg" alt="" loading="lazy" style="background:#67879f"><span><a href="#zecchino-d-oro">Zecchino d&#x27;Oro</a><span class="sub">Riquadro video</span></span></div></td>
-        <td>8</td>
-        <td>2–8</td>
-        <td><a class="add small" href="burrow://playlist?name=Zecchino%20d%27Oro&amp;type=video&amp;icon=music.mic&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FwoNyVWjndAQ%2Fhq720.jpg&amp;item=yt:woNyVWjndAQ:Il%20coccodrillo%20come%20fa%3F&amp;item=yt:z_aVNv_gNdM:Volevo%20un%20gatto%20nero&amp;item=yt:-F7syuC4RVw:Il%20pulcino%20ballerino&amp;item=yt:2jDOj0Xhcc8:Quarantaquattro%20gatti&amp;item=yt:-xL2Y2HKEI8:Il%20caff%C3%A8%20della%20Peppina&amp;item=yt:huin_8FAJaM:Il%20valzer%20del%20moscerino&amp;item=yt:gMP70rl6A6k:Torero%20Camomillo&amp;item=yt:96hl0OON-DU:Le%20tagliatelle%20di%20nonna%20Pina">Aggiungi</a></td>
+        <td class="count">8</td>
+        <td class="ages">2–8</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Zecchino%20d%27Oro&amp;type=video&amp;icon=music.mic&amp;color=sage&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FwoNyVWjndAQ%2Fhq720.jpg&amp;item=yt:woNyVWjndAQ:Il%20coccodrillo%20come%20fa%3F&amp;item=yt:z_aVNv_gNdM:Volevo%20un%20gatto%20nero&amp;item=yt:-F7syuC4RVw:Il%20pulcino%20ballerino&amp;item=yt:2jDOj0Xhcc8:Quarantaquattro%20gatti&amp;item=yt:-xL2Y2HKEI8:Il%20caff%C3%A8%20della%20Peppina&amp;item=yt:huin_8FAJaM:Il%20valzer%20del%20moscerino&amp;item=yt:gMP70rl6A6k:Torero%20Camomillo&amp;item=yt:96hl0OON-DU:Le%20tagliatelle%20di%20nonna%20Pina">Aggiungi</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Coccole%20Sonore&amp;type=video&amp;icon=ladybug.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FlReHGNMwHoM%2Fhq720.jpg&amp;item=yt:lReHGNMwHoM:Whiskey%20il%20ragnetto&amp;item=yt:vdOkdIOl8oM:La%20danza%20del%20serpente&amp;item=yt:f-KsGUshYCw:Batti%20batti%20le%20manine&amp;item=yt:l9n0Kk6TElw:La%20Mucca%20Lola&amp;item=yt:ygjARTiV4SM:Giro%20giro%20tondo&amp;item=yt:HXFnrsspw78:L%27elefante%20si%20dondolava&amp;item=yt:rs5k2sz87Po:La%20canzone%20dei%20giorni%20della%20settimana&amp;item=yt:Rs4CSUAW3IA:Se%20sei%20felice" aria-label="Coccole Sonore"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/lReHGNMwHoM/hq720.jpg" alt="" loading="lazy" style="background:#bd8773"><span><a href="#coccole-sonore">Coccole Sonore</a><span class="sub">Riquadro video</span></span></div></td>
-        <td>8</td>
-        <td>1–5</td>
-        <td><a class="add small" href="burrow://playlist?name=Coccole%20Sonore&amp;type=video&amp;icon=ladybug.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FlReHGNMwHoM%2Fhq720.jpg&amp;item=yt:lReHGNMwHoM:Whiskey%20il%20ragnetto&amp;item=yt:vdOkdIOl8oM:La%20danza%20del%20serpente&amp;item=yt:f-KsGUshYCw:Batti%20batti%20le%20manine&amp;item=yt:l9n0Kk6TElw:La%20Mucca%20Lola&amp;item=yt:ygjARTiV4SM:Giro%20giro%20tondo&amp;item=yt:HXFnrsspw78:L%27elefante%20si%20dondolava&amp;item=yt:rs5k2sz87Po:La%20canzone%20dei%20giorni%20della%20settimana&amp;item=yt:Rs4CSUAW3IA:Se%20sei%20felice">Aggiungi</a></td>
+        <td class="count">8</td>
+        <td class="ages">1–5</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Coccole%20Sonore&amp;type=video&amp;icon=ladybug.fill&amp;color=clay&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FlReHGNMwHoM%2Fhq720.jpg&amp;item=yt:lReHGNMwHoM:Whiskey%20il%20ragnetto&amp;item=yt:vdOkdIOl8oM:La%20danza%20del%20serpente&amp;item=yt:f-KsGUshYCw:Batti%20batti%20le%20manine&amp;item=yt:l9n0Kk6TElw:La%20Mucca%20Lola&amp;item=yt:ygjARTiV4SM:Giro%20giro%20tondo&amp;item=yt:HXFnrsspw78:L%27elefante%20si%20dondolava&amp;item=yt:rs5k2sz87Po:La%20canzone%20dei%20giorni%20della%20settimana&amp;item=yt:Rs4CSUAW3IA:Se%20sei%20felice">Aggiungi</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Ninne%20nanne&amp;type=video&amp;icon=moon.stars.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2F51XLjg7lasY%2Fhq720.jpg&amp;item=yt:51XLjg7lasY:Stella%20stellina&amp;item=yt:rqeDifbkW8w:Brilla%20brilla%20la%20stellina&amp;item=yt:wd5sO3gRGeo:Ninna%20nanna%20ninna%20oh&amp;item=yt:YKhnYyrCuV8:Ninna%20nanna%20di%20sua%20maest%C3%A0&amp;item=yt:2D3K8E5yAlU:Ninnaneve&amp;item=yt:Y56t0w2yH_8:Ninna%20nanna%20di%20pace&amp;item=yt:5fojlXdUMi8:Ninna%20nanna%2C%20buona%20notte" aria-label="Ninne nanne"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/51XLjg7lasY/hq720.jpg" alt="" loading="lazy" style="background:#988caf"><span><a href="#ninne-nanne">Ninne nanne</a><span class="sub">Riquadro video</span></span></div></td>
-        <td>7</td>
-        <td>Tutte le età</td>
-        <td><a class="add small" href="burrow://playlist?name=Ninne%20nanne&amp;type=video&amp;icon=moon.stars.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2F51XLjg7lasY%2Fhq720.jpg&amp;item=yt:51XLjg7lasY:Stella%20stellina&amp;item=yt:rqeDifbkW8w:Brilla%20brilla%20la%20stellina&amp;item=yt:wd5sO3gRGeo:Ninna%20nanna%20ninna%20oh&amp;item=yt:YKhnYyrCuV8:Ninna%20nanna%20di%20sua%20maest%C3%A0&amp;item=yt:2D3K8E5yAlU:Ninnaneve&amp;item=yt:Y56t0w2yH_8:Ninna%20nanna%20di%20pace&amp;item=yt:5fojlXdUMi8:Ninna%20nanna%2C%20buona%20notte">Aggiungi</a></td>
+        <td class="count">7</td>
+        <td class="ages">Tutte le età</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Ninne%20nanne&amp;type=video&amp;icon=moon.stars.fill&amp;color=lavender&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2F51XLjg7lasY%2Fhq720.jpg&amp;item=yt:51XLjg7lasY:Stella%20stellina&amp;item=yt:rqeDifbkW8w:Brilla%20brilla%20la%20stellina&amp;item=yt:wd5sO3gRGeo:Ninna%20nanna%20ninna%20oh&amp;item=yt:YKhnYyrCuV8:Ninna%20nanna%20di%20sua%20maest%C3%A0&amp;item=yt:2D3K8E5yAlU:Ninnaneve&amp;item=yt:Y56t0w2yH_8:Ninna%20nanna%20di%20pace&amp;item=yt:5fojlXdUMi8:Ninna%20nanna%2C%20buona%20notte">Aggiungi</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Bing&amp;type=video&amp;icon=hare.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FrO56JY_GURk%2Fhq720.jpg&amp;item=yt:rO56JY_GURk:La%20canzone%20dell%27arcobaleno&amp;item=yt:suoTCcltrOo:La%20canzone%20del%20Paperotto&amp;item=yt:LG682CHKK0s:La%20canzone%20del%20Quaqua-oke&amp;item=yt:_Li1MlFlpn8:La%20canzone%20per%20lavarsi%20i%20denti&amp;item=yt:urnOx9dh_Gg:Tanti%20auguri&amp;item=yt:iijNgoQ-yj8:Musica%21" aria-label="Bing"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/rO56JY_GURk/hq720.jpg" alt="" loading="lazy" style="background:#bfaf87"><span><a href="#bing">Bing</a><span class="sub">Riquadro video</span></span></div></td>
-        <td>6</td>
-        <td>1–4</td>
-        <td><a class="add small" href="burrow://playlist?name=Bing&amp;type=video&amp;icon=hare.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FrO56JY_GURk%2Fhq720.jpg&amp;item=yt:rO56JY_GURk:La%20canzone%20dell%27arcobaleno&amp;item=yt:suoTCcltrOo:La%20canzone%20del%20Paperotto&amp;item=yt:LG682CHKK0s:La%20canzone%20del%20Quaqua-oke&amp;item=yt:_Li1MlFlpn8:La%20canzone%20per%20lavarsi%20i%20denti&amp;item=yt:urnOx9dh_Gg:Tanti%20auguri&amp;item=yt:iijNgoQ-yj8:Musica%21">Aggiungi</a></td>
+        <td class="count">6</td>
+        <td class="ages">1–4</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Bing&amp;type=video&amp;icon=hare.fill&amp;color=sand&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FrO56JY_GURk%2Fhq720.jpg&amp;item=yt:rO56JY_GURk:La%20canzone%20dell%27arcobaleno&amp;item=yt:suoTCcltrOo:La%20canzone%20del%20Paperotto&amp;item=yt:LG682CHKK0s:La%20canzone%20del%20Quaqua-oke&amp;item=yt:_Li1MlFlpn8:La%20canzone%20per%20lavarsi%20i%20denti&amp;item=yt:urnOx9dh_Gg:Tanti%20auguri&amp;item=yt:iijNgoQ-yj8:Musica%21">Aggiungi</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Masha%20e%20Orso&amp;type=video&amp;icon=teddybear.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FyiTvdPKDcMs%2Fhq720.jpg&amp;item=yt:e13OX4MEV0o:Amici%20davvero&amp;item=yt:yiTvdPKDcMs:Un%20mondo%20da%20dipingere&amp;item=yt:NJXo9SdbrV8:Chi%20ha%20lasciato%20queste%20impronte&amp;item=yt:shT3Dp0xdVg:Masha%20cuoca%20perfetta&amp;item=yt:uxX996vcD4E:Quando%20sar%C3%B2%20grande&amp;item=yt:zR2s2nZPJnI:L%27igiene%20personale&amp;item=yt:c5dshoR8Ri8:Ninna%20nanna" aria-label="Masha e Orso"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/yiTvdPKDcMs/hq720.jpg" alt="" loading="lazy" style="background:#7b9679"><span><a href="#masha-e-orso">Masha e Orso</a><span class="sub">Riquadro video</span></span></div></td>
-        <td>7</td>
-        <td>3–8</td>
-        <td><a class="add small" href="burrow://playlist?name=Masha%20e%20Orso&amp;type=video&amp;icon=teddybear.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FyiTvdPKDcMs%2Fhq720.jpg&amp;item=yt:e13OX4MEV0o:Amici%20davvero&amp;item=yt:yiTvdPKDcMs:Un%20mondo%20da%20dipingere&amp;item=yt:NJXo9SdbrV8:Chi%20ha%20lasciato%20queste%20impronte&amp;item=yt:shT3Dp0xdVg:Masha%20cuoca%20perfetta&amp;item=yt:uxX996vcD4E:Quando%20sar%C3%B2%20grande&amp;item=yt:zR2s2nZPJnI:L%27igiene%20personale&amp;item=yt:c5dshoR8Ri8:Ninna%20nanna">Aggiungi</a></td>
+        <td class="count">7</td>
+        <td class="ages">3–8</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Masha%20e%20Orso&amp;type=video&amp;icon=teddybear.fill&amp;color=moss&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FyiTvdPKDcMs%2Fhq720.jpg&amp;item=yt:e13OX4MEV0o:Amici%20davvero&amp;item=yt:yiTvdPKDcMs:Un%20mondo%20da%20dipingere&amp;item=yt:NJXo9SdbrV8:Chi%20ha%20lasciato%20queste%20impronte&amp;item=yt:shT3Dp0xdVg:Masha%20cuoca%20perfetta&amp;item=yt:uxX996vcD4E:Quando%20sar%C3%B2%20grande&amp;item=yt:zR2s2nZPJnI:L%27igiene%20personale&amp;item=yt:c5dshoR8Ri8:Ninna%20nanna">Aggiungi</a></td>
       </tr>
       <tr>
+        <td class="pick"><input type="checkbox" name="pick" value="name=Disney&amp;type=music&amp;icon=sparkles&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FiFe0HxnUEDw%2Fhq720.jpg&amp;item=yt:MFyMDeUGEoM:Il%20cerchio%20della%20vita&amp;item=yt:4JP26f5yCtg:Un%20amico%20in%20me&amp;item=yt:iFe0HxnUEDw:All%27alba%20sorger%C3%B2&amp;item=yt:1glQDn9nyCU:Oltre%20l%27orizzonte&amp;item=yt:SGg3vMzIg5w:Non%20si%20nomina%20Bruno&amp;item=yt:Vu6eCeceLIs:Ricordami%20%28ninna%20nanna%29" aria-label="Disney"></td>
         <td><div class="name"><img class="art" src="https://i.ytimg.com/vi/iFe0HxnUEDw/hq720.jpg" alt="" loading="lazy" style="background:#78828e"><span><a href="#disney">Disney</a><span class="sub">Riquadro musica</span></span></div></td>
-        <td>6</td>
-        <td>3+</td>
-        <td><a class="add small" href="burrow://playlist?name=Disney&amp;type=music&amp;icon=sparkles&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FiFe0HxnUEDw%2Fhq720.jpg&amp;item=yt:MFyMDeUGEoM:Il%20cerchio%20della%20vita&amp;item=yt:4JP26f5yCtg:Un%20amico%20in%20me&amp;item=yt:iFe0HxnUEDw:All%27alba%20sorger%C3%B2&amp;item=yt:1glQDn9nyCU:Oltre%20l%27orizzonte&amp;item=yt:SGg3vMzIg5w:Non%20si%20nomina%20Bruno&amp;item=yt:Vu6eCeceLIs:Ricordami%20%28ninna%20nanna%29">Aggiungi</a></td>
+        <td class="count">6</td>
+        <td class="ages">3+</td>
+        <td class="action"><a class="add small" href="burrow://playlist?name=Disney&amp;type=music&amp;icon=sparkles&amp;color=slate&amp;image=https:%2F%2Fi.ytimg.com%2Fvi%2FiFe0HxnUEDw%2Fhq720.jpg&amp;item=yt:MFyMDeUGEoM:Il%20cerchio%20della%20vita&amp;item=yt:4JP26f5yCtg:Un%20amico%20in%20me&amp;item=yt:iFe0HxnUEDw:All%27alba%20sorger%C3%B2&amp;item=yt:1glQDn9nyCU:Oltre%20l%27orizzonte&amp;item=yt:SGg3vMzIg5w:Non%20si%20nomina%20Bruno&amp;item=yt:Vu6eCeceLIs:Ricordami%20%28ninna%20nanna%29">Aggiungi</a></td>
       </tr>
     </tbody>
   </table>
+
+  <div class="bulk" hidden><a class="add" id="add-selected" href="#">Aggiungi selezionate a Burrow<span class="badge"></span></a></div>
 
   <p class="note">La versione gratuita aggiunge i primi tre elementi di una playlist; lo sblocco li aggiunge tutti. Tutto viene riprodotto da YouTube, quindi serve una connessione a internet e funziona finché YouTube lo consente. Le età sono indicative.</p>
 

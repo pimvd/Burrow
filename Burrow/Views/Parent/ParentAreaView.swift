@@ -61,8 +61,8 @@ struct ParentAreaView: View {
             ExportImportView()
         case .purchase:
             PurchaseView()
-        case .playlistLink(let link):
-            PlaylistLinkImportView(link: link)
+        case .playlistLinks(let links):
+            PlaylistLinkImportView(links: links)
         }
     }
 }
