@@ -197,7 +197,14 @@ struct TileEditorView: View {
         }
         .sheet(isPresented: $isAddingMediaItem) {
             NavigationStack {
-                AddMediaItemView(category: category) { item in
+                AddMediaItemView(
+                    category: category,
+                    remainingSlots: ProGate.remaining(
+                        .mediaItemsPerTile,
+                        currentCount: mediaItems.count,
+                        hasFullAccess: store.hasFullAccess
+                    ) ?? ProGate.Limit.mediaItemsPerTile.maximum(hasFullAccess: store.hasFullAccess)
+                ) { item in
                     add(item)
                 }
             }

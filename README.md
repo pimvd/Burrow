@@ -152,6 +152,18 @@ each and adds one tile per playlist. The free limits apply as they do everywhere
 else; when the tiles run out part way, the ones that fit are added and the
 parent is told why the rest is not.
 
+**YouTube is searched on YouTube itself.** `YouTubeBrowserView`, under *Add item*
+→ *Search YouTube*, shows YouTube's mobile site in a web view with a bar
+underneath. Burrow never calls the YouTube Data API — whose free quota covers
+about a hundred searches a day for all users together — so there is no key, no
+quota and no server. It reads only the page's address (`YouTubePage`): on a
+video the parent can select it, on a playlist page select all of it, which reads
+that playlist's links from the page. Each pick is checked against YouTube's
+public oEmbed endpoint (`YouTubeOEmbed`) for its title and for whether it may be
+embedded, and the ones that may not are dropped. The browser cannot leave
+YouTube (`YouTubeBrowsing.mayOpen`), keeps its own cookies apart from the child's
+player, and lives behind the parental gate like the rest of the parent area.
+
 **Deleting is reversible for 14 days.** `TrashService` soft-deletes tiles and
 purges expired ones on launch, taking their media files, their usage rows and
 any sharing references with them.

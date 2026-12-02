@@ -101,7 +101,8 @@ Try everything free for 14 days. It costs nothing and there is nothing to cancel
 
 **What's New** — this version, up to 4000 characters
 
-Add several ready-made playlists in one go. On the playlists page at vandijkcloud.nl/Burrow, tick the ones you want and tap “Add selected to Burrow”. Burrow shows them all, and one tap gives each its own tile.
+• Search YouTube from the parent area and pick several videos, or a whole playlist, in one go.
+• Add several ready-made playlists at once: on the playlists page at vandijkcloud.nl/Burrow, tick the ones you want and tap “Add selected to Burrow”.
 
 ---
 
@@ -168,7 +169,8 @@ Ein Kauf, für immer. Kein Abo:
 
 **What's New** — this version, up to 4000 characters
 
-Mehrere fertige Playlists auf einmal hinzufügen. Hake auf der Playlist-Seite unter vandijkcloud.nl/Burrow die gewünschten an und tippe auf „Auswahl zu Burrow hinzufügen“. Burrow zeigt sie alle, und ein Tippen legt für jede eine eigene Kachel an.
+• Suche im Elternbereich auf YouTube und wähle mehrere Videos oder eine ganze Playlist auf einmal aus.
+• Mehrere fertige Playlists auf einmal hinzufügen: Hake auf der Playlist-Seite unter vandijkcloud.nl/Burrow die gewünschten an und tippe auf „Auswahl zu Burrow hinzufügen“.
 
 ---
 
@@ -235,7 +237,8 @@ Prueba todo gratis durante 14 días. No cuesta nada y no hay nada que cancelar.
 
 **What's New** — this version, up to 4000 characters
 
-Añade varias listas ya preparadas de una vez. En la página de listas de vandijkcloud.nl/Burrow, marca las que quieras y toca «Añadir selección a Burrow». Burrow las muestra todas y con un toque crea un mosaico para cada una.
+• Busca en YouTube desde la zona de padres y elige varios vídeos, o una lista entera, de una vez.
+• Añade varias listas ya preparadas a la vez: en la página de listas de vandijkcloud.nl/Burrow, marca las que quieras y toca «Añadir selección a Burrow».
 
 ---
 
@@ -302,7 +305,8 @@ Tout essayer gratuitement pendant 14 jours. Cela ne coûte rien et il n'y a rien
 
 **What's New** — this version, up to 4000 characters
 
-Ajoutez plusieurs playlists toutes prêtes d'un coup. Sur la page des playlists de vandijkcloud.nl/Burrow, cochez celles que vous voulez et touchez « Ajouter la sélection à Burrow ». Burrow les affiche toutes, et une seule touche crée une tuile pour chacune.
+• Cherchez sur YouTube depuis l'espace parents et choisissez plusieurs vidéos, ou toute une playlist, d'un coup.
+• Ajoutez plusieurs playlists toutes prêtes à la fois : sur la page des playlists de vandijkcloud.nl/Burrow, cochez celles que vous voulez et touchez « Ajouter la sélection à Burrow ».
 
 ---
 
@@ -369,7 +373,8 @@ Probeer 14 dagen alles gratis. Het kost niets en er is niets op te zeggen.
 
 **What's New** — this version, up to 4000 characters
 
-Voeg meerdere kant-en-klare playlists in één keer toe. Vink op de playlistpagina op vandijkcloud.nl/Burrow aan welke je wilt en tik op ‘Geselecteerde toevoegen aan Burrow’. Burrow laat ze allemaal zien, en met één tik krijgt elke playlist een eigen tegel.
+• Zoek in het ouderdeel op YouTube en kies meerdere video's, of een hele playlist, in één keer.
+• Voeg meerdere kant-en-klare playlists tegelijk toe: vink op de playlistpagina op vandijkcloud.nl/Burrow aan welke je wilt en tik op ‘Geselecteerde toevoegen aan Burrow’.
 
 ---
 

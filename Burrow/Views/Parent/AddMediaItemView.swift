@@ -1,10 +1,16 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Adds one playlist entry. Only the source types that fit the tile's category
+/// Adds a playlist entry. Only the source types that fit the tile's category
 /// are offered, so a music tile can never end up with a video in it.
+///
+/// For YouTube there is also a browser to search in, where several videos, or
+/// a whole playlist, can be picked at once; `onAdd` is then called once for
+/// each of them.
 struct AddMediaItemView: View {
     let category: TileCategory
+    /// How many more items the tile takes.
+    let remainingSlots: Int
     let onAdd: (MediaItem) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -17,8 +23,9 @@ struct AddMediaItemView: View {
     @State private var appleMusicSelection: AppleMusicService.SongSearchResult?
     @State private var errorMessage: String?
 
-    init(category: TileCategory, onAdd: @escaping (MediaItem) -> Void) {
+    init(category: TileCategory, remainingSlots: Int, onAdd: @escaping (MediaItem) -> Void) {
         self.category = category
+        self.remainingSlots = remainingSlots
         self.onAdd = onAdd
         _sourceType = State(initialValue: category.allowedSourceTypes[0])
     }
@@ -162,7 +169,29 @@ struct AddMediaItemView: View {
         }
     }
 
+    @ViewBuilder
     private var youtubeSection: some View {
+        Section {
+            NavigationLink {
+                YouTubeBrowserView(remainingSlots: remainingSlots) { picks in
+                    for pick in picks {
+                        onAdd(MediaItem(type: .youtube, title: pick.title, youtubeVideoID: pick.id))
+                    }
+                    dismiss()
+                }
+            } label: {
+                Label(
+                    String(localized: "Search YouTube", comment: "YouTube browser title"),
+                    systemImage: "magnifyingglass"
+                )
+            }
+        } footer: {
+            Text(
+                "Search on YouTube and pick several videos, or a whole playlist, at once.",
+                comment: "YouTube browser explanation"
+            )
+        }
+
         Section {
             TextField(
                 String(localized: "YouTube link", comment: "YouTube link field"),
