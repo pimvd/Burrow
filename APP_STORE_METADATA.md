@@ -14,7 +14,7 @@ length-checked.
 - iCloud container: `iCloud.com.pvd.burrow`
 - Primary language: English (U.S.)
 - Localizations: English, German (de-DE), Spanish (es-ES), French (fr-FR), Dutch (nl-NL) — matches the in-app languages
-- Current version: `1.0` (`MARKETING_VERSION`). The build number is not set by hand; it is stamped from the git commit count by the *Set Build Number From Git* build phase — never edit `CURRENT_PROJECT_VERSION`
+- Current version: `1.1` (`MARKETING_VERSION`). The build number is not set by hand; it is stamped from the git commit count by the *Set Build Number From Git* build phase — never edit `CURRENT_PROJECT_VERSION`
 - Minimum OS: iOS 17.0
 - Category candidate: Education (secondary: Entertainment) — **see the Kids Category note under Review Information**
 - Availability: worldwide
@@ -29,9 +29,12 @@ length-checked.
 
 ---
 
-## What's New — version 1.0
+## What's New
 
-First release, so "What's New" is not shown. Kept here for the next version.
+Each language section below has a **What's New** block: the text App Store
+Connect shows for the current version. Every version after 1.0 needs one in
+every language, or the version cannot be submitted; the metadata check fails
+the build when one is missing. Rewrite them for each new version.
 
 ---
 
@@ -96,6 +99,10 @@ Try everything free for 14 days. It costs nothing and there is nothing to cancel
 
 `toddler,preschool,playlist,mp3,audiobook,player,screentime,parental,car,sleep,nursery,wifi` (90/100)
 
+**What's New** — this version, up to 4000 characters
+
+Add several ready-made playlists in one go. On the playlists page at vandijkcloud.nl/Burrow, tick the ones you want and tap “Add selected to Burrow”. Burrow shows them all, and one tap gives each its own tile.
+
 ---
 
 ## German (de-DE)
@@ -158,6 +165,10 @@ Ein Kauf, für immer. Kein Abo:
 **Keywords**
 
 `Kleinkind,Kita,Bildschirmzeit,Playlist,mp3,Hörbuch,offline,Einschlafen,Auto,eigene,Lied` (87/100)
+
+**What's New** — this version, up to 4000 characters
+
+Mehrere fertige Playlists auf einmal hinzufügen. Hake auf der Playlist-Seite unter vandijkcloud.nl/Burrow die gewünschten an und tippe auf „Auswahl zu Burrow hinzufügen“. Burrow zeigt sie alle, und ein Tippen legt für jede eine eigene Kachel an.
 
 ---
 
@@ -222,6 +233,10 @@ Prueba todo gratis durante 14 días. No cuesta nada y no hay nada que cancelar.
 
 `infantil,preescolar,bebé,pantalla,lista,mp3,audiolibro,offline,coche,dormir,siesta,propia` (89/100)
 
+**What's New** — this version, up to 4000 characters
+
+Añade varias listas ya preparadas de una vez. En la página de listas de vandijkcloud.nl/Burrow, marca las que quieras y toca «Añadir selección a Burrow». Burrow las muestra todas y con un toque crea un mosaico para cada una.
+
 ---
 
 ## French (fr-FR)
@@ -285,6 +300,10 @@ Tout essayer gratuitement pendant 14 jours. Cela ne coûte rien et il n'y a rien
 
 `enfant,bébé,maternelle,playlist,mp3,livre,audio,hors-ligne,voiture,dormir,sieste,écran,sûr` (90/100)
 
+**What's New** — this version, up to 4000 characters
+
+Ajoutez plusieurs playlists toutes prêtes d'un coup. Sur la page des playlists de vandijkcloud.nl/Burrow, cochez celles que vous voulez et touchez « Ajouter la sélection à Burrow ». Burrow les affiche toutes, et une seule touche crée une tuile pour chacune.
+
 ---
 
 ## Dutch (nl-NL)
@@ -347,6 +366,10 @@ Probeer 14 dagen alles gratis. Het kost niets en er is niets op te zeggen.
 **Keywords**
 
 `peuter,kleuter,schermtijd,afspeellijst,mp3,luisterboek,offline,slapen,auto,eigen,veilig,liedje` (94/100)
+
+**What's New** — this version, up to 4000 characters
+
+Voeg meerdere kant-en-klare playlists in één keer toe. Vink op de playlistpagina op vandijkcloud.nl/Burrow aan welke je wilt en tik op ‘Geselecteerde toevoegen aan Burrow’. Burrow laat ze allemaal zien, en met één tik krijgt elke playlist een eigen tegel.
 
 ---
 

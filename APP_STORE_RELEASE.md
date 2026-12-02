@@ -53,6 +53,9 @@ GitHub → Settings → Secrets and variables → Actions → *New repository se
 
 1. Raise `MARKETING_VERSION` in the project for a new version (the build number
    is the commit count, never set by hand).
+   Rewrite the **What's New** block in every language section of
+   `APP_STORE_METADATA.md`: App Store Connect will not take a version after 1.0
+   for review without it, and the store text check fails while one is missing.
 2. Run **Screenshots** if the app looks different. It commits to the branch it
    ran on.
 3. Run **Release to TestFlight** on that branch.
