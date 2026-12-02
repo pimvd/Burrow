@@ -31,7 +31,10 @@ LOCALES = {
 }
 PRIMARY = "en-US"
 
-LIMITS = {"name": 30, "subtitle": 30, "promotional_text": 170, "description": 4000, "keywords": 100}
+LIMITS = {
+    "name": 30, "subtitle": 30, "promotional_text": 170, "description": 4000, "keywords": 100,
+    "release_notes": 4000,
+}
 
 SHARED = {
     "privacy_url": "https://vandijkcloud.nl/Burrow/privacy.html",
@@ -71,7 +74,17 @@ def fields(body: str) -> dict:
         "promotional_text": promo,
         "description": raw["Description"].strip(),
         "keywords": code(raw["Keywords"]),
+        # "What's New". App Store Connect asks for it on every version after
+        # the first; `check` makes sure it is there.
+        "release_notes": "\n".join(
+            line.strip() for line in raw.get("What's New", "").splitlines()
+        ).strip(),
     }
+
+
+def marketing_version() -> str:
+    project = (REPO / "Burrow.xcodeproj" / "project.pbxproj").read_text(encoding="utf-8")
+    return re.search(r"MARKETING_VERSION = ([^;]+);", project).group(1).strip()
 
 
 def review_notes() -> str:
@@ -93,8 +106,13 @@ def check(metadata: dict) -> list:
     problems = []
     for locale, data in metadata.items():
         for key, limit in LIMITS.items():
-            if len(data[key]) > limit:
+            if len(data.get(key, "")) > limit:
                 problems.append(f"{locale} {key}: {len(data[key])} characters, the limit is {limit}")
+        if not data["release_notes"] and marketing_version() != "1.0":
+            problems.append(
+                f"{locale}: no **What's New** for version {marketing_version()}; "
+                "App Store Connect will not accept the version for review without it"
+            )
         if " ," in data["keywords"] or ", " in data["keywords"]:
             problems.append(f"{locale} keywords: no spaces around commas, they count against the limit")
         for word in ("YouTube", "Spotify", "Toniebox"):
@@ -128,6 +146,8 @@ def main() -> int:
         folder = output / locale
         folder.mkdir(exist_ok=True)
         for key, value in {**data, **SHARED}.items():
+            if not value:
+                continue
             (folder / f"{key}.txt").write_text(value + "\n", encoding="utf-8")
     print(f"Wrote fastlane metadata for {len(metadata)} locales to {output}")
 

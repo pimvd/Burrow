@@ -59,11 +59,15 @@ the statistics screens count game time without knowing games exist. Screen time
 needs no special handling either: `ScreenTimeCoordinator` times the whole
 session, not individual activities.
 
-Six games ship today, listed roughly easiest first: Matching Pairs, Odd One Out
-(pictures, one of which does not belong, in levels that close the gap between
-the two groups), Copy the Pattern (four pads, a sequence that grows by one),
-Tic Tac Toe, Four in a Row and Hangman. Each is a rules type with no SwiftUI in
-it — `TicTacToeBoard`, `HangmanRound` and the rest — beside the view that draws
+Nine games ship today, listed roughly easiest first: Matching Pairs, Which
+Shadow? (a picture and a few shadows, chosen for outlines that cannot be
+mistaken for each other), Odd One Out (pictures, one of which does not belong,
+in levels that close the gap between the two groups), How Many? (count the
+pictures, tap the number, up to ten), Copy the Pattern (four pads, a sequence
+that grows by one), Maze (a perfect maze, traced with a finger, growing from
+three by three to six by six), Tic Tac Toe, Four in a Row and Hangman. Each is a
+rules type with no SwiftUI in it — `TicTacToeBoard`, `HangmanRound`,
+`MazeBoard` and the rest — beside the view that draws
 it, so the rules are tested directly. The two games with an opponent share
 `GentleOpponent`, which takes a win when it sees one but only notices the
 child's threat half the time; a perfect opponent is one a child can never beat.
@@ -151,6 +155,18 @@ several and add them in one go, and the import screen lists them with a switch
 each and adds one tile per playlist. The free limits apply as they do everywhere
 else; when the tiles run out part way, the ones that fit are added and the
 parent is told why the rest is not.
+
+**YouTube is searched on YouTube itself.** `YouTubeBrowserView`, under *Add item*
+→ *Search YouTube*, shows YouTube's mobile site in a web view with a bar
+underneath. Burrow never calls the YouTube Data API — whose free quota covers
+about a hundred searches a day for all users together — so there is no key, no
+quota and no server. It reads only the page's address (`YouTubePage`): on a
+video the parent can select it, on a playlist page select all of it, which reads
+that playlist's links from the page. Each pick is checked against YouTube's
+public oEmbed endpoint (`YouTubeOEmbed`) for its title and for whether it may be
+embedded, and the ones that may not are dropped. The browser cannot leave
+YouTube (`YouTubeBrowsing.mayOpen`), keeps its own cookies apart from the child's
+player, and lives behind the parental gate like the rest of the parent area.
 
 **Deleting is reversible for 14 days.** `TrashService` soft-deletes tiles and
 purges expired ones on launch, taking their media files, their usage rows and

@@ -35,8 +35,11 @@ struct GameCatalogTests {
     func shipsEveryGame() {
         let expected = [
             GameCatalog.matchingPairs,
+            GameCatalog.shadowMatch,
             GameCatalog.oddOneOut,
+            GameCatalog.counting,
             GameCatalog.patternMemory,
+            GameCatalog.maze,
             GameCatalog.ticTacToe,
             GameCatalog.connectFour,
             GameCatalog.hangman
@@ -54,7 +57,10 @@ struct GameCatalogTests {
             GameCatalog.patternMemory: "35E39556-0CA1-479D-9C8C-D3B9D78DF53F",
             GameCatalog.ticTacToe: "FAA8015C-3E14-4991-AF41-3DCD34B6C041",
             GameCatalog.connectFour: "CBCC8CFB-E981-4AA1-9EEA-8E75FCCDE3A2",
-            GameCatalog.hangman: "AA3803A0-B90A-4B36-923A-28DA9994A944"
+            GameCatalog.hangman: "AA3803A0-B90A-4B36-923A-28DA9994A944",
+            GameCatalog.shadowMatch: "BB675490-2F8C-4EFD-95AA-34F609082869",
+            GameCatalog.counting: "752873DF-9BC9-4AAE-AFAA-0D7C8ADC9A17",
+            GameCatalog.maze: "87912C0F-15FD-42CD-98B7-9CEE06051396"
         ]
 
         for game in GameCatalog.all {
