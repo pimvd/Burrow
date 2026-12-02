@@ -33,6 +33,12 @@ struct GameHostView: View {
         switch game.identifier {
         case GameCatalog.matchingPairs:
             MatchingPairsGame(profile: profile)
+        case GameCatalog.shadowMatch:
+            ShadowMatchGame(profile: profile)
+        case GameCatalog.counting:
+            CountingGame(profile: profile)
+        case GameCatalog.maze:
+            MazeGame(profile: profile)
         case GameCatalog.oddOneOut:
             OddOneOutGame(profile: profile)
         case GameCatalog.patternMemory:

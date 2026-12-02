@@ -75,7 +75,7 @@ CALM BY DESIGN
 - In a music tile, a YouTube item plays sound only and keeps its picture hidden
 
 GAMES
-Six games, all quiet: Matching Pairs, Odd One Out, Copy the Pattern, Tic Tac Toe, Four in a Row, and Hangman without the gallows. The opponent in Tic Tac Toe and Four in a Row blocks only some of the time, because a perfect opponent is one a four-year-old can never beat.
+Nine games, all quiet: Matching Pairs, Which Shadow?, Odd One Out, How Many?, Copy the Pattern, a maze, Tic Tac Toe, Four in a Row, and Hangman without the gallows. The opponent in Tic Tac Toe and Four in a Row blocks only some of the time, because a perfect opponent is one a four-year-old can never beat.
 
 SCREEN TIME
 Set a daily limit per child. When the time is up, playback stops and Burrow returns to the profile picker.
@@ -103,6 +103,7 @@ Try everything free for 14 days. It costs nothing and there is nothing to cancel
 
 • Search YouTube from the parent area and pick several videos, or a whole playlist, in one go.
 • Add several ready-made playlists at once: on the playlists page at vandijkcloud.nl/Burrow, tick the ones you want and tap “Add selected to Burrow”.
+• Three new games: Which Shadow?, How Many? and a maze to trace with a finger.
 
 ---
 
@@ -143,7 +144,7 @@ RUHIG GEBAUT
 - In einer Musikkachel spielt ein YouTube-Eintrag nur den Ton, das Bild bleibt verborgen
 
 SPIELE
-Sechs ruhige Spiele: Memory, Was passt nicht dazu, Muster nachspielen, Tic Tac Toe, Vier gewinnt und Galgenmännchen ohne Galgen. Der Gegner blockt nur manchmal — ein perfekter Gegner ist einer, den ein Vierjähriger nie schlägt.
+Neun ruhige Spiele: Memory, Welcher Schatten, Was passt nicht dazu, Wie viele, Muster nachspielen, ein Labyrinth, Tic Tac Toe, Vier gewinnt und Galgenmännchen ohne Galgen. Der Gegner blockt nur manchmal — ein perfekter Gegner ist einer, den ein Vierjähriger nie schlägt.
 
 BILDSCHIRMZEIT
 Ein Tageslimit pro Kind. Ist die Zeit um, stoppt die Wiedergabe und Burrow kehrt zur Profilauswahl zurück.
@@ -171,6 +172,7 @@ Ein Kauf, für immer. Kein Abo:
 
 • Suche im Elternbereich auf YouTube und wähle mehrere Videos oder eine ganze Playlist auf einmal aus.
 • Mehrere fertige Playlists auf einmal hinzufügen: Hake auf der Playlist-Seite unter vandijkcloud.nl/Burrow die gewünschten an und tippe auf „Auswahl zu Burrow hinzufügen“.
+• Drei neue Spiele: Welcher Schatten?, Wie viele? und ein Labyrinth, das man mit dem Finger nachfährt.
 
 ---
 
@@ -211,7 +213,7 @@ TRANQUILO POR DISEÑO
 - En un mosaico de música, un elemento de YouTube solo suena; su imagen queda oculta
 
 JUEGOS
-Seis juegos tranquilos: Parejas, Cuál sobra, Copia el patrón, Tres en raya, Cuatro en raya y el ahorcado sin horca. El rival bloquea solo a veces, porque un rival perfecto es uno al que un niño de cuatro años nunca gana.
+Nueve juegos tranquilos: Parejas, Qué sombra es, Cuál sobra, Cuántos hay, Copia el patrón, un laberinto, Tres en raya, Cuatro en raya y el ahorcado sin horca. El rival bloquea solo a veces, porque un rival perfecto es uno al que un niño de cuatro años nunca gana.
 
 TIEMPO DE PANTALLA
 Un límite diario por niño. Cuando se acaba, la reproducción se detiene y Burrow vuelve al selector de perfiles.
@@ -239,6 +241,7 @@ Prueba todo gratis durante 14 días. No cuesta nada y no hay nada que cancelar.
 
 • Busca en YouTube desde la zona de padres y elige varios vídeos, o una lista entera, de una vez.
 • Añade varias listas ya preparadas a la vez: en la página de listas de vandijkcloud.nl/Burrow, marca las que quieras y toca «Añadir selección a Burrow».
+• Tres juegos nuevos: ¿Qué sombra es?, ¿Cuántos hay? y un laberinto que se recorre con el dedo.
 
 ---
 
@@ -279,7 +282,7 @@ CALME PAR CONCEPTION
 - Dans une tuile de musique, un élément YouTube ne joue que le son ; son image reste masquée
 
 JEUX
-Six jeux calmes : Paires, L'intrus, Répète le motif, Morpion, Puissance 4 et le pendu sans potence. L'adversaire ne bloque qu'une fois sur deux, car un adversaire parfait est un adversaire qu'un enfant de quatre ans ne bat jamais.
+Neuf jeux calmes : Paires, Quelle ombre, L'intrus, Combien, Répète le motif, un labyrinthe, Morpion, Puissance 4 et le pendu sans potence. L'adversaire ne bloque qu'une fois sur deux, car un adversaire parfait est un adversaire qu'un enfant de quatre ans ne bat jamais.
 
 TEMPS D'ÉCRAN
 Une limite quotidienne par enfant. Le temps écoulé, la lecture s'arrête et Burrow revient au choix du profil.
@@ -307,6 +310,7 @@ Tout essayer gratuitement pendant 14 jours. Cela ne coûte rien et il n'y a rien
 
 • Cherchez sur YouTube depuis l'espace parents et choisissez plusieurs vidéos, ou toute une playlist, d'un coup.
 • Ajoutez plusieurs playlists toutes prêtes à la fois : sur la page des playlists de vandijkcloud.nl/Burrow, cochez celles que vous voulez et touchez « Ajouter la sélection à Burrow ».
+• Trois nouveaux jeux : Quelle ombre ?, Combien ? et un labyrinthe à suivre du doigt.
 
 ---
 
@@ -347,7 +351,7 @@ RUSTIG ONTWORPEN
 - In een muziektegel speelt een YouTube-onderdeel alleen geluid; het beeld blijft verborgen
 
 SPELLETJES
-Zes rustige spelletjes: Memory, Welke hoort er niet bij, Doe het patroon na, Boter-kaas-en-eieren, Vier op een rij en Galgje zonder galg. De tegenstander blokkeert maar de helft van de tijd, want een perfecte tegenstander is er één die een vierjarige nooit verslaat.
+Negen rustige spelletjes: Memory, Welke schaduw, Welke hoort er niet bij, Hoeveel, Doe het patroon na, een doolhof, Boter-kaas-en-eieren, Vier op een rij en Galgje zonder galg. De tegenstander blokkeert maar de helft van de tijd, want een perfecte tegenstander is er één die een vierjarige nooit verslaat.
 
 SCHERMTIJD
 Een daglimiet per kind. Is de tijd om, dan stopt het afspelen en gaat Burrow terug naar de profielkiezer.
@@ -375,6 +379,7 @@ Probeer 14 dagen alles gratis. Het kost niets en er is niets op te zeggen.
 
 • Zoek in het ouderdeel op YouTube en kies meerdere video's, of een hele playlist, in één keer.
 • Voeg meerdere kant-en-klare playlists tegelijk toe: vink op de playlistpagina op vandijkcloud.nl/Burrow aan welke je wilt en tik op ‘Geselecteerde toevoegen aan Burrow’.
+• Drie nieuwe spelletjes: Welke schaduw?, Hoeveel? en een doolhof om met je vinger te volgen.
 
 ---
 

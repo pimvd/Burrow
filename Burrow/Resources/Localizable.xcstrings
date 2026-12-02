@@ -4096,6 +4096,64 @@
         }
       }
     },
+    "How Many?": {
+      "comment": "Game name",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viele?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuántos hay?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combien ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoeveel?"
+          }
+        }
+      }
+    },
+    "How many do you see?": {
+      "comment": "How Many? instruction",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viele siehst du?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuántos ves?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combien en vois-tu ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoeveel zie je er?"
+          }
+        }
+      }
+    },
     "I won this one.": {
       "comment": "The computer won a game",
       "localizations": {
@@ -4643,6 +4701,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zoek de paren"
+          }
+        }
+      }
+    },
+    "Maze": {
+      "comment": "Game name",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labyrinth"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laberinto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labyrinthe"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doolhof"
           }
         }
       }
@@ -6242,6 +6329,35 @@
         }
       }
     },
+    "Pictures to count": {
+      "comment": "How Many?: the pictures",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder zum Zählen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imágenes para contar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images à compter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaatjes om te tellen"
+          }
+        }
+      }
+    },
     "Play": {
       "comment": "Tile icon\nTransport button",
       "localizations": {
@@ -7576,6 +7692,35 @@
         }
       }
     },
+    "Shadow %lld": {
+      "comment": "Which Shadow?: a shadow to choose",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schatten %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sombra %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ombre %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaduw %lld"
+          }
+        }
+      }
+    },
     "Share as link": {
       "comment": "Tile editor row",
       "localizations": {
@@ -7717,6 +7862,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toon"
+          }
+        }
+      }
+    },
+    "Show the way with your finger.": {
+      "comment": "Maze instruction",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeig den Weg mit deinem Finger."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enseña el camino con el dedo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Montre le chemin avec ton doigt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijs de weg met je vinger."
           }
         }
       }
@@ -8210,6 +8384,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die afbeelding kon niet worden gebruikt."
+          }
+        }
+      }
+    },
+    "That's its shadow!": {
+      "comment": "Which Shadow?: the child found the right shadow",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist sein Schatten!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Esa es su sombra!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est son ombre !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat is zijn schaduw!"
           }
         }
       }
@@ -10383,6 +10586,35 @@
         }
       }
     },
+    "Which Shadow?": {
+      "comment": "Game name",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcher Schatten?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué sombra es?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle ombre ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welke schaduw?"
+          }
+        }
+      }
+    },
     "Which one does not belong?": {
       "comment": "Odd One Out instruction",
       "localizations": {
@@ -10408,6 +10640,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wat hoort er niet bij?"
+          }
+        }
+      }
+    },
+    "Which shadow is this one's?": {
+      "comment": "Which Shadow? instruction",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcher Schatten gehört dazu?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cuál es su sombra?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle est son ombre ?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welke schaduw hoort hierbij?"
           }
         }
       }
@@ -10441,6 +10702,64 @@
         }
       }
     },
+    "Yes, %lld!": {
+      "comment": "How Many?: the child picked the right number",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, %lld!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Sí, %lld!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oui, %lld !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, %lld!"
+          }
+        }
+      }
+    },
+    "You counted them all!": {
+      "comment": "Every How Many? level is done",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast alles gezählt!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Lo has contado todo!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as tout compté !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt alles geteld!"
+          }
+        }
+      }
+    },
     "You did it!": {
       "comment": "The child solved the word",
       "localizations": {
@@ -10470,6 +10789,64 @@
         }
       }
     },
+    "You found every shadow!": {
+      "comment": "Every Which Shadow? level is done",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast alle Schatten gefunden!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Has encontrado todas las sombras!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as trouvé toutes les ombres !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt alle schaduwen gevonden!"
+          }
+        }
+      }
+    },
+    "You found every way!": {
+      "comment": "Every Maze level is done",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast jeden Weg gefunden!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Has encontrado todos los caminos!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as trouvé tous les chemins !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt elke weg gevonden!"
+          }
+        }
+      }
+    },
     "You found them all!": {
       "comment": "Every Odd One Out level is done",
       "localizations": {
@@ -10495,6 +10872,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je hebt ze allemaal gevonden!"
+          }
+        }
+      }
+    },
+    "You made it!": {
+      "comment": "Maze: the walker reached its goal",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschafft!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Lo lograste!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as réussi !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelukt!"
           }
         }
       }

@@ -59,11 +59,15 @@ the statistics screens count game time without knowing games exist. Screen time
 needs no special handling either: `ScreenTimeCoordinator` times the whole
 session, not individual activities.
 
-Six games ship today, listed roughly easiest first: Matching Pairs, Odd One Out
-(pictures, one of which does not belong, in levels that close the gap between
-the two groups), Copy the Pattern (four pads, a sequence that grows by one),
-Tic Tac Toe, Four in a Row and Hangman. Each is a rules type with no SwiftUI in
-it — `TicTacToeBoard`, `HangmanRound` and the rest — beside the view that draws
+Nine games ship today, listed roughly easiest first: Matching Pairs, Which
+Shadow? (a picture and a few shadows, chosen for outlines that cannot be
+mistaken for each other), Odd One Out (pictures, one of which does not belong,
+in levels that close the gap between the two groups), How Many? (count the
+pictures, tap the number, up to ten), Copy the Pattern (four pads, a sequence
+that grows by one), Maze (a perfect maze, traced with a finger, growing from
+three by three to six by six), Tic Tac Toe, Four in a Row and Hangman. Each is a
+rules type with no SwiftUI in it — `TicTacToeBoard`, `HangmanRound`,
+`MazeBoard` and the rest — beside the view that draws
 it, so the rules are tested directly. The two games with an opponent share
 `GentleOpponent`, which takes a win when it sees one but only notices the
 child's threat half the time; a perfect opponent is one a child can never beat.

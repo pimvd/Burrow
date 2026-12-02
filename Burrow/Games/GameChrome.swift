@@ -3,7 +3,7 @@ import SwiftUI
 /// The two pieces of furniture every game shares: the line that says what is
 /// going on, and the button that starts another round.
 ///
-/// Keeping them here is what stops six games from drifting into six slightly
+/// Keeping them here is what stops nine games from drifting into nine slightly
 /// different looking captions and buttons.
 struct GameStatusLine: View {
     let text: Text

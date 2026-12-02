@@ -15,7 +15,7 @@ In-app purchase:
 - `com.pvd.burrow.pro` (Burrow Full), a **non-consumable** one-time purchase at €9.99. No subscriptions.
 - `com.pvd.burrow.trial` (14-day Trial), a **free non-consumable** that starts the trial, per guideline 3.1.1.
 - Free: one child profile, five tiles per profile, three items per playlist, two games.
-- Full: unlimited profiles and tiles, 50 items per playlist, all six games.
+- Full: unlimited profiles and tiles, 50 items per playlist, all nine games.
 - Purchase path: hit any limit — a second profile, a sixth tile, a fourth playlist item, a third game — and the purchase screen opens with the reason shown. Also reachable from parent settings.
 - **Free trial:** the purchase screen offers "Try everything free for 14 days", which buys the free 14-day Trial item. Its purchase date starts the trial; it opens every limit for 14 days, costs nothing and needs no cancelling. When it ends the app returns to the free limits with the parent's content intact.
 - Restore: "Restore purchase" on that screen.
@@ -39,7 +39,7 @@ Suggested reviewer flow:
 2. Parent area: person icon → gear → gate (any adult birth year).
 3. Tiles → add a tile → add an item: a local file, a YouTube link, or Search YouTube.
 4. On the child side, tap the tile to play. Closing the player keeps music going with a bar to stop it; video stops.
-5. Games: six calm games, two available free.
+5. Games: nine calm games, two available free.
 6. Trigger the paywall: Profiles → add a second profile.
 6b. Or start the free 14-day trial there to see the paid state without paying.
 7. Buy Burrow Full, then confirm the limits lift.

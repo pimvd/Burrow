@@ -34,6 +34,9 @@ enum GameCatalog {
     static let ticTacToe = "ticTacToe"
     static let connectFour = "connectFour"
     static let hangman = "hangman"
+    static let shadowMatch = "shadowMatch"
+    static let counting = "counting"
+    static let maze = "maze"
 
     /// Roughly easiest first: the games a three-year-old can play come before
     /// the ones that need turn taking, and reading comes last. This is the
@@ -46,16 +49,34 @@ enum GameCatalog {
             titleResource: LocalizedStringResource("Matching Pairs", comment: "Game name")
         ),
         Game(
+            identifier: shadowMatch,
+            id: UUID(uuidString: "BB675490-2F8C-4EFD-95AA-34F609082869")!,
+            symbolName: "shadow",
+            titleResource: LocalizedStringResource("Which Shadow?", comment: "Game name")
+        ),
+        Game(
             identifier: oddOneOut,
             id: UUID(uuidString: "CCE55478-E983-4E24-9263-E33E1BCD8198")!,
             symbolName: "questionmark.circle",
             titleResource: LocalizedStringResource("Odd One Out", comment: "Game name")
         ),
         Game(
+            identifier: counting,
+            id: UUID(uuidString: "752873DF-9BC9-4AAE-AFAA-0D7C8ADC9A17")!,
+            symbolName: "number.circle",
+            titleResource: LocalizedStringResource("How Many?", comment: "Game name")
+        ),
+        Game(
             identifier: patternMemory,
             id: UUID(uuidString: "35E39556-0CA1-479D-9C8C-D3B9D78DF53F")!,
             symbolName: "circle.grid.2x2",
             titleResource: LocalizedStringResource("Copy the Pattern", comment: "Game name")
+        ),
+        Game(
+            identifier: maze,
+            id: UUID(uuidString: "87912C0F-15FD-42CD-98B7-9CEE06051396")!,
+            symbolName: "point.topleft.down.to.point.bottomright.curvepath",
+            titleResource: LocalizedStringResource("Maze", comment: "Game name")
         ),
         Game(
             identifier: ticTacToe,
