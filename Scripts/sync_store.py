@@ -186,12 +186,23 @@ class Store:
     def localizations(self, iap, product):
         existing = {item["attributes"]["locale"]: item for item in self.get(
             f"/v2/inAppPurchases/{iap}/inAppPurchaseLocalizations", {"limit": "50"})["data"]}
+        locked = []
         for locale, (name, description) in product["localizations"].items():
             attributes = {"name": name, "description": description}
             if locale in existing:
-                self.patch(f"/v1/inAppPurchaseLocalizations/{existing[locale]['id']}", {"data": {
-                    "type": "inAppPurchaseLocalizations", "id": existing[locale]["id"],
-                    "attributes": attributes}})
+                current = existing[locale]["attributes"]
+                if current.get("name") == name and current.get("description") == description:
+                    continue
+                try:
+                    self.patch(f"/v1/inAppPurchaseLocalizations/{existing[locale]['id']}", {"data": {
+                        "type": "inAppPurchaseLocalizations", "id": existing[locale]["id"],
+                        "attributes": attributes}})
+                except SyncError as error:
+                    # Apple does not let the API edit text that is approved
+                    # and live (state ACTIVE); that is changed by hand.
+                    if "UNMODIFIABLE" not in str(error):
+                        raise
+                    locked.append(locale)
             else:
                 self.post("/v1/inAppPurchaseLocalizations", {"data": {
                     "type": "inAppPurchaseLocalizations",
@@ -199,6 +210,10 @@ class Store:
                     "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap}}},
                 }})
         print(f"  names and descriptions: {', '.join(product['localizations'])}")
+        if locked:
+            print(f"::warning::{product['product_id']}: the approved name and description in "
+                  f"{', '.join(locked)} cannot be changed through the API and were left as they are. "
+                  "Change them by hand in App Store Connect if wanted; that goes to review.")
 
     def iap_price(self, iap, product):
         territory = CONFIG["price_territory"]
