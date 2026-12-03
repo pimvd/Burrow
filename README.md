@@ -144,8 +144,9 @@ longer offered; `Trial` keeps its rules so a running one ends on its own date).
 offline-capable, Family Sharing included — at launch, whenever the app comes
 forward and after every transaction, and listens to `Transaction.updates` for
 renewals, refunds and Ask to Buy approvals. Nothing about a purchase is stored by
-the app itself. `Config/Burrow.storekit` mirrors the products for the simulator
-and for `StoreManagerTests`, which run the purchase flows against it.
+the app itself. `Config/Burrow.storekit` mirrors the products for running in the
+simulator, where the purchase flows (trial, renewal, expiry, refund, Ask to Buy)
+can be tried from Xcode's Debug → StoreKit menu.
 
 **The rating request waits a week.** `ReviewPrompt` asks for an App Store rating
 only in the parent area (behind the parental gate), once Burrow has been in use
