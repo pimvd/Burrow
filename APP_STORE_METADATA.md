@@ -14,14 +14,19 @@ length-checked.
 - iCloud container: `iCloud.com.pvd.burrow`
 - Primary language: English (U.S.)
 - Localizations: English, German (de-DE), Spanish (es-ES), French (fr-FR), Dutch (nl-NL) — matches the in-app languages
-- Current version: `1.1` (`MARKETING_VERSION`). The build number is not set by hand; it is stamped from the git commit count by the *Set Build Number From Git* build phase — never edit `CURRENT_PROJECT_VERSION`
+- Current version: `1.2` (`MARKETING_VERSION`). The build number is not set by hand; it is stamped from the git commit count by the *Set Build Number From Git* build phase — never edit `CURRENT_PROJECT_VERSION`
 - Minimum OS: iOS 17.0
 - Category candidate: Education (secondary: Entertainment) — **see the Kids Category note under Review Information**
 - Availability: worldwide
-- Price: free, with a 14-day free trial and one non-consumable in-app purchase
-  **Burrow Full** (`com.pvd.burrow.pro`, €9.99). Non-consumables have no StoreKit
-  introductory offer, so the trial is a second, free non-consumable,
-  **14-day Trial** (`com.pvd.burrow.trial`, €0), as guideline 3.1.1 prescribes
+- Price: free, with a free tier and two ways to unlock everything (since 1.2):
+  **Burrow Annual** (`com.pvd.burrow.yearly`, auto-renewable subscription, €7.99/year,
+  14-day free trial as an introductory offer for new subscribers) and
+  **Burrow Lifetime** (`com.pvd.burrow.pro`, non-consumable, €19.99 — the same product
+  that was sold as *Burrow Full* for €9.99 up to 1.1, so earlier buyers keep it).
+  Both are Family Shareable. The free **14-day Trial** non-consumable
+  (`com.pvd.burrow.trial`) of 1.1 is removed from sale but still honoured for anyone
+  who took it
+- Terms of Use: Apple's standard EULA (`https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`), linked in the app and in every description
 - Privacy policy URL: `https://vandijkcloud.nl/Burrow/privacy.html` (source: `website/privacy.html` — republish after edits)
 - Marketing URL: `https://vandijkcloud.nl/Burrow/` (source: `website/index.html`)
 - Support email: `pim@vandijkcloud.nl` (also in the privacy policy)
@@ -86,14 +91,19 @@ YOUR DATA STAYS YOURS
 - Nothing is ever sent to us — there is no server of ours to send it to
 - Export a full backup whenever you like
 
-BURROW FULL
-One purchase, forever. No subscription:
+THE FULL BURROW
+Burrow is free to use with one profile. Unlock everything with the annual plan or with lifetime access:
 - Unlimited child profiles (free: one)
 - Unlimited tiles per profile (free: five)
 - Up to 50 items per playlist (free: three)
 - Every game (free: two)
 
-Try everything free for 14 days. It costs nothing and there is nothing to cancel.
+Annual plan: the first 14 days are free for new subscribers, then it renews every year. Lifetime: pay once, keep it for good. Both can be shared with your family through Family Sharing.
+
+Payment is charged to your Apple Account. The annual plan renews automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel it in your App Store account settings.
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://vandijkcloud.nl/Burrow/privacy.html
 
 **Keywords**
 
@@ -101,9 +111,10 @@ Try everything free for 14 days. It costs nothing and there is nothing to cancel
 
 **What's New** — this version, up to 4000 characters
 
-• Search YouTube from the parent area and pick several videos, or a whole playlist, in one go.
-• Add several ready-made playlists at once: on the playlists page at vandijkcloud.nl/Burrow, tick the ones you want and tap “Add selected to Burrow”.
-• Three new games: Which Shadow?, How Many? and a maze to trace with a finger.
+• Two ways to unlock everything: an annual plan whose first 14 days are free, or lifetime access bought once. Both work with Family Sharing.
+• Bought Burrow Full before? Nothing changes: you keep everything for good.
+• Started the free trial before this update? It keeps running until its last day.
+• The free version stays, with one profile, five tiles, three items per playlist and two games.
 
 ---
 
@@ -155,14 +166,19 @@ DEINE DATEN BLEIBEN DEINE
 - Nichts geht an uns — es gibt keinen Server von uns
 - Jederzeit ein vollständiges Backup exportieren
 
-BURROW FULL
-Ein Kauf, für immer. Kein Abo:
+DAS GANZE BURROW
+Mit einem Profil ist Burrow kostenlos. Alles freischalten mit dem Jahresabo oder mit lebenslangem Zugang:
 - Unbegrenzt Kinderprofile (kostenlos: eines)
 - Unbegrenzt Kacheln pro Profil (kostenlos: fünf)
 - Bis zu 50 Einträge pro Wiedergabeliste (kostenlos: drei)
 - Alle Spiele (kostenlos: zwei)
 
-14 Tage lang alles kostenlos testen. Es kostet nichts, und es gibt nichts zu kündigen.
+Jahresabo: Die ersten 14 Tage sind für neue Abonnenten kostenlos, danach verlängert es sich jährlich. Lebenslang: einmal zahlen, für immer behalten. Beides lässt sich über die Familienfreigabe teilen.
+
+Die Zahlung erfolgt über deinen Apple Account. Das Jahresabo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums gekündigt wird; verwalten oder kündigen in den Einstellungen deines App Store-Accounts.
+
+Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutz: https://vandijkcloud.nl/Burrow/privacy.html
 
 **Keywords**
 
@@ -170,9 +186,10 @@ Ein Kauf, für immer. Kein Abo:
 
 **What's New** — this version, up to 4000 characters
 
-• Suche im Elternbereich auf YouTube und wähle mehrere Videos oder eine ganze Playlist auf einmal aus.
-• Mehrere fertige Playlists auf einmal hinzufügen: Hake auf der Playlist-Seite unter vandijkcloud.nl/Burrow die gewünschten an und tippe auf „Auswahl zu Burrow hinzufügen“.
-• Drei neue Spiele: Welcher Schatten?, Wie viele? und ein Labyrinth, das man mit dem Finger nachfährt.
+• Zwei Wege, alles freizuschalten: ein Jahresabo, dessen erste 14 Tage kostenlos sind, oder lebenslanger Zugang mit einem einzigen Kauf. Beides funktioniert mit der Familienfreigabe.
+• Burrow Full schon gekauft? Es ändert sich nichts: Du behältst alles für immer.
+• Den Gratiszeitraum vor diesem Update begonnen? Er läuft bis zu seinem letzten Tag weiter.
+• Die kostenlose Version bleibt: ein Profil, fünf Kacheln, drei Einträge pro Playlist und zwei Spiele.
 
 ---
 
@@ -224,14 +241,19 @@ TUS DATOS SIGUEN SIENDO TUYOS
 - Nunca se nos envía nada: no tenemos ningún servidor
 - Exporta una copia de seguridad completa cuando quieras
 
-BURROW FULL
-Una compra, para siempre. Sin suscripción:
+BURROW COMPLETO
+Burrow es gratis con un perfil. Desbloquéalo todo con el plan anual o con el acceso de por vida:
 - Perfiles infantiles ilimitados (gratis: uno)
 - Mosaicos ilimitados por perfil (gratis: cinco)
 - Hasta 50 elementos por lista (gratis: tres)
 - Todos los juegos (gratis: dos)
 
-Prueba todo gratis durante 14 días. No cuesta nada y no hay nada que cancelar.
+Plan anual: los primeros 14 días son gratis para nuevos suscriptores y después se renueva cada año. De por vida: pagas una vez y es tuyo para siempre. Ambos se pueden compartir con En familia.
+
+El pago se carga a tu cuenta de Apple. El plan anual se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo en curso; gestiónalo o cancélalo en los ajustes de tu cuenta del App Store.
+
+Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacidad: https://vandijkcloud.nl/Burrow/privacy.html
 
 **Keywords**
 
@@ -239,9 +261,10 @@ Prueba todo gratis durante 14 días. No cuesta nada y no hay nada que cancelar.
 
 **What's New** — this version, up to 4000 characters
 
-• Busca en YouTube desde la zona de padres y elige varios vídeos, o una lista entera, de una vez.
-• Añade varias listas ya preparadas a la vez: en la página de listas de vandijkcloud.nl/Burrow, marca las que quieras y toca «Añadir selección a Burrow».
-• Tres juegos nuevos: ¿Qué sombra es?, ¿Cuántos hay? y un laberinto que se recorre con el dedo.
+• Dos formas de desbloquearlo todo: un plan anual con los primeros 14 días gratis, o el acceso de por vida con una sola compra. Ambos funcionan con En familia.
+• ¿Ya compraste Burrow Full? No cambia nada: lo conservas todo para siempre.
+• ¿Empezaste la prueba gratuita antes de esta actualización? Sigue hasta su último día.
+• La versión gratuita se queda: un perfil, cinco mosaicos, tres elementos por lista y dos juegos.
 
 ---
 
@@ -293,14 +316,19 @@ VOS DONNÉES RESTENT LES VÔTRES
 - Rien ne nous est envoyé : nous n'avons aucun serveur
 - Exportez une sauvegarde complète quand vous voulez
 
-BURROW FULL
-Un achat, pour toujours. Sans abonnement :
+BURROW COMPLET
+Burrow est gratuit avec un profil. Débloquez tout avec la formule annuelle ou l'accès à vie :
 - Profils enfants illimités (gratuit : un)
 - Tuiles illimitées par profil (gratuit : cinq)
 - Jusqu'à 50 éléments par liste (gratuit : trois)
 - Tous les jeux (gratuit : deux)
 
-Tout essayer gratuitement pendant 14 jours. Cela ne coûte rien et il n'y a rien à résilier.
+Formule annuelle : les 14 premiers jours sont gratuits pour les nouveaux abonnés, puis elle se renouvelle chaque année. À vie : payez une fois, gardez-le pour de bon. Les deux se partagent avec le partage familial.
+
+Le paiement est débité de votre compte Apple. La formule annuelle se renouvelle automatiquement sauf résiliation au moins 24 heures avant la fin de la période en cours ; gérez-la ou résiliez-la dans les réglages de votre compte App Store.
+
+Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Confidentialité : https://vandijkcloud.nl/Burrow/privacy.html
 
 **Keywords**
 
@@ -308,9 +336,10 @@ Tout essayer gratuitement pendant 14 jours. Cela ne coûte rien et il n'y a rien
 
 **What's New** — this version, up to 4000 characters
 
-• Cherchez sur YouTube depuis l'espace parents et choisissez plusieurs vidéos, ou toute une playlist, d'un coup.
-• Ajoutez plusieurs playlists toutes prêtes à la fois : sur la page des playlists de vandijkcloud.nl/Burrow, cochez celles que vous voulez et touchez « Ajouter la sélection à Burrow ».
-• Trois nouveaux jeux : Quelle ombre ?, Combien ? et un labyrinthe à suivre du doigt.
+• Deux façons de tout débloquer : une formule annuelle dont les 14 premiers jours sont gratuits, ou l'accès à vie en un seul achat. Les deux fonctionnent avec le partage familial.
+• Vous aviez acheté Burrow Full ? Rien ne change : vous gardez tout pour de bon.
+• Vous aviez commencé l'essai gratuit avant cette mise à jour ? Il continue jusqu'à son dernier jour.
+• La version gratuite reste : un profil, cinq tuiles, trois éléments par liste et deux jeux.
 
 ---
 
@@ -362,14 +391,19 @@ JE GEGEVENS BLIJVEN VAN JOU
 - Er gaat nooit iets naar ons — wij hebben geen server
 - Exporteer wanneer je wilt een volledige back-up
 
-BURROW FULL
-Eén aankoop, voor altijd. Geen abonnement:
+HEEL BURROW
+Met één profiel is Burrow gratis. Ontgrendel alles met het jaarabonnement of met levenslange toegang:
 - Onbeperkt kindprofielen (gratis: één)
 - Onbeperkt tegels per profiel (gratis: vijf)
 - Tot 50 onderdelen per afspeellijst (gratis: drie)
 - Alle spelletjes (gratis: twee)
 
-Probeer 14 dagen alles gratis. Het kost niets en er is niets op te zeggen.
+Jaarabonnement: de eerste 14 dagen zijn gratis voor nieuwe abonnees, daarna wordt het elk jaar verlengd. Levenslang: één keer betalen, voorgoed houden. Beide zijn te delen via Delen met gezin.
+
+De betaling loopt via je Apple-account. Het jaarabonnement wordt automatisch verlengd, tenzij het minstens 24 uur voor het einde van de lopende periode wordt opgezegd; beheer of zeg op in de instellingen van je App Store-account.
+
+Gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy: https://vandijkcloud.nl/Burrow/privacy.html
 
 **Keywords**
 
@@ -377,9 +411,10 @@ Probeer 14 dagen alles gratis. Het kost niets en er is niets op te zeggen.
 
 **What's New** — this version, up to 4000 characters
 
-• Zoek in het ouderdeel op YouTube en kies meerdere video's, of een hele playlist, in één keer.
-• Voeg meerdere kant-en-klare playlists tegelijk toe: vink op de playlistpagina op vandijkcloud.nl/Burrow aan welke je wilt en tik op ‘Geselecteerde toevoegen aan Burrow’.
-• Drie nieuwe spelletjes: Welke schaduw?, Hoeveel? en een doolhof om met je vinger te volgen.
+• Twee manieren om alles te ontgrendelen: een jaarabonnement waarvan de eerste 14 dagen gratis zijn, of levenslange toegang met één aankoop. Beide werken met Delen met gezin.
+• Burrow Full al gekocht? Er verandert niets: je houdt alles voorgoed.
+• De gratis proefperiode vóór deze update gestart? Die loopt door tot de laatste dag.
+• De gratis versie blijft: één profiel, vijf tegels, drie onderdelen per afspeellijst en twee spelletjes.
 
 ---
 
@@ -420,9 +455,10 @@ Answers to give in App Store Connect → App Privacy:
   App Store search. Putting the searched words first — `Kids Music Player: Burrow`
   — was considered and deliberately not done here; it is a separate decision from
   the content-promise fix above.
-- The trial length (14 days) is a guess, not a measured number. Changing it means
-  changing `Trial.length` *and* the name of the `com.pvd.burrow.trial` product,
-  which Apple requires to read "XX-day Trial"
+- The free-trial length (14 days) is a guess, not a measured number. Since 1.2 it is
+  the introductory offer on `com.pvd.burrow.yearly` and changes in App Store Connect
+  alone; the app reads it from StoreKit. `Trial.length` only governs the trials
+  taken in 1.1 and earlier and must stay at 14 days
 
 ## Metadata Checks Before Submission
 
@@ -438,6 +474,8 @@ Answers to give in App Store Connect → App Privacy:
 - [ ] Non-English descriptions reviewed by a native speaker — the drafts above are the developer's own and have not been reviewed
 - [ ] `website/index.html`, `privacy.html` and `support.html` published (Website workflow) at the URLs above and reachable
 - [ ] Screenshots per device size and language (Screenshots workflow; see `AppStore/screenshots/README.md`)
-- [ ] IAP `com.pvd.burrow.pro` created, priced, and submitted with the build
-- [ ] IAP `com.pvd.burrow.trial` created as a non-consumable named "14-day Trial" at the free price, and submitted with the build
+- [ ] IAP `com.pvd.burrow.pro` renamed *Burrow Lifetime* and its price raised to €19.99 (existing buyers are unaffected)
+- [ ] Subscription group *Burrow* with `com.pvd.burrow.yearly` (1 year, €7.99, Family Sharing on, 14-day free introductory offer) created and submitted with the build — see `APP_STORE_RELEASE.md`
+- [ ] IAP `com.pvd.burrow.trial` removed from sale (not deleted: 1.1 installs still read it)
+- [ ] Every description ends with the Terms of Use (Apple standard EULA) and Privacy Policy links
 - [ ] Build number is the git commit count (stamped automatically — confirm it in App Store Connect, do not set it by hand)

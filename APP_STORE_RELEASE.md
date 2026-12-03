@@ -39,12 +39,34 @@ GitHub → Settings → Secrets and variables → Actions → *New repository se
 - **App Review Information** (before the first metadata push: fastlane crashes
   with `No data` without it): contact name, phone, email; sign-in not required.
   The notes are pushed from `APP_REVIEW_NOTES.md`.
-- **In-app purchases:** create both non-consumables, then add them to the
-  version page under *In-App Purchases* before submitting:
-  - `com.pvd.burrow.pro`, *Burrow Full*, €9.99
-  - `com.pvd.burrow.trial`, *14-day Trial*, free
-  Each needs a review screenshot of the purchase screen: **Screenshots** takes
-  it as `AppStore/purchase-review.png`, and **Store setup** uploads it.
+- **In-app purchases** (since 1.2; `Scripts/sync_store.py` handles only the
+  non-consumable, subscriptions are set up by hand):
+  - `com.pvd.burrow.pro`, non-consumable, *Burrow Lifetime*, €19.99, Family
+    Sharing on. It existed as *Burrow Full* at €9.99: **Store setup** renames it,
+    but never changes a price that is already set, so raise the price by hand
+    (In-App Purchases → Burrow Lifetime → Price Schedule → €19.99, start today,
+    all territories equalized). Earlier buyers are not affected.
+  - Subscription group **Burrow** (Monetization → Subscriptions → +), with one
+    auto-renewable subscription `com.pvd.burrow.yearly`, reference name *Burrow
+    Annual*, duration 1 year, price €7.99, Family Sharing **on**, a display name
+    and description in all five languages, and a review screenshot (the
+    purchase screen). Give the group a display name in all five languages too.
+  - On that subscription: Subscription Prices → Introductory Offers → *Free*,
+    14 days (2 weeks), for new subscribers, all territories.
+  - Billing grace period: App Information → Billing Grace Period → on (16 days,
+    all renewals). The app keeps everything open during it and asks the parent
+    to check their payment method.
+  - `com.pvd.burrow.trial`, the free *14-day Trial* of 1.1: Availability →
+    remove from sale in every territory. Do **not** delete it: 1.2 still reads
+    it so running trials end on their own date.
+  - Add `com.pvd.burrow.yearly` (and the renamed lifetime product) to the version
+    page under *In-App Purchases and Subscriptions* before submitting, or App
+    Review never sees them.
+  - License Agreement: leave on Apple's standard EULA. Every description already
+    links to it, as guideline 3.1.2 requires for a subscription.
+  Each product needs a review screenshot of the purchase screen: **Screenshots**
+  takes it as `AppStore/purchase-review.png`, and **Store setup** uploads it for
+  the non-consumable; upload it to the subscription by hand.
 - **App Privacy:** Data Not Collected. **Age rating:** answer the questionnaire.
   **Category:** Education / Entertainment (pushed); do **not** tick Made for
   Kids (see the YouTube note in `APP_STORE_METADATA.md`).

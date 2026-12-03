@@ -28,9 +28,11 @@ enum ScreenshotMode {
     }
 
     /// The simulator has no StoreKit products, so the purchase scene shows the
-    /// price from AppStore/store.json itself, as the store would format it.
-    static var purchasePrice: String {
-        Decimal(string: "9.99")!.formatted(.currency(code: "EUR"))
+    /// prices set in App Store Connect itself, as the store would format them.
+    @MainActor
+    static func price(for plan: StoreManager.Plan) -> String {
+        let amount = plan == .yearly ? "7.99" : "19.99"
+        return Decimal(string: amount)!.formatted(.currency(code: "EUR"))
     }
 
     static let scene: Scene? = UserDefaults.standard.string(forKey: "screenshotScene").flatMap(Scene.init)

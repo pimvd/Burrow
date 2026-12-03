@@ -4,8 +4,9 @@ import Foundation
 /// profile, a tile or a media item asks this type first, so the free and paid
 /// rules never drift apart.
 ///
-/// `hasFullAccess` is the answer to "is everything open", which a purchase and a
-/// running trial both produce. Nothing here needs to tell them apart.
+/// `hasFullAccess` is the answer to "is everything open", which lifetime access,
+/// the annual plan (free trial included) and the trial from version 1.1 all
+/// produce. Nothing here needs to tell them apart; see `Entitlement`.
 enum ProGate {
     enum Limit: Equatable, Sendable {
         case profiles
