@@ -474,8 +474,7 @@ Answers to give in App Store Connect → App Privacy:
 - [ ] Non-English descriptions reviewed by a native speaker — the drafts above are the developer's own and have not been reviewed
 - [ ] `website/index.html`, `privacy.html` and `support.html` published (Website workflow) at the URLs above and reachable
 - [ ] Screenshots per device size and language (Screenshots workflow; see `AppStore/screenshots/README.md`)
-- [ ] IAP `com.pvd.burrow.pro` renamed *Burrow Lifetime* and its price raised to €19.99 (existing buyers are unaffected)
-- [ ] Subscription group *Burrow* with `com.pvd.burrow.yearly` (1 year, €7.99, Family Sharing on, 14-day free introductory offer) created and submitted with the build — see `APP_STORE_RELEASE.md`
-- [ ] IAP `com.pvd.burrow.trial` removed from sale (not deleted: 1.1 installs still read it)
+- [ ] **Store setup** run right before submitting 1.2: renames `com.pvd.burrow.pro` to *Burrow Lifetime* at €19.99, creates the *Burrow* group with `com.pvd.burrow.yearly` (1 year, €7.99, Family Sharing, 14-day free trial), turns on the billing grace period and takes `com.pvd.burrow.trial` off sale — see `APP_STORE_RELEASE.md`
+- [ ] `com.pvd.burrow.yearly` and *Burrow Lifetime* ticked on the 1.2 version page (by hand)
 - [ ] Every description ends with the Terms of Use (Apple standard EULA) and Privacy Policy links
 - [ ] Build number is the git commit count (stamped automatically — confirm it in App Store Connect, do not set it by hand)

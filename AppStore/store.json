@@ -32,5 +32,58 @@
         ]
       }
     }
+  ],
+  "subscription_groups": [
+    {
+      "reference_name": "Burrow",
+      "localizations": {
+        "en-US": "Burrow",
+        "de-DE": "Burrow",
+        "es-ES": "Burrow",
+        "fr-FR": "Burrow",
+        "nl-NL": "Burrow"
+      },
+      "subscriptions": [
+        {
+          "product_id": "com.pvd.burrow.yearly",
+          "reference_name": "Burrow Annual",
+          "period": "ONE_YEAR",
+          "group_level": 1,
+          "price": 7.99,
+          "family_sharable": true,
+          "free_trial": "TWO_WEEKS",
+          "review_note": "Annual auto-renewable subscription with a 14-day free introductory offer for new subscribers. Unlocks the same as the lifetime purchase com.pvd.burrow.pro: unlimited child profiles and tiles, up to 50 items per playlist, all nine games. Reached from any limit (e.g. adding a second profile) or Parent area > Unlock Burrow > Annual. Parental gate: enter any adult birth year, e.g. 1990.",
+          "localizations": {
+            "en-US": [
+              "Burrow Annual",
+              "Everything in Burrow, renews every year"
+            ],
+            "de-DE": [
+              "Burrow Jährlich",
+              "Alles in Burrow, verlängert sich jährlich"
+            ],
+            "es-ES": [
+              "Burrow Anual",
+              "Todo Burrow, se renueva cada año"
+            ],
+            "fr-FR": [
+              "Burrow Annuel",
+              "Tout Burrow, renouvelé chaque année"
+            ],
+            "nl-NL": [
+              "Burrow Jaarlijks",
+              "Alles in Burrow, elk jaar verlengd"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "billing_grace_period": {
+    "duration": "SIXTEEN_DAYS",
+    "renewal_type": "ALL_RENEWALS"
+  },
+  "removed_from_sale": [
+    "com.pvd.burrow.trial"
   ]
 }
