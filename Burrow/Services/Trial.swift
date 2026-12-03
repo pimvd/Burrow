@@ -1,12 +1,14 @@
 import Foundation
 
-/// The rules of the one-off free trial, with no storage and no clock of their
-/// own so they can be tested directly.
+/// The rules of the free trial sold up to version 1.1, with no storage and no
+/// clock of their own so they can be tested directly.
 ///
-/// StoreKit only offers introductory offers on subscriptions, and Burrow sells a
-/// non-consumable. App Review's answer for that case (guideline 3.1.1) is a
-/// free non-consumable named "14-day Trial": its purchase date is the start
-/// date, and everything stays open until the length below runs out.
+/// Up to 1.1 Burrow sold only a non-consumable, which has no introductory
+/// offer, so the trial was a free non-consumable named "14-day Trial"
+/// (guideline 3.1.1): its purchase date is the start date. Since 1.2 the
+/// annual subscription's own free trial replaces it and the item is no longer
+/// offered, but a parent who took it keeps everything open until the length
+/// below runs out. See `Entitlement`.
 enum Trial {
     /// How long a started trial lasts.
     static let length: TimeInterval = 14 * 24 * 60 * 60

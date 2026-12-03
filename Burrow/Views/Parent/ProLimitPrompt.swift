@@ -12,7 +12,7 @@ private struct ProLimitPrompt: Identifiable {
 ///
 /// A free parent goes straight to the purchase screen with the reason on top, so
 /// the limit and the way past it are one tap apart. A parent who already has
-/// everything — bought or still trialling — can only reach the hard 50-item
+/// everything — for life, on the annual plan, or still trialling — can only reach the hard 50-item
 /// playlist cap, which no purchase lifts, so that one stays a plain alert.
 private struct ProLimitModifier: ViewModifier {
     @Environment(StoreManager.self) private var store

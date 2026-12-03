@@ -1,22 +1,20 @@
 {
   "identifier" : "A1B2C3D4",
-  "nonRenewingSubscriptions" : [
-
-  ],
+  "nonRenewingSubscriptions" : [],
   "products" : [
     {
-      "displayPrice" : "9.99",
+      "displayPrice" : "19.99",
       "familyShareable" : true,
       "internalID" : "KID0000001",
       "localizations" : [
         {
-          "description" : "Unlimited profiles, unlimited tiles and up to 50 media items per tile. One-time purchase, no subscription.",
-          "displayName" : "Burrow Full",
+          "description" : "Everything in Burrow, for good. Bought once, nothing renews.",
+          "displayName" : "Burrow Lifetime",
           "locale" : "en_US"
         }
       ],
       "productID" : "com.pvd.burrow.pro",
-      "referenceName" : "Burrow Full",
+      "referenceName" : "Burrow Lifetime",
       "type" : "NonConsumable"
     },
     {
@@ -25,7 +23,7 @@
       "internalID" : "KID0000002",
       "localizations" : [
         {
-          "description" : "Everything in Burrow Full for 14 days. Free, nothing to cancel.",
+          "description" : "Everything in Burrow for 14 days. No longer sold since 1.2; kept for parents who took it.",
           "displayName" : "14-day Trial",
           "locale" : "en_US"
         }
@@ -41,7 +39,40 @@
     "_lastSynchronizedDate" : 0
   },
   "subscriptionGroups" : [
-
+    {
+      "id" : "BURROW01",
+      "localizations" : [],
+      "name" : "Burrow",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "7.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "KID0000003",
+          "introductoryOffer" : {
+            "internalID" : "KID0000004",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P2W"
+          },
+          "localizations" : [
+            {
+              "description" : "Everything in Burrow. Renews every year.",
+              "displayName" : "Burrow Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.pvd.burrow.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Burrow Annual",
+          "subscriptionGroupID" : "BURROW01",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
   ],
   "version" : {
     "major" : 3,

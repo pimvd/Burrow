@@ -39,12 +39,30 @@ GitHub → Settings → Secrets and variables → Actions → *New repository se
 - **App Review Information** (before the first metadata push: fastlane crashes
   with `No data` without it): contact name, phone, email; sign-in not required.
   The notes are pushed from `APP_REVIEW_NOTES.md`.
-- **In-app purchases:** create both non-consumables, then add them to the
-  version page under *In-App Purchases* before submitting:
-  - `com.pvd.burrow.pro`, *Burrow Full*, €9.99
-  - `com.pvd.burrow.trial`, *14-day Trial*, free
-  Each needs a review screenshot of the purchase screen: **Screenshots** takes
-  it as `AppStore/purchase-review.png`, and **Store setup** uploads it.
+- **In-app purchases and subscriptions:** run **Store setup**. From
+  `AppStore/store.json` it creates or updates:
+  - `com.pvd.burrow.pro`, non-consumable, *Burrow Lifetime*, €19.99, Family
+    Sharing on. The price follows store.json: it was *Burrow Full* at €9.99,
+    and the run raises it (earlier buyers are not affected).
+  - Subscription group **Burrow** with `com.pvd.burrow.yearly`, *Burrow
+    Annual*: 1 year, €7.99 with Apple's equalized price in every territory,
+    Family Sharing on, names in all five languages, a free 14-day
+    introductory offer in every territory, availability everywhere.
+  - Billing grace period: on, 16 days, all renewals.
+  - `com.pvd.burrow.trial` (the free *14-day Trial* of 1.1): taken off sale
+    everywhere, not deleted, because 1.2 still reads it.
+  - The review screenshot (`AppStore/purchase-review.png`, taken by
+    **Screenshots**) for both products.
+
+  **When:** right before submitting 1.2. The price rise and the trial going off
+  sale apply at once, also to people still on 1.1.
+
+  Still by hand, because the API offers no way to do it: tick
+  `com.pvd.burrow.yearly` (and *Burrow Lifetime*) under *In-App Purchases and
+  Subscriptions* on the 1.2 version page before submitting. An app's first
+  subscription can only go to review with a version. The License Agreement
+  stays Apple's standard EULA; every description already links to it, as
+  guideline 3.1.2 requires.
 - **App Privacy:** Data Not Collected. **Age rating:** answer the questionnaire.
   **Category:** Education / Entertainment (pushed); do **not** tick Made for
   Kids (see the YouTube note in `APP_STORE_METADATA.md`).

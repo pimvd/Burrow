@@ -1254,35 +1254,6 @@
         }
       }
     },
-    "Already unlocked": {
-      "comment": "Purchase state",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bereits freigeschaltet"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ya desbloqueado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déjà débloqué"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al ontgrendeld"
-          }
-        }
-      }
-    },
     "Ant": {
       "comment": "Avatar name",
       "localizations": {
@@ -1946,35 +1917,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Burrow heeft nog geen toestemming om Apple Music te gebruiken."
-          }
-        }
-      }
-    },
-    "Burrow is unlocked": {
-      "comment": "Purchase state",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Burrow ist freigeschaltet"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Burrow está desbloqueado"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Burrow est débloqué"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Burrow is ontgrendeld"
           }
         }
       }
@@ -5778,64 +5720,6 @@
         }
       }
     },
-    "One purchase, forever. No subscription, no ads, and nothing about your family leaves your devices.": {
-      "comment": "Purchase promise",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einmal kaufen, für immer. Kein Abo, keine Werbung, und nichts über deine Familie verlässt deine Geräte."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una compra, para siempre. Sin suscripción, sin anuncios y nada sobre tu familia sale de tus dispositivos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un seul achat, pour toujours. Pas d’abonnement, pas de publicité, et rien sur votre famille ne quitte vos appareils."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eén keer kopen, voor altijd. Geen abonnement, geen advertenties, en niets over jouw gezin verlaat je apparaten."
-          }
-        }
-      }
-    },
-    "One-time purchase. No ads, no subscriptions, and nothing about your family leaves your devices.": {
-      "comment": "Privacy promise",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einmaliger Kauf. Keine Werbung, keine Abos, und nichts über deine Familie verlässt deine Geräte."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compra única. Sin anuncios, sin suscripciones y nada sobre tu familia sale de tus dispositivos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Achat unique. Pas de publicité, pas d’abonnement, et rien sur votre famille ne quitte vos appareils."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eenmalige aankoop. Geen advertenties, geen abonnementen, en niets over jouw gezin verlaat je apparaten."
-          }
-        }
-      }
-    },
     "Open a video or a playlist to add it.": {
       "comment": "YouTube browser hint",
       "localizations": {
@@ -7050,35 +6934,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zet terug"
-          }
-        }
-      }
-    },
-    "Restore purchase": {
-      "comment": "Restore button",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kauf wiederherstellen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurar compra"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restaurer l’achat"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Herstel aankoop"
           }
         }
       }
@@ -8442,34 +8297,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die is het!"
-          }
-        }
-      }
-    },
-    "The App Store asks you to confirm, as with any purchase, but the trial costs nothing and there is nothing to cancel. When the fortnight is over Burrow goes back to the free version and everything you made stays where it is.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der App Store fragt wie bei jedem Kauf nach einer Bestätigung, aber die Testphase kostet nichts und es gibt nichts zu kündigen. Nach den zwei Wochen kehrt Burrow zur kostenlosen Version zurück, und alles, was du angelegt hast, bleibt erhalten."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El App Store te pide confirmarlo, como en cualquier compra, pero la prueba no cuesta nada y no hay nada que cancelar. Pasadas las dos semanas, Burrow vuelve a la versión gratuita y todo lo que hayas creado se queda donde está."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’App Store vous demande de confirmer, comme pour tout achat, mais l’essai ne coûte rien et il n’y a rien à résilier. Au bout de deux semaines, Burrow revient à la version gratuite et tout ce que vous avez créé reste en place."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De App Store vraagt je te bevestigen, zoals bij elke aankoop, maar de proefperiode kost niets en er is niets op te zeggen. Na twee weken gaat Burrow terug naar de gratis versie en blijft alles wat je hebt gemaakt gewoon staan."
           }
         }
       }
@@ -10037,34 +9864,6 @@
         }
       }
     },
-    "Try everything free for 14 days": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "14 Tage lang alles kostenlos testen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba todo gratis durante 14 días"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout essayer gratuitement pendant 14 jours"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probeer 14 dagen alles gratis"
-          }
-        }
-      }
-    },
     "Type": {
       "comment": "Tile category row",
       "localizations": {
@@ -10148,35 +9947,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onbeperkt tegels"
-          }
-        }
-      }
-    },
-    "Unlock": {
-      "comment": "Purchase button",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freischalten"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desbloquear"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Débloquer"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ontgrendel"
           }
         }
       }
@@ -11107,34 +10877,6 @@
         }
       }
     },
-    "Your free trial has ended.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Testphase ist beendet."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu prueba gratuita ha terminado."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre essai gratuit est terminé."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je proefperiode is afgelopen."
-          }
-        }
-      }
-    },
     "Your turn": {
       "comment": "The child is about to play",
       "localizations": {
@@ -11624,6 +11366,1079 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afspeellijsten om met één tik toe te voegen, op de website van Burrow."
+          }
+        }
+      }
+    },
+    "%@ once": {
+      "comment": "Lifetime price",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ einmalig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ un solo pago"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ une seule fois"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eenmalig"
+          }
+        }
+      }
+    },
+    "%@ once, charged to your Apple Account when you confirm. Nothing renews.": {
+      "comment": "Lifetime terms",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ einmalig, abgebucht von deinem Apple Account, sobald du bestätigst. Nichts verlängert sich."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ en un solo pago, cargado a tu cuenta de Apple al confirmar. Nada se renueva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ en une seule fois, débités de ton compte Apple lors de la confirmation. Rien ne se renouvelle."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eenmalig, afgeschreven van je Apple-account zodra je bevestigt. Er wordt niets verlengd."
+          }
+        }
+      }
+    },
+    "%@ per year": {
+      "comment": "Annual plan price",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pro Jahr"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ al año"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ par an"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per jaar"
+          }
+        }
+      }
+    },
+    "%@ per year, charged to your Apple Account when you confirm.": {
+      "comment": "Annual plan terms without a free trial",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pro Jahr, abgebucht von deinem Apple Account, sobald du bestätigst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ al año, cargado a tu cuenta de Apple al confirmar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ par an, débités de ton compte Apple lors de la confirmation."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per jaar, afgeschreven van je Apple-account zodra je bevestigt."
+          }
+        }
+      }
+    },
+    "%lld days free, then %@ per year. Payment is charged to your Apple Account when the free trial ends, unless you cancel before then.": {
+      "comment": "Annual plan terms with a free trial",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage kostenlos, danach %@ pro Jahr. Die Zahlung wird am Ende des Gratiszeitraums von deinem Apple Account abgebucht, sofern du nicht vorher kündigst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld días gratis y después %@ al año. El pago se carga a tu cuenta de Apple cuando termina la prueba gratuita, salvo que canceles antes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours gratuits, puis %@ par an. Le paiement est débité de ton compte Apple à la fin de l’essai gratuit, sauf si tu résilies avant."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dagen gratis, daarna %@ per jaar. De betaling wordt van je Apple-account afgeschreven als de gratis proefperiode afloopt, tenzij je daarvoor opzegt."
+          }
+        }
+      }
+    },
+    "Active": {
+      "comment": "Subscription status without a date",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiv"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actif"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actief"
+          }
+        }
+      }
+    },
+    "Annual": {
+      "comment": "Plan name",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jährlich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaarlijks"
+          }
+        }
+      }
+    },
+    "Annual plan": {
+      "comment": "Purchase state: subscribed",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahresabo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan anual"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formule annuelle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaarabonnement"
+          }
+        }
+      }
+    },
+    "Apple could not charge the renewal. Please check your payment method in your App Store account.": {
+      "comment": "Subscription in billing grace period",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple konnte die Verlängerung nicht abbuchen. Bitte prüfe deine Zahlungsmethode in deinem App Store-Account."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple no ha podido cobrar la renovación. Revisa tu método de pago en tu cuenta del App Store."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple n’a pas pu débiter le renouvellement. Vérifie ton moyen de paiement dans ton compte App Store."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple kon de verlenging niet afschrijven. Controleer je betaalmethode in je App Store-account."
+          }
+        }
+      }
+    },
+    "Burrow is yours for good. Thank you!": {
+      "comment": "Purchase state detail: lifetime owned",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burrow gehört dir für immer. Danke!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burrow es tuyo para siempre. ¡Gracias!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burrow est à toi pour de bon. Merci !"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burrow is voorgoed van jou. Dank je wel!"
+          }
+        }
+      }
+    },
+    "Buying lifetime access does not cancel your annual plan. Cancel it with Manage Subscription so it does not renew.": {
+      "comment": "Lifetime terms for a subscriber",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kauf von lebenslangem Zugang kündigt dein Jahresabo nicht. Kündige es unter „Abo verwalten“, damit es sich nicht verlängert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar el acceso de por vida no cancela tu plan anual. Cancélalo en «Gestionar suscripción» para que no se renueve."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’achat de l’accès à vie ne résilie pas ta formule annuelle. Résilie-la avec « Gérer l’abonnement » pour qu’elle ne se renouvelle pas."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levenslange toegang kopen zegt je jaarabonnement niet op. Zeg het op via ‘Beheer abonnement’, zodat het niet wordt verlengd."
+          }
+        }
+      }
+    },
+    "Choose a plan": {
+      "comment": "Purchase section",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Angebot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un plan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis une formule"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een abonnement"
+          }
+        }
+      }
+    },
+    "Ends on %@": {
+      "comment": "Subscription status",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endet am %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina el %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se termine le %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopt op %@"
+          }
+        }
+      }
+    },
+    "Everything Burrow has, for every child in your family. Shared with up to five family members through Family Sharing. No ads, and nothing about your family leaves your devices.": {
+      "comment": "Purchase promise",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was Burrow kann, für jedes Kind in deiner Familie. Mit bis zu fünf Familienmitgliedern über die Familienfreigabe teilbar. Keine Werbung, und nichts über deine Familie verlässt deine Geräte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo que ofrece Burrow, para cada niño de tu familia. Compartido con hasta cinco miembros mediante En familia. Sin anuncios, y nada sobre tu familia sale de tus dispositivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ce que Burrow propose, pour chaque enfant de ta famille. Partagé avec jusqu’à cinq membres grâce au partage familial. Pas de publicité, et rien sur ta famille ne quitte tes appareils."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles wat Burrow kan, voor elk kind in je gezin. Te delen met maximaal vijf gezinsleden via Delen met gezin. Geen advertenties, en niets over je gezin verlaat je apparaten."
+          }
+        }
+      }
+    },
+    "Everything is open": {
+      "comment": "Purchase title once a plan is active",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles ist freigeschaltet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo está desbloqueado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est débloqué"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles is ontgrendeld"
+          }
+        }
+      }
+    },
+    "First %lld days free. Cancel any time.": {
+      "comment": "Annual plan detail with a free trial",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ersten %lld Tage kostenlos. Jederzeit kündbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los primeros %lld días gratis. Cancela cuando quieras."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les %lld premiers jours gratuits. Résiliable à tout moment."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De eerste %lld dagen gratis. Altijd opzegbaar."
+          }
+        }
+      }
+    },
+    "Free trial ends on %@": {
+      "comment": "Subscription status",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratiszeitraum endet am %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prueba gratuita termina el %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’essai gratuit se termine le %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis proefperiode stopt op %@"
+          }
+        }
+      }
+    },
+    "Free trial until %@, then renews yearly": {
+      "comment": "Subscription status",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenlos bis %@, danach jährliche Verlängerung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba gratuita hasta el %@; después se renueva cada año"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai gratuit jusqu’au %@, puis renouvellement annuel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis tot %@, daarna jaarlijks verlengd"
+          }
+        }
+      }
+    },
+    "Lifetime": {
+      "comment": "Plan name",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebenslang"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De por vida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levenslang"
+          }
+        }
+      }
+    },
+    "Lifetime access": {
+      "comment": "Purchase state: lifetime owned",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebenslanger Zugang"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso de por vida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès à vie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levenslange toegang"
+          }
+        }
+      }
+    },
+    "Loading prices…": {
+      "comment": "Purchase: products are loading",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preise werden geladen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando precios…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement des prix…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijzen laden…"
+          }
+        }
+      }
+    },
+    "Manage Subscription": {
+      "comment": "Opens the App Store subscription settings",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abo verwalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestionar suscripción"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gérer l’abonnement"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beheer abonnement"
+          }
+        }
+      }
+    },
+    "No ads, and nothing about your family leaves your devices.": {
+      "comment": "Privacy promise",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Werbung, und nichts über deine Familie verlässt deine Geräte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin anuncios, y nada sobre tu familia sale de tus dispositivos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de publicité, et rien sur ta famille ne quitte tes appareils."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen advertenties, en niets over je gezin verlaat je apparaten."
+          }
+        }
+      }
+    },
+    "Pay once, keep it for good.": {
+      "comment": "Lifetime plan detail",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal zahlen, für immer behalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paga una vez y quédatelo para siempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paye une fois, garde-le pour de bon."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén keer betalen, voorgoed houden."
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "comment": "Link on the purchase screen",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacybeleid"
+          }
+        }
+      }
+    },
+    "Recommended": {
+      "comment": "Badge on the annual plan",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfohlen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recomendado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommandé"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aanbevolen"
+          }
+        }
+      }
+    },
+    "Renews every year. Cancel any time.": {
+      "comment": "Annual plan detail",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlängert sich jährlich. Jederzeit kündbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se renueva cada año. Cancela cuando quieras."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se renouvelle chaque année. Résiliable à tout moment."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt elk jaar verlengd. Altijd opzegbaar."
+          }
+        }
+      }
+    },
+    "Renews on %@": {
+      "comment": "Subscription status",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlängert sich am %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se renueva el %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se renouvelle le %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt verlengd op %@"
+          }
+        }
+      }
+    },
+    "Restore Purchases": {
+      "comment": "Restore button",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käufe wiederherstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer les achats"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herstel aankopen"
+          }
+        }
+      }
+    },
+    "Start %lld-day free trial": {
+      "comment": "Purchase button for the annual plan with a free trial",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage kostenlos testen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza la prueba gratuita de %lld días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer l’essai gratuit de %lld jours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start gratis proefperiode van %lld dagen"
+          }
+        }
+      }
+    },
+    "Subscribe": {
+      "comment": "Purchase button for the annual plan without a free trial",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suscribirse"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’abonner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonneren"
+          }
+        }
+      }
+    },
+    "Switch to lifetime access": {
+      "comment": "Purchase section for a subscriber",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu lebenslangem Zugang wechseln"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar al acceso de por vida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer à l’accès à vie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overstappen op levenslange toegang"
+          }
+        }
+      }
+    },
+    "Terms of Use (EULA)": {
+      "comment": "Link on the purchase screen to Apple's standard licence agreement",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzungsbedingungen (EULA)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condiciones de uso (EULA)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditions d’utilisation (CLUF)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruiksvoorwaarden (EULA)"
+          }
+        }
+      }
+    },
+    "The subscription renews automatically every year unless it is cancelled at least 24 hours before the end of the current period. You can cancel any time in your App Store account settings or with Manage Subscription.": {
+      "comment": "Auto-renewal terms",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Abo verlängert sich automatisch jedes Jahr, sofern es nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums gekündigt wird. Du kannst jederzeit in deinen App Store-Accounteinstellungen oder unter „Abo verwalten“ kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La suscripción se renueva automáticamente cada año, salvo que se cancele al menos 24 horas antes del final del periodo en curso. Puedes cancelarla cuando quieras en los ajustes de tu cuenta del App Store o en «Gestionar suscripción»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’abonnement se renouvelle automatiquement chaque année, sauf s’il est résilié au moins 24 heures avant la fin de la période en cours. Tu peux résilier à tout moment dans les réglages de ton compte App Store ou avec « Gérer l’abonnement »."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het abonnement wordt elk jaar automatisch verlengd, tenzij het minstens 24 uur voor het einde van de lopende periode wordt opgezegd. Je kunt altijd opzeggen in je App Store-accountinstellingen of via ‘Beheer abonnement’."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "comment": "Purchase: retry loading the products",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer opnieuw"
+          }
+        }
+      }
+    },
+    "Unlock lifetime access": {
+      "comment": "Purchase button for lifetime access",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebenslangen Zugang freischalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear acceso de por vida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer l’accès à vie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontgrendel levenslange toegang"
+          }
+        }
+      }
+    },
+    "Your free trial keeps running until its last day. To keep everything open after that, choose a plan below.": {
+      "comment": "Explains the trial from an earlier version",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Gratiszeitraum läuft bis zu seinem letzten Tag weiter. Damit danach alles freigeschaltet bleibt, wähle unten ein Angebot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu prueba gratuita sigue hasta su último día. Para mantener todo desbloqueado después, elige un plan abajo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton essai gratuit continue jusqu’à son dernier jour. Pour que tout reste débloqué ensuite, choisis une formule ci-dessous."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis proefperiode loopt door tot de laatste dag. Kies hieronder een abonnement om daarna alles open te houden."
           }
         }
       }

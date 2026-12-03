@@ -53,6 +53,7 @@ struct RootView: View {
                 open(scene)
                 return
             }
+            ReviewPromptStore().recordUse()
             // Tiles whose 14 days in the trash have passed are removed on every
             // launch, together with their statistics and media files.
             TrashService.purgeExpiredTiles(in: modelContext)
@@ -131,9 +132,14 @@ struct RootView: View {
             }
             screenTime.pause()
         case .active:
-            // The trial runs down on the wall clock, so it is re-read whenever
-            // the app comes forward rather than only at launch.
-            store.trial.refresh()
+            // A subscription ends and the old trial runs down on the wall
+            // clock, so both are re-read whenever the app comes forward rather
+            // than only at launch. The clock first, so nothing waits on
+            // StoreKit; then the App Store's own view, which works offline.
+            store.refreshClock()
+            if !ScreenshotMode.isActive {
+                Task { await store.refreshEntitlement() }
+            }
             if case .child = router.screen {
                 screenTime.resume()
             }

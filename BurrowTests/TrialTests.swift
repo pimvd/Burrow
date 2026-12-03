@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Burrow
 
-@Suite("Free trial")
+@Suite("Legacy free trial")
 struct TrialTests {
     private let start = Date(timeIntervalSince1970: 1_700_000_000)
 
@@ -56,43 +56,6 @@ struct TrialTests {
         let state = Trial.state(startedAt: start, now: start.addingTimeInterval(-60 * 86_400))
         #expect(state.isActive)
         #expect(state.daysRemaining == Trial.lengthInDays)
-    }
-}
-
-@Suite("Trial state")
-@MainActor
-struct TrialServiceTests {
-    private let begin = Date(timeIntervalSince1970: 1_700_000_000)
-
-    @Test("Without a trial purchase there is no trial")
-    func noPurchase() {
-        let service = TrialService(startedAt: nil, now: begin)
-        #expect(!service.state.hasStarted)
-        #expect(!service.state.isActive)
-    }
-
-    @Test("A trial purchase opens everything")
-    func purchaseOpensEverything() {
-        let service = TrialService()
-        service.record(startedAt: begin, now: begin)
-        #expect(service.state.isActive)
-        #expect(service.state.daysRemaining == Trial.lengthInDays)
-    }
-
-    @Test("The trial runs out on the clock, and stays started")
-    func runsOut() {
-        let service = TrialService(startedAt: begin, now: begin)
-        service.refresh(now: begin.addingTimeInterval(Trial.length + 86_400))
-        #expect(service.state.hasStarted)
-        #expect(!service.state.isActive)
-    }
-
-    @Test("A refunded trial no longer counts")
-    func refunded() {
-        let service = TrialService(startedAt: begin, now: begin)
-        service.record(startedAt: nil, now: begin)
-        #expect(!service.state.hasStarted)
-        #expect(!service.state.isActive)
     }
 }
 

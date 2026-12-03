@@ -1,6 +1,9 @@
-# Sets up what fastlane deliver does not: the in-app purchases (names, prices,
-# availability, review screenshot) and the app's price and availability, from
-# AppStore/store.json (Scripts/sync_store.py). Safe to run again.
+# Sets up what fastlane deliver does not, from AppStore/store.json
+# (Scripts/sync_store.py): the in-app purchases (names, prices, availability,
+# review screenshot), the subscription group and its subscriptions (names,
+# prices in every territory, free trial, availability, review screenshot), the
+# billing grace period, products taken off sale, and the app's price and
+# availability. Safe to run again.
 # Uses the same ASC_* secrets as the release workflow.
 name: Store setup
 

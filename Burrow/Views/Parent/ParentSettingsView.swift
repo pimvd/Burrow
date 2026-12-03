@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -6,6 +7,7 @@ struct ParentSettingsView: View {
     @Environment(AppRouter.self) private var router
     @Environment(StoreManager.self) private var store
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.requestReview) private var requestReview
 
     @Query(sort: \ChildProfile.sortOrder) private var profiles: [ChildProfile]
     @Query private var tiles: [Tile]
@@ -139,27 +141,38 @@ struct ParentSettingsView: View {
             }
 
             Section {
-                if store.isPro {
+                switch store.entitlement {
+                case .lifetime:
                     Label {
-                        Text("Burrow is unlocked", comment: "Purchase state")
+                        Text("Lifetime access", comment: "Purchase state: lifetime owned")
                     } icon: {
                         Image(systemName: "checkmark.seal")
                     }
                     .foregroundStyle(.secondary)
-                } else if store.trial.state.isActive {
+                case .subscription(let subscription):
+                    NavigationLink(value: ParentDestination.purchase) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Annual plan", comment: "Purchase state: subscribed")
+                                SubscriptionStatusText(subscription: subscription)
+                                    .font(.caption)
+                                    .foregroundStyle(subscription.isInBillingGracePeriod ? Color.orange : Color.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "checkmark.seal")
+                        }
+                    }
+                case .legacyTrial(let daysRemaining):
                     // Still a link: a trial that is running is exactly when the
                     // parent is most likely to want to keep it.
                     NavigationLink(value: ParentDestination.purchase) {
                         Label {
-                            Text(
-                                "\(store.trial.state.daysRemaining) days left in your trial",
-                                comment: "Remaining trial days"
-                            )
+                            Text("\(daysRemaining) days left in your trial", comment: "Remaining trial days")
                         } icon: {
                             Image(systemName: "hourglass")
                         }
                     }
-                } else {
+                case .none:
                     NavigationLink(value: ParentDestination.purchase) {
                         Label(
                             String(localized: "Unlock Burrow", comment: "Parent settings row"),
@@ -171,7 +184,7 @@ struct ParentSettingsView: View {
                 Text("Burrow", comment: "Parent settings section")
             } footer: {
                 Text(
-                    "One-time purchase. No ads, no subscriptions, and nothing about your family leaves your devices.",
+                    "No ads, and nothing about your family leaves your devices.",
                     comment: "Privacy promise"
                 )
             }
@@ -193,6 +206,21 @@ struct ParentSettingsView: View {
         .task {
             reminderEnabled = BackupReminderService.shared.isReminderEnabled
             TrashService.purgeExpiredTiles(in: modelContext)
+            await askForReviewIfDue()
         }
+    }
+
+    /// After a week of use, once per version, and only here: the parent area
+    /// is behind the parental gate, so the request never reaches a child.
+    private func askForReviewIfDue() async {
+        guard !ScreenshotMode.isActive else { return }
+        let reviews = ReviewPromptStore()
+        guard reviews.shouldAsk() else { return }
+        // Let the screen settle first, so the request does not land on top of
+        // the parent's first tap.
+        try? await Task.sleep(for: .seconds(2))
+        guard !Task.isCancelled else { return }
+        reviews.recordAsked()
+        requestReview()
     }
 }

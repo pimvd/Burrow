@@ -1,15 +1,31 @@
 #!/usr/bin/env python3
-"""Sets up the parts of App Store Connect that fastlane deliver does not:
-the in-app purchases and the app's price and availability.
+"""Sets up the parts of App Store Connect that fastlane deliver does not: the
+in-app purchases, the subscriptions, and the app's price and availability.
 
 Run by the "Store setup" workflow. Reads AppStore/store.json; needs
 ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_PATH (see Scripts/asc.py).
 
-Safe to run again: whatever exists is updated or left alone. Prices and
-availability are only set where none exist yet, so a price changed by hand in
-App Store Connect is never overwritten. Each in-app purchase's review
-screenshot is uploaded from AppStore/purchase-review.png once that exists.
+Safe to run again: whatever exists is updated or left alone.
+
+- In-app purchases: names, descriptions, review note, Family Sharing, price
+  and availability. store.json is the source of truth for the price: when the
+  base territory's price differs, a new price schedule replaces it (people who
+  already bought are not affected). Availability is only set where none exists.
+- Subscriptions: the group and its display names, then each subscription with
+  its names, review note, Family Sharing, period, price in every territory
+  (Apple's equalized price for the base territory's price), availability, a
+  free introductory offer in every territory, and the review screenshot. A
+  subscription's price is only set where a territory has none, because
+  changing a live subscription price is a decision about existing subscribers.
+- The billing grace period for the app's subscriptions.
+- Products listed under "removed_from_sale" are taken off sale in every
+  territory, but not deleted, so earlier purchases stay valid.
+
+Each product's review screenshot is uploaded from AppStore/purchase-review.png
+once that exists.
 """
+import datetime
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -51,6 +67,33 @@ class Store:
         self.app_availability(app)
         for product in CONFIG["in_app_purchases"]:
             self.in_app_purchase(app, product)
+        for pid in CONFIG.get("removed_from_sale", []):
+            self.remove_from_sale(app, pid)
+        for group in CONFIG.get("subscription_groups", []):
+            self.subscription_group(app, group)
+        if "billing_grace_period" in CONFIG:
+            self.billing_grace_period(app, CONFIG["billing_grace_period"])
+
+    def all_pages(self, path, params=None):
+        """Every item of a paged list, and everything it included."""
+        data, included = [], []
+        params = dict(params or {}, limit=(params or {}).get("limit", "200"))
+        while path:
+            page = self.get(path, params)
+            data += page["data"]
+            included += page.get("included", [])
+            following = page.get("links", {}).get("next")
+            path = following.replace("https://api.appstoreconnect.apple.com", "") if following else None
+            params = None
+        return data, included
+
+    def price_point(self, path, territory, price):
+        """The price point in `territory` whose customer price is `price`."""
+        points, _ = self.all_pages(path, {"filter[territory]": territory})
+        for point in points:
+            if abs(float(point["attributes"]["customerPrice"]) - price) < 0.001:
+                return point
+        raise SyncError(f"No price point of {price} in {territory} under {path}.")
 
     # The app: free, everywhere -------------------------------------------------
 
@@ -158,23 +201,12 @@ class Store:
         print(f"  names and descriptions: {', '.join(product['localizations'])}")
 
     def iap_price(self, iap, product):
-        try:
-            schedule = self.get(f"/v2/inAppPurchases/{iap}/iapPriceSchedule", {"include": "manualPrices"})
-            if schedule.get("included"):
-                print("  price: already set, left alone")
-                return
-        except NotFound:
-            pass
         territory = CONFIG["price_territory"]
-        points, params = [], {"filter[territory]": territory, "limit": "200"}
-        path = f"/v2/inAppPurchases/{iap}/pricePoints"
-        while path:
-            page = self.get(path, params)
-            points += page["data"]
-            following = page.get("links", {}).get("next")
-            path = following.replace("https://api.appstoreconnect.apple.com", "") if following else None
-            params = None
-        point = next(p for p in points if abs(float(p["attributes"]["customerPrice"]) - product["price"]) < 0.001)
+        current = self.current_iap_price(iap, territory)
+        if current is not None and abs(current - product["price"]) < 0.001:
+            print(f"  price: {current} in {territory}, as in store.json")
+            return
+        point = self.price_point(f"/v2/inAppPurchases/{iap}/pricePoints", territory, product["price"])
         self.post("/v1/inAppPurchasePriceSchedules", {
             "data": {
                 "type": "inAppPurchasePriceSchedules",
@@ -193,7 +225,29 @@ class Store:
                 },
             }],
         })
-        print(f"  price: {point['attributes']['customerPrice']} in {territory}, equalized elsewhere")
+        was = f" (was {current})" if current is not None else ""
+        print(f"  price: {point['attributes']['customerPrice']} in {territory}{was}, equalized elsewhere")
+
+    def current_iap_price(self, iap, territory):
+        """The base territory's price in effect today, or None when there is none."""
+        try:
+            prices, included = self.all_pages(
+                f"/v1/inAppPurchasePriceSchedules/{iap}/manualPrices",
+                {"filter[territory]": territory, "include": "inAppPurchasePricePoint"})
+        except NotFound:
+            return None
+        points = {item["id"]: item for item in included if item["type"] == "inAppPurchasePricePoints"}
+        today = datetime.date.today().isoformat()
+        current = None
+        for price in prices:
+            start = price["attributes"].get("startDate")
+            end = price["attributes"].get("endDate")
+            if (start and start > today) or (end and end <= today):
+                continue
+            point = points.get(price["relationships"]["inAppPurchasePricePoint"]["data"]["id"])
+            if point:
+                current = float(point["attributes"]["customerPrice"])
+        return current
 
     def iap_availability(self, iap, pid):
         try:
@@ -214,29 +268,243 @@ class Store:
         print(f"  availability: all {len(territories)} territories")
 
     def review_screenshot(self, iap, pid):
+        self.upload_review_screenshot(
+            current=f"/v2/inAppPurchases/{iap}/appStoreReviewScreenshot",
+            kind="inAppPurchaseAppStoreReviewScreenshots",
+            owner={"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap}}},
+        )
+
+    def upload_review_screenshot(self, current, kind, owner):
         if not REVIEW_SCREENSHOT.exists():
             print(f"  review screenshot: none yet ({REVIEW_SCREENSHOT.relative_to(ROOT)} is missing)")
             return
         try:
-            current = self.get(f"/v2/inAppPurchases/{iap}/appStoreReviewScreenshot")["data"]
-            if current:
+            if self.get(current)["data"]:
                 print("  review screenshot: already there")
                 return
         except NotFound:
             pass
         data = REVIEW_SCREENSHOT.read_bytes()
-        reserved = self.post("/v1/inAppPurchaseAppStoreReviewScreenshots", {"data": {
-            "type": "inAppPurchaseAppStoreReviewScreenshots",
+        reserved = self.post(f"/v1/{kind}", {"data": {
+            "type": kind,
             "attributes": {"fileName": REVIEW_SCREENSHOT.name, "fileSize": len(data)},
-            "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap}}},
+            "relationships": owner,
         }})["data"]
         for operation in reserved["attributes"]["uploadOperations"]:
             self.api.upload(operation, data[operation["offset"]:operation["offset"] + operation["length"]])
-        import hashlib
-        self.patch(f"/v1/inAppPurchaseAppStoreReviewScreenshots/{reserved['id']}", {"data": {
-            "type": "inAppPurchaseAppStoreReviewScreenshots", "id": reserved["id"],
+        self.patch(f"/v1/{kind}/{reserved['id']}", {"data": {
+            "type": kind, "id": reserved["id"],
             "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
         print("  review screenshot: uploaded")
+
+    # Taking a product off sale -------------------------------------------------
+
+    def remove_from_sale(self, app, pid):
+        found = self.get(f"/v1/apps/{app}/inAppPurchasesV2",
+                         {"filter[productId]": pid, "limit": "200"})["data"]
+        if not found:
+            print(f"{pid}: not in App Store Connect, nothing to take off sale")
+            return
+        iap = found[0]["id"]
+        try:
+            availability = self.get(f"/v2/inAppPurchases/{iap}/inAppPurchaseAvailability")["data"]
+            territories, _ = self.all_pages(
+                f"/v1/inAppPurchaseAvailabilities/{availability['id']}/availableTerritories")
+            if not territories and not availability["attributes"].get("availableInNewTerritories"):
+                print(f"{pid}: already off sale")
+                return
+        except NotFound:
+            pass
+        self.post("/v1/inAppPurchaseAvailabilities", {"data": {
+            "type": "inAppPurchaseAvailabilities",
+            "attributes": {"availableInNewTerritories": False},
+            "relationships": {
+                "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap}},
+                "availableTerritories": {"data": []},
+            },
+        }})
+        print(f"{pid}: taken off sale in every territory (not deleted; earlier purchases stay valid)")
+
+    # Subscriptions ------------------------------------------------------------
+
+    def subscription_group(self, app, group):
+        name = group["reference_name"]
+        found = self.get(f"/v1/apps/{app}/subscriptionGroups",
+                         {"filter[referenceName]": name, "limit": "200"})["data"]
+        if found:
+            group_id = found[0]["id"]
+            print(f"Subscription group {name}: exists")
+        else:
+            group_id = self.post("/v1/subscriptionGroups", {"data": {
+                "type": "subscriptionGroups",
+                "attributes": {"referenceName": name},
+                "relationships": {"app": {"data": {"type": "apps", "id": app}}},
+            }})["data"]["id"]
+            print(f"Subscription group {name}: created")
+
+        existing = {item["attributes"]["locale"]: item for item in self.all_pages(
+            f"/v1/subscriptionGroups/{group_id}/subscriptionGroupLocalizations")[0]}
+        for locale, display_name in group["localizations"].items():
+            if locale in existing:
+                self.patch(f"/v1/subscriptionGroupLocalizations/{existing[locale]['id']}", {"data": {
+                    "type": "subscriptionGroupLocalizations", "id": existing[locale]["id"],
+                    "attributes": {"name": display_name}}})
+            else:
+                self.post("/v1/subscriptionGroupLocalizations", {"data": {
+                    "type": "subscriptionGroupLocalizations",
+                    "attributes": {"name": display_name, "locale": locale},
+                    "relationships": {"subscriptionGroup": {
+                        "data": {"type": "subscriptionGroups", "id": group_id}}},
+                }})
+        print(f"  group names: {', '.join(group['localizations'])}")
+
+        for product in group["subscriptions"]:
+            self.subscription(group_id, product)
+
+    def subscription(self, group_id, product):
+        pid = product["product_id"]
+        attributes = {
+            "name": product["reference_name"],
+            "reviewNote": product["review_note"],
+            "familySharable": product["family_sharable"],
+            "subscriptionPeriod": product["period"],
+            "groupLevel": product["group_level"],
+        }
+        found = self.get(f"/v1/subscriptionGroups/{group_id}/subscriptions",
+                         {"filter[productId]": pid, "limit": "200"})["data"]
+        if found:
+            subscription = found[0]["id"]
+            # As with in-app purchases, Family Sharing stays on once turned on.
+            if found[0]["attributes"].get("familySharable"):
+                attributes.pop("familySharable")
+            self.patch(f"/v1/subscriptions/{subscription}", {"data": {
+                "type": "subscriptions", "id": subscription, "attributes": attributes}})
+            print(f"{pid}: updated")
+        else:
+            subscription = self.post("/v1/subscriptions", {"data": {
+                "type": "subscriptions",
+                "attributes": {**attributes, "productId": pid},
+                "relationships": {"group": {"data": {"type": "subscriptionGroups", "id": group_id}}},
+            }})["data"]["id"]
+            print(f"{pid}: created")
+
+        self.subscription_localizations(subscription, product)
+        self.subscription_availability(subscription)
+        self.subscription_prices(subscription, product)
+        if product.get("free_trial"):
+            self.free_trial(subscription, product["free_trial"])
+        self.upload_review_screenshot(
+            current=f"/v1/subscriptions/{subscription}/appStoreReviewScreenshot",
+            kind="subscriptionAppStoreReviewScreenshots",
+            owner={"subscription": {"data": {"type": "subscriptions", "id": subscription}}},
+        )
+
+    def subscription_localizations(self, subscription, product):
+        existing = {item["attributes"]["locale"]: item for item in self.all_pages(
+            f"/v1/subscriptions/{subscription}/subscriptionLocalizations")[0]}
+        for locale, (name, description) in product["localizations"].items():
+            attributes = {"name": name, "description": description}
+            if locale in existing:
+                self.patch(f"/v1/subscriptionLocalizations/{existing[locale]['id']}", {"data": {
+                    "type": "subscriptionLocalizations", "id": existing[locale]["id"],
+                    "attributes": attributes}})
+            else:
+                self.post("/v1/subscriptionLocalizations", {"data": {
+                    "type": "subscriptionLocalizations",
+                    "attributes": {**attributes, "locale": locale},
+                    "relationships": {"subscription": {"data": {"type": "subscriptions", "id": subscription}}},
+                }})
+        print(f"  names and descriptions: {', '.join(product['localizations'])}")
+
+    def subscription_availability(self, subscription):
+        try:
+            self.get(f"/v1/subscriptions/{subscription}/subscriptionAvailability")
+            print("  availability: already set, left alone")
+            return
+        except NotFound:
+            pass
+        territories = self.territories()
+        self.post("/v1/subscriptionAvailabilities", {"data": {
+            "type": "subscriptionAvailabilities",
+            "attributes": {"availableInNewTerritories": True},
+            "relationships": {
+                "subscription": {"data": {"type": "subscriptions", "id": subscription}},
+                "availableTerritories": {"data": [{"type": "territories", "id": t} for t in territories]},
+            },
+        }})
+        print(f"  availability: all {len(territories)} territories")
+
+    @staticmethod
+    def territory_of(item):
+        return ((item.get("relationships") or {}).get("territory") or {}).get("data", {}).get("id")
+
+    def subscription_prices(self, subscription, product):
+        """A price in every territory: the base territory's price point and
+        Apple's equalized points for it. Territories that already have a price
+        keep it."""
+        prices, _ = self.all_pages(f"/v1/subscriptions/{subscription}/prices", {"include": "territory"})
+        priced = {self.territory_of(price) for price in prices}
+
+        territory = CONFIG["price_territory"]
+        base = self.price_point(f"/v1/subscriptions/{subscription}/pricePoints", territory, product["price"])
+        equalized, _ = self.all_pages(f"/v1/subscriptionPricePoints/{base['id']}/equalizations",
+                                      {"include": "territory"})
+        wanted = [(territory, base)] + [(self.territory_of(point), point) for point in equalized]
+        missing = [(t, point) for t, point in wanted if t and t not in priced]
+        if not missing:
+            print(f"  price: set in all {len(wanted)} territories, left alone")
+            return
+        for t, point in missing:
+            self.post("/v1/subscriptionPrices", {"data": {
+                "type": "subscriptionPrices",
+                "attributes": {"startDate": None, "preserveCurrentPrice": False},
+                "relationships": {
+                    "subscription": {"data": {"type": "subscriptions", "id": subscription}},
+                    "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": point["id"]}},
+                    "territory": {"data": {"type": "territories", "id": t}},
+                },
+            }})
+        print(f"  price: {base['attributes']['customerPrice']} in {territory}, "
+              f"equalized prices set in {len(missing)} territories")
+
+    def free_trial(self, subscription, duration):
+        """A free introductory offer of `duration` (e.g. TWO_WEEKS) for new
+        subscribers, in every territory the subscription is sold in."""
+        offers, _ = self.all_pages(f"/v1/subscriptions/{subscription}/introductoryOffers",
+                                   {"include": "territory"})
+        offered = {self.territory_of(offer) for offer in offers}
+        prices, _ = self.all_pages(f"/v1/subscriptions/{subscription}/prices", {"include": "territory"})
+        sold = sorted({self.territory_of(price) for price in prices} - {None})
+        missing = [t for t in sold if t not in offered]
+        if not missing:
+            print(f"  free trial: in all {len(sold)} territories, left alone")
+            return
+        for t in missing:
+            self.post("/v1/subscriptionIntroductoryOffers", {"data": {
+                "type": "subscriptionIntroductoryOffers",
+                "attributes": {
+                    "duration": duration, "offerMode": "FREE_TRIAL",
+                    "numberOfPeriods": 1, "startDate": None,
+                },
+                "relationships": {
+                    "subscription": {"data": {"type": "subscriptions", "id": subscription}},
+                    "territory": {"data": {"type": "territories", "id": t}},
+                },
+            }})
+        print(f"  free trial: {duration} added in {len(missing)} territories")
+
+    def billing_grace_period(self, app, settings):
+        grace = self.get(f"/v1/apps/{app}/subscriptionGracePeriod")["data"]
+        wanted = {
+            "optIn": True, "sandboxOptIn": True,
+            "duration": settings["duration"], "renewalType": settings["renewal_type"],
+        }
+        if all(grace["attributes"].get(key) == value for key, value in wanted.items()):
+            print("Billing grace period: on, as in store.json")
+            return
+        self.patch(f"/v1/subscriptionGracePeriods/{grace['id']}", {"data": {
+            "type": "subscriptionGracePeriods", "id": grace["id"], "attributes": wanted}})
+        print(f"Billing grace period: on, {settings['duration']}, {settings['renewal_type']}")
 
 
 def main():

@@ -1,8 +1,8 @@
 # Burrow
 
 A privacy-first, offline-first iOS app that lets a parent build large, tappable
-tiles of music or video for their children. No ads, no subscriptions, no
-tracking — one optional in-app purchase unlocks the limits.
+tiles of music or video for their children. No ads, no tracking — a free
+version, and an annual plan or a lifetime purchase that lifts its limits.
 
 - **App Store:** [Burrow on the App Store](https://apps.apple.com/app/id6837952478) (Apple ID `6837952478`)
 - **Platform:** iOS 17+, iPhone and iPad, portrait and landscape
@@ -132,15 +132,25 @@ row* per entry with its real seconds. Because the two never overlap,
 counting.
 
 **The freemium limits live in one place.** `ProGate` answers every "may I add one
-more?", taking a single `hasFullAccess` flag — true for a bought copy and equally
-true for a running trial, so no screen has to tell the two apart. StoreKit has
-no introductory offer for a non-consumable, so the trial is a second, free
-non-consumable (`com.pvd.burrow.trial`, "14-day Trial"), which is what App Review
-asks for: `Trial` holds the rules with no storage and no clock so they can be
-tested directly, `TrialService` holds the start date — the purchase date of that
-free item — and `StoreManager` puts the purchase and the trial behind that single
-flag. Because the start date comes from the App Store, the trial belongs to the
-parent's Apple Account: reinstalling does not reset it, and a new device sees it.
+more?", taking a single `hasFullAccess` flag, so no screen has to know how the
+parent paid. `Entitlement` decides that flag from what StoreKit 2 reports, with
+no storage and no clock of its own so it can be tested directly: lifetime access
+(`com.pvd.burrow.pro`, the same product that was "Burrow Full" up to 1.1, so
+earlier buyers keep it with nothing migrated) beats the annual subscription
+(`com.pvd.burrow.yearly`, whose 14-day free trial is Apple's introductory offer),
+which beats the free trial item sold up to 1.1 (`com.pvd.burrow.trial`, no
+longer offered; `Trial` keeps its rules so a running one ends on its own date).
+`StoreManager` reads `Transaction.currentEntitlements` — verified, unrevoked,
+offline-capable, Family Sharing included — at launch, whenever the app comes
+forward and after every transaction, and listens to `Transaction.updates` for
+renewals, refunds and Ask to Buy approvals. Nothing about a purchase is stored by
+the app itself. `Config/Burrow.storekit` mirrors the products for running in the
+simulator, where the purchase flows (trial, renewal, expiry, refund, Ask to Buy)
+can be tried from Xcode's Debug → StoreKit menu.
+
+**The rating request waits a week.** `ReviewPrompt` asks for an App Store rating
+only in the parent area (behind the parental gate), once Burrow has been in use
+for seven days, and at most once per version; iOS decides whether it shows.
 
 **A playlist can travel as a link.** `PlaylistLink` reads and writes a
 magnet-style `burrow://playlist?name=…&type=music&item=yt:<id>:<title>&item=am:<id>`
