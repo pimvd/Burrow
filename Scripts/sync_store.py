@@ -389,12 +389,20 @@ class Store:
                          {"filter[productId]": pid, "limit": "200"})["data"]
         if found:
             subscription = found[0]["id"]
+            current = found[0]["attributes"]
             # As with in-app purchases, Family Sharing stays on once turned on.
-            if found[0]["attributes"].get("familySharable"):
+            if current.get("familySharable"):
                 attributes.pop("familySharable")
-            self.patch(f"/v1/subscriptions/{subscription}", {"data": {
-                "type": "subscriptions", "id": subscription, "attributes": attributes}})
-            print(f"{pid}: updated")
+            # Send only what differs: Apple refuses even an unchanged
+            # subscriptionPeriod once the subscription has an offer, such as
+            # the free trial (409 SUBSCRIPTION_HAS_EXISTING_OFFERS).
+            changed = {key: value for key, value in attributes.items() if current.get(key) != value}
+            if changed:
+                self.patch(f"/v1/subscriptions/{subscription}", {"data": {
+                    "type": "subscriptions", "id": subscription, "attributes": changed}})
+                print(f"{pid}: updated {', '.join(changed)}")
+            else:
+                print(f"{pid}: already up to date")
         else:
             subscription = self.post("/v1/subscriptions", {"data": {
                 "type": "subscriptions",
