@@ -22,7 +22,8 @@ Safe to run again: whatever exists is updated or left alone.
   territory, but not deleted, so earlier purchases stay valid.
 
 Each product's review screenshot is uploaded from AppStore/purchase-review.png
-once that exists.
+once that exists, and replaced when the one in App Store Connect is a different
+picture (its checksum differs), so a new purchase screen reaches review.
 """
 import datetime
 import hashlib
@@ -51,6 +52,9 @@ class Store:
 
     def patch(self, path, body):
         return self.api.request("PATCH", path, body=body)
+
+    def delete(self, path):
+        return self.api.request("DELETE", path)
 
     def territories(self):
         if self._territories is None:
@@ -293,13 +297,27 @@ class Store:
         if not REVIEW_SCREENSHOT.exists():
             print(f"  review screenshot: none yet ({REVIEW_SCREENSHOT.relative_to(ROOT)} is missing)")
             return
+        data = REVIEW_SCREENSHOT.read_bytes()
+        checksum = hashlib.md5(data).hexdigest()
         try:
-            if self.get(current)["data"]:
+            existing = self.get(current)["data"]
+        except NotFound:
+            existing = None
+        if existing:
+            if existing["attributes"].get("sourceFileChecksum") == checksum:
                 print("  review screenshot: already there")
                 return
-        except NotFound:
-            pass
-        data = REVIEW_SCREENSHOT.read_bytes()
+            # A different picture, such as the purchase screen of an earlier
+            # version: replace it. A product can hold only one, so the old one
+            # goes first.
+            try:
+                self.delete(f"/v1/{kind}/{existing['id']}")
+            except SyncError as error:
+                print(f"::warning::review screenshot differs from {REVIEW_SCREENSHOT.relative_to(ROOT)} "
+                      f"but could not be removed, so it was left as it is. Replace it by hand in "
+                      f"App Store Connect. ({error})")
+                return
+            print("  review screenshot: removed the old one")
         reserved = self.post(f"/v1/{kind}", {"data": {
             "type": kind,
             "attributes": {"fileName": REVIEW_SCREENSHOT.name, "fileSize": len(data)},
@@ -309,7 +327,7 @@ class Store:
             self.api.upload(operation, data[operation["offset"]:operation["offset"] + operation["length"]])
         self.patch(f"/v1/{kind}/{reserved['id']}", {"data": {
             "type": kind, "id": reserved["id"],
-            "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+            "attributes": {"uploaded": True, "sourceFileChecksum": checksum}}})
         print("  review screenshot: uploaded")
 
     # Taking a product off sale -------------------------------------------------
