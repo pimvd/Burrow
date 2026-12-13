@@ -6,6 +6,12 @@ import WebKit
 /// The embed's JavaScript player API reports state changes back to the app, so
 /// the playlist can move on when a video ends and a removed or private video can
 /// be skipped without the child ever seeing an error.
+///
+/// When the player itself never arrives, there is nobody to report an error:
+/// Screen Time limiting websites to an allowed list, for one, blocks YouTube's
+/// player page or its video servers and leaves an empty frame. A watchdog turns
+/// that silence into a failure, so the child is not left looking at nothing and
+/// the parent area can say what to allow.
 struct YouTubeWebView: UIViewRepresentable {
     let videoID: String
 
@@ -14,6 +20,10 @@ struct YouTubeWebView: UIViewRepresentable {
 
     /// Called with a parent-facing description when the video cannot play.
     let onFailed: (String) -> Void
+
+    /// Called when YouTube's player could not be loaded at all, so no YouTube
+    /// video will play right now (a blocked website or no connection).
+    let onUnreachable: () -> Void
 
     let onStartedPlaying: () -> Void
     let onPaused: () -> Void
@@ -26,6 +36,7 @@ struct YouTubeWebView: UIViewRepresentable {
         Coordinator(
             onFinished: onFinished,
             onFailed: onFailed,
+            onUnreachable: onUnreachable,
             onStartedPlaying: onStartedPlaying,
             onPaused: onPaused
         )
@@ -58,6 +69,7 @@ struct YouTubeWebView: UIViewRepresentable {
     }
 
     static func dismantleUIView(_ webView: WKWebView, coordinator: Coordinator) {
+        coordinator.stopWatchdog()
         webView.configuration.userContentController.removeScriptMessageHandler(
             forName: Coordinator.messageHandlerName
         )
@@ -71,6 +83,7 @@ struct YouTubeWebView: UIViewRepresentable {
 
         private let onFinished: () -> Void
         private let onFailed: (String) -> Void
+        private let onUnreachable: () -> Void
         private let onStartedPlaying: () -> Void
         private let onPaused: () -> Void
         private var loadedVideoID: String?
@@ -80,14 +93,24 @@ struct YouTubeWebView: UIViewRepresentable {
         /// back, and without this every report would bounce a command back at it.
         private var appliedIsPlaying: Bool?
 
+        /// What the page has reported about the current video so far.
+        private var playerIsReady = false
+        private var hasStartedPlaying = false
+        private var hasReportedFailure = false
+
+        /// Fires when a video that should be playing has not started in time.
+        private var watchdog: Task<Void, Never>?
+
         init(
             onFinished: @escaping () -> Void,
             onFailed: @escaping (String) -> Void,
+            onUnreachable: @escaping () -> Void,
             onStartedPlaying: @escaping () -> Void,
             onPaused: @escaping () -> Void
         ) {
             self.onFinished = onFinished
             self.onFailed = onFailed
+            self.onUnreachable = onUnreachable
             self.onStartedPlaying = onStartedPlaying
             self.onPaused = onPaused
         }
@@ -96,6 +119,13 @@ struct YouTubeWebView: UIViewRepresentable {
         func apply(isPlaying: Bool, to webView: WKWebView) {
             guard appliedIsPlaying != isPlaying else { return }
             appliedIsPlaying = isPlaying
+            // Only a video that is meant to be playing can be late. A pause
+            // before the first frame stops the clock; playing starts it again.
+            if isPlaying {
+                startWatchdog()
+            } else {
+                stopWatchdog()
+            }
             // `player` only exists once the IFrame API has finished loading; a
             // command that arrives before then is dropped rather than throwing.
             let call = isPlaying ? "playVideo" : "pauseVideo"
@@ -110,6 +140,10 @@ struct YouTubeWebView: UIViewRepresentable {
             // A fresh page autoplays, so whatever was pushed into the previous
             // one no longer describes this player.
             appliedIsPlaying = nil
+            playerIsReady = false
+            hasStartedPlaying = false
+            hasReportedFailure = false
+            startWatchdog()
             // The page must claim an origin of its own. Loading it as
             // youtube.com made the embed look like it was framed by YouTube
             // itself, which the player rejects with a 15x error for every
@@ -130,22 +164,35 @@ struct YouTubeWebView: UIViewRepresentable {
             }
 
             switch event {
+            case "ready":
+                playerIsReady = true
             case "ended":
                 onFinished()
             case "playing":
+                hasStartedPlaying = true
+                stopWatchdog()
                 onStartedPlaying()
             case "paused":
                 onPaused()
+            case "unreachable":
+                reportUnreachable()
             case "error":
                 let code = body["code"] as? Int ?? -1
-                onFailed(Self.message(forErrorCode: code))
+                // A script error before the player exists means YouTube's
+                // player code never arrived intact: a blocked or failed load,
+                // not something wrong with this one video.
+                if code == -1 && !playerIsReady {
+                    reportUnreachable()
+                } else {
+                    report(Self.message(forErrorCode: code))
+                }
             default:
                 break
             }
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-            onFailed(error.localizedDescription)
+            report(error.localizedDescription)
         }
 
         func webView(
@@ -153,7 +200,63 @@ struct YouTubeWebView: UIViewRepresentable {
             didFailProvisionalNavigation navigation: WKNavigation!,
             withError error: Error
         ) {
-            onFailed(error.localizedDescription)
+            report(error.localizedDescription)
+        }
+
+        // MARK: - Watchdog
+
+        /// How long a video may take to start before it counts as failed.
+        /// Generous, because a slow connection is not a blocked one.
+        static let startTimeout: Duration = .seconds(20)
+
+        func startWatchdog() {
+            guard !hasStartedPlaying, !hasReportedFailure else { return }
+            watchdog?.cancel()
+            watchdog = Task { [weak self] in
+                try? await Task.sleep(for: Self.startTimeout)
+                guard !Task.isCancelled else { return }
+                self?.watchdogFired()
+            }
+        }
+
+        func stopWatchdog() {
+            watchdog?.cancel()
+            watchdog = nil
+        }
+
+        private func watchdogFired() {
+            watchdog = nil
+            guard !hasStartedPlaying, !hasReportedFailure else { return }
+            // Web content does not run while the app is in the background, so
+            // time spent there says nothing about YouTube. Try again later.
+            guard UIApplication.shared.applicationState == .active else {
+                startWatchdog()
+                return
+            }
+            if playerIsReady {
+                // The player came, the video did not: its picture and sound
+                // come from Google's video servers, which can be blocked on
+                // their own, or this one video is stuck.
+                report(YouTubeSupportNotice.didNotStart)
+            } else {
+                reportUnreachable()
+            }
+        }
+
+        /// Every failure is reported once per video: the playlist moves on at
+        /// the first one, and a late second one would skip the next video too.
+        private func report(_ message: String) {
+            guard !hasReportedFailure else { return }
+            hasReportedFailure = true
+            stopWatchdog()
+            onFailed(message)
+        }
+
+        private func reportUnreachable() {
+            guard !hasReportedFailure else { return }
+            hasReportedFailure = true
+            stopWatchdog()
+            onUnreachable()
         }
 
         /// The YouTube IFrame API error codes, translated into something a
@@ -212,12 +315,14 @@ struct YouTubeWebView: UIViewRepresentable {
             </head>
             <body>
             <div id="player"></div>
-            <script src="https://www.youtube.com/iframe_api"></script>
             <script>
               function post(payload) {
                 window.webkit.messageHandlers.\(messageHandlerName).postMessage(payload);
               }
               var player;
+            </script>
+            <script src="https://www.youtube.com/iframe_api" onerror="post({ event: 'unreachable' })"></script>
+            <script>
 
               // Clearing the caption track is the only thing that actually
               // removes subtitles. `cc_load_policy` does not suppress
@@ -258,7 +363,10 @@ struct YouTubeWebView: UIViewRepresentable {
                     origin: '\(playerOrigin)'
                   },
                   events: {
-                    onReady: function (event) { event.target.playVideo(); },
+                    onReady: function (event) {
+                      post({ event: 'ready' });
+                      event.target.playVideo();
+                    },
                     onStateChange: function (event) {
                       hideCaptions();
                       if (event.data === YT.PlayerState.ENDED) { post({ event: 'ended' }); }

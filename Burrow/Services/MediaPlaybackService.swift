@@ -69,6 +69,13 @@ final class MediaPlaybackService {
     @ObservationIgnored private var playOrder: [UUID] = []
     @ObservationIgnored private var orderIndex = 0
     @ObservationIgnored private var consecutiveFailures = 0
+
+    /// Set when YouTube's player could not be loaded at all. Every later
+    /// YouTube entry of this playlist is then skipped at once instead of each
+    /// waiting out the embed's start timeout in front of the child. Cleared
+    /// when a tile starts, so fixing Screen Time or the connection and opening
+    /// the tile again is enough to try anew.
+    @ObservationIgnored private var youTubeIsUnreachable = false
     @ObservationIgnored private var endObserver: NSObjectProtocol?
     @ObservationIgnored private var failureObserver: NSObjectProtocol?
     @ObservationIgnored private var appleMusicWatchdog: Task<Void, Never>?
@@ -122,6 +129,7 @@ final class MediaPlaybackService {
         hasExhaustedPlaylist = false
         childFacingMessage = nil
         consecutiveFailures = 0
+        youTubeIsUnreachable = false
 
         isShuffling = playlist.shuffle
         repeatMode = playlist.loop ? .all : .off
@@ -305,6 +313,15 @@ final class MediaPlaybackService {
         advance(by: 1, countAsFailure: true)
     }
 
+    /// The embed could not load YouTube's player: a website blocked by Screen
+    /// Time, or no connection. Not this video's fault, so the rest of the
+    /// playlist's YouTube entries are skipped too (see `youTubeIsUnreachable`).
+    func youTubeDidNotLoad() {
+        guard let entry = currentEntry, entry.type == .youtube else { return }
+        youTubeIsUnreachable = true
+        reportFailure(for: entry, message: YouTubeSupportNotice.unreachable)
+    }
+
     func youTubeDidStartPlaying() {
         guard currentEntry?.type == .youtube else { return }
         isPlaying = true
@@ -417,6 +434,10 @@ final class MediaPlaybackService {
                         comment: "Parent-facing media error"
                     )
                 )
+                return
+            }
+            guard !youTubeIsUnreachable else {
+                reportFailure(for: entry, message: YouTubeSupportNotice.unreachable)
                 return
             }
             isPlaying = true

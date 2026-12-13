@@ -9,7 +9,8 @@ import Foundation
 /// pay, rather than on the day it stops.
 ///
 /// The add screen, the purchase screen and `website/support.html` all say this,
-/// so it lives here once and cannot drift between them.
+/// so it lives here once and cannot drift between them. The same goes for the
+/// websites Screen Time has to allow for the player to load at all.
 enum YouTubeSupportNotice {
     /// For a footer under something the parent is doing right now.
     static var short: String {
@@ -37,6 +38,55 @@ enum YouTubeSupportNotice {
             audio and video files, and Apple Music, are not affected.
             """,
             comment: "YouTube support caveat, shown before purchase"
+        )
+    }
+
+    /// The websites YouTube's embedded player needs. Screen Time set to allow
+    /// only listed websites blocks the player unless every one of them is on
+    /// the list; youtube.com alone leaves an empty frame.
+    static let requiredWebsites = [
+        "youtube.com",
+        "youtube-nocookie.com",
+        "googlevideo.com",
+        "ytimg.com",
+        "gstatic.com",
+    ]
+
+    private static var websiteList: String {
+        requiredWebsites.formatted(.list(type: .and))
+    }
+
+    /// For the add screen: what to allow before a child's device can play
+    /// YouTube at all.
+    static var screenTime: String {
+        String(
+            localized: """
+            Does this device limit websites in Screen Time? Then allow \(websiteList), \
+            or YouTube videos stay empty.
+            """,
+            comment: "Screen Time advice under the YouTube link field; the placeholder is a list of websites"
+        )
+    }
+
+    /// Parent-facing error when YouTube's player could not be loaded at all.
+    static var unreachable: String {
+        String(
+            localized: """
+            YouTube could not load. Check the internet connection. If Screen \
+            Time limits websites on this device, allow \(websiteList).
+            """,
+            comment: "Parent-facing media error; the placeholder is a list of websites"
+        )
+    }
+
+    /// Parent-facing error when the player loaded but the video never started.
+    static var didNotStart: String {
+        String(
+            localized: """
+            This video did not start. Check the internet connection. If Screen \
+            Time limits websites on this device, allow \(websiteList).
+            """,
+            comment: "Parent-facing media error; the placeholder is a list of websites"
         )
     }
 }

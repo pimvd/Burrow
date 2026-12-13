@@ -875,5 +875,78 @@
         "La Festa Musicale di Topolino!"
       ]
     ]
+  },
+  {
+    "name": "VaniMani",
+    "type": "video",
+    "ages": "2–7",
+    "owner": "VaniMani",
+    "about": "Brevi storie in italiano con Ivan, Maria, Stephi, Dasha e Alex: animali marini giganti, la paura del buio, lavarsi i denti, aiutarsi a vicenda e mangiare sano.",
+    "source": "il canale ufficiale VaniMani Italiano su YouTube",
+    "icon": "figure.dance",
+    "color": "sand",
+    "image": "OB5xZJ1Pgx8",
+    "items": [
+      [
+        "OB5xZJ1Pgx8",
+        "Animali marini giganti"
+      ],
+      [
+        "47pxWUr1oFU",
+        "Una giornata al parco acquatico"
+      ],
+      [
+        "-kvGyDJk_t0",
+        "Le case di cartone"
+      ],
+      [
+        "sN-TQfT7ba8",
+        "La bacchetta magica fuori controllo"
+      ],
+      [
+        "w7lSY2D8VIM",
+        "Aiutarsi a vicenda è magico"
+      ],
+      [
+        "ywi0MGWJq1o",
+        "Dasha ha paura del buio"
+      ],
+      [
+        "7VbMIJka7-o",
+        "Porzioni giganti e mini snack"
+      ],
+      [
+        "sDHyDp5MuDU",
+        "Dasha non vuole lavarsi i denti"
+      ],
+      [
+        "FEBcIUX-CVI",
+        "Un risveglio magico con la bambola"
+      ],
+      [
+        "aVVoTlI6bD4",
+        "Un camion pieno di scatole ABC"
+      ],
+      [
+        "Gb8ywtvhhmw",
+        "La zia crea vestiti magici"
+      ],
+      [
+        "4Vcz3YMwtYY",
+        "La scienza dei palloncini"
+      ],
+      [
+        "proA5IMFVT4",
+        "Eva impara ad amare la frutta"
+      ],
+      [
+        "QFWvWAccr3s",
+        "Vivere in modo sano"
+      ],
+      [
+        "gSu9UNRqSaU",
+        "Eva costruisce un bus di cartone"
+      ]
+    ]
   }
 ]
