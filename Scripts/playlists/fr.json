@@ -1352,5 +1352,74 @@
         "Chanson : Bon coeur !"
       ]
     ]
+  },
+  {
+    "name": "VaniMani",
+    "type": "video",
+    "ages": "2–7",
+    "owner": "VaniMani",
+    "about": "De petites histoires en français avec Ivan, Maria, Stephi, Dasha et Alex : animaux marins géants, maisons en carton, bonnes manières, partage et routine du matin.",
+    "source": "la chaîne officielle VaniMani Français sur YouTube",
+    "icon": "figure.dance",
+    "color": "sand",
+    "image": "Y5b9mfHRkKY",
+    "items": [
+      [
+        "Y5b9mfHRkKY",
+        "Des animaux marins géants"
+      ],
+      [
+        "1vXaehD0Q0I",
+        "Une maison de rêve en carton"
+      ],
+      [
+        "BOX7By6BJec",
+        "Apprendre à partager"
+      ],
+      [
+        "WLBhRvmUgoc",
+        "La pièce secrète derrière le tableau"
+      ],
+      [
+        "G73L-O1_l5A",
+        "Le mystère du lapin géant"
+      ],
+      [
+        "hgJsxRUdPww",
+        "Un restaurant-jouet"
+      ],
+      [
+        "KU3SJp6HJII",
+        "Bonnes et mauvaises habitudes"
+      ],
+      [
+        "JgZOE1NTvAg",
+        "Bonnes et mauvaises manières"
+      ],
+      [
+        "VInSXubFSH4",
+        "La routine du matin avec une poupée"
+      ],
+      [
+        "-X5gLP7hF0k",
+        "Dasha s'occupe de papa"
+      ],
+      [
+        "qP9nTbefNJA",
+        "Le zoo de jouets prend vie"
+      ],
+      [
+        "qSTOmJJ5dWU",
+        "Le gâteau ours"
+      ],
+      [
+        "WZNs9khu62M",
+        "Un parc aquatique à la maison"
+      ],
+      [
+        "Q3i4xaz_EKg",
+        "Un centre commercial en carton"
+      ]
+    ]
   }
 ]
