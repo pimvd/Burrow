@@ -72,6 +72,7 @@ TEXT = {
         "music": "Music tile", "video": "Video tile", "songs": "songs", "videos": "videos",
         "ages_label": "ages", "from": "from",
         "note": "The free version adds the first three items of a playlist; the unlock adds them all. Everything plays from YouTube, so it needs an internet connection and keeps working only for as long as YouTube allows it. The ages are a rough guide.",
+        "screen_time": "Does the child's iPhone or iPad limit websites in Screen Time? Then allow <em>youtube.com</em>, <em>youtube-nocookie.com</em>, <em>googlevideo.com</em>, <em>ytimg.com</em> and <em>gstatic.com</em> too, or the videos stay empty: <em>Settings → Screen Time → Content &amp; Privacy Restrictions → Web Content</em>.",
         "disclaimer": "Burrow is not affiliated with {owners}. These playlists only point to videos on their own official YouTube channels; the songs and videos belong to them. Tap a title to see it on YouTube first.",
         "or": "or", "home": "Home", "support": "Support", "privacy": "Privacy",
     },
@@ -87,6 +88,7 @@ TEXT = {
         "music": "Muziektegel", "video": "Videotegel", "songs": "liedjes", "videos": "video's",
         "ages_label": "leeftijd", "from": "van",
         "note": "De gratis versie voegt de eerste drie items van een playlist toe; met de ontgrendeling komen ze er allemaal in. Alles speelt af via YouTube, dus er is internet nodig en het werkt zolang YouTube dat toestaat. De leeftijden zijn een ruwe richtlijn.",
+        "screen_time": "Beperkt de iPhone of iPad van je kind websites in Schermtijd? Sta dan ook <em>youtube.com</em>, <em>youtube-nocookie.com</em>, <em>googlevideo.com</em>, <em>ytimg.com</em> en <em>gstatic.com</em> toe, anders blijven de video's leeg: <em>Instellingen → Schermtijd → Beperkingen voor inhoud en privacy → Webcontent</em>.",
         "disclaimer": "Burrow is niet verbonden aan {owners}. Deze playlists verwijzen alleen naar video's op hun eigen officiële YouTube-kanalen; de liedjes en video's zijn van hen. Tik op een titel om hem eerst op YouTube te bekijken.",
         "or": "of", "home": "Home", "support": "Support", "privacy": "Privacy",
     },
@@ -102,6 +104,7 @@ TEXT = {
         "music": "Musikkachel", "video": "Videokachel", "songs": "Lieder", "videos": "Videos",
         "ages_label": "Alter", "from": "von",
         "note": "Die kostenlose Version fügt die ersten drei Titel einer Playlist hinzu, die Freischaltung alle. Alles läuft über YouTube, braucht also eine Internetverbindung und funktioniert nur so lange, wie YouTube es erlaubt. Die Altersangaben sind ein grober Richtwert.",
+        "screen_time": "Beschränkt das iPhone oder iPad deines Kindes Websites in der Bildschirmzeit? Dann erlaube auch <em>youtube.com</em>, <em>youtube-nocookie.com</em>, <em>googlevideo.com</em>, <em>ytimg.com</em> und <em>gstatic.com</em>, sonst bleiben die Videos leer: <em>Einstellungen → Bildschirmzeit → Beschränkungen → Webinhalte</em>.",
         "disclaimer": "Burrow steht in keiner Verbindung zu {owners}. Diese Playlists verweisen nur auf Videos auf deren eigenen offiziellen YouTube-Kanälen; die Lieder und Videos gehören ihnen. Tippe auf einen Titel, um ihn zuerst auf YouTube anzusehen.",
         "or": "oder", "home": "Startseite", "support": "Hilfe", "privacy": "Datenschutz",
     },
@@ -117,6 +120,7 @@ TEXT = {
         "music": "Tuile musique", "video": "Tuile vidéo", "songs": "chansons", "videos": "vidéos",
         "ages_label": "âge", "from": "de",
         "note": "La version gratuite ajoute les trois premiers titres d'une playlist ; le déblocage les ajoute tous. Tout est lu depuis YouTube : il faut une connexion internet, et cela fonctionne tant que YouTube le permet. Les âges sont donnés à titre indicatif.",
+        "screen_time": "L'iPhone ou l'iPad de votre enfant limite-t-il les sites web dans Temps d'écran ? Autorisez alors aussi <em>youtube.com</em>, <em>youtube-nocookie.com</em>, <em>googlevideo.com</em>, <em>ytimg.com</em> et <em>gstatic.com</em>, sinon les vidéos restent vides : <em>Réglages → Temps d'écran → Contenu et confidentialité → Contenu web</em>.",
         "disclaimer": "Burrow n'est pas affilié à {owners}. Ces playlists renvoient uniquement vers des vidéos de leurs propres chaînes YouTube officielles ; les chansons et les vidéos leur appartiennent. Touchez un titre pour le voir d'abord sur YouTube.",
         "or": "ou", "home": "Accueil", "support": "Assistance", "privacy": "Confidentialité",
     },
@@ -132,6 +136,7 @@ TEXT = {
         "music": "Mosaico de música", "video": "Mosaico de vídeo", "songs": "canciones", "videos": "vídeos",
         "ages_label": "edad", "from": "de",
         "note": "La versión gratuita añade los tres primeros elementos de una lista; el desbloqueo los añade todos. Todo se reproduce desde YouTube, así que necesita conexión a internet y funciona mientras YouTube lo permita. Las edades son orientativas.",
+        "screen_time": "¿El iPhone o iPad de tu hijo limita los sitios web en Tiempo de uso? Entonces permite también <em>youtube.com</em>, <em>youtube-nocookie.com</em>, <em>googlevideo.com</em>, <em>ytimg.com</em> y <em>gstatic.com</em>, o los vídeos se quedarán en blanco: <em>Ajustes → Tiempo de uso → Restricciones de contenido y privacidad → Contenido web</em>.",
         "disclaimer": "Burrow no está afiliado a {owners}. Estas listas solo enlazan a vídeos de sus propios canales oficiales de YouTube; las canciones y los vídeos son suyos. Toca un título para verlo primero en YouTube.",
         "or": "ni", "home": "Inicio", "support": "Ayuda", "privacy": "Privacidad",
     },
@@ -147,6 +152,7 @@ TEXT = {
         "music": "Riquadro musica", "video": "Riquadro video", "songs": "canzoni", "videos": "video",
         "ages_label": "età", "from": "da",
         "note": "La versione gratuita aggiunge i primi tre elementi di una playlist; lo sblocco li aggiunge tutti. Tutto viene riprodotto da YouTube, quindi serve una connessione a internet e funziona finché YouTube lo consente. Le età sono indicative.",
+        "screen_time": "L'iPhone o l'iPad di tuo figlio limita i siti web in Tempo di utilizzo? Allora consenti anche <em>youtube.com</em>, <em>youtube-nocookie.com</em>, <em>googlevideo.com</em>, <em>ytimg.com</em> e <em>gstatic.com</em>, altrimenti i video restano vuoti: <em>Impostazioni → Tempo di utilizzo → Restrizioni contenuti e privacy → Contenuti web</em>.",
         "disclaimer": "Burrow non è affiliato a {owners}. Queste playlist rimandano solo a video dei loro canali YouTube ufficiali; le canzoni e i video appartengono a loro. Tocca un titolo per vederlo prima su YouTube.",
         "or": "o", "home": "Home", "support": "Assistenza", "privacy": "Privacy",
     },
@@ -398,6 +404,7 @@ PAGE = """<!DOCTYPE html>
   <div class="bulk" hidden><a class="add" id="add-selected" href="#">{add_selected}<span class="badge"></span></a></div>
 
   <p class="note">{note}</p>
+  <p class="note">{screen_time}</p>
 {sections}
 
   <p class="note">{disclaimer}</p>
@@ -424,7 +431,7 @@ def page(lang):
         store=STORE, badge=BADGE[lang], badge_alt=html.escape(t["badge"]),
         th_playlist=t["playlist"], th_items=t["items"], th_ages=t["ages"],
         rows="\n".join(row(p, t) for p in playlists),
-        note=t["note"],
+        note=t["note"], screen_time=t["screen_time"],
         sections="\n".join(section(p, t) for p in playlists),
         disclaimer=t["disclaimer"].format(owners=html.escape(owners(playlists, t))),
         home=t["home"], support=t["support"], privacy=t["privacy"],
