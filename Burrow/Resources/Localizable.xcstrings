@@ -12442,6 +12442,93 @@
           }
         }
       }
+    },
+    "Does this device limit websites in Screen Time? Then allow %@, or YouTube videos stay empty.": {
+      "comment": "Screen Time advice under the YouTube link field; the placeholder is a list of websites",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beschränkt dieses Gerät Websites in der Bildschirmzeit? Dann erlaube %@, sonst bleiben YouTube-Videos leer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Este dispositivo limita los sitios web en Tiempo de uso? Entonces permite %@, o los vídeos de YouTube se quedarán en blanco."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil limite-t-il les sites web dans Temps d’écran ? Autorisez alors %@, sinon les vidéos YouTube restent vides."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beperkt dit apparaat websites in Schermtijd? Sta dan %@ toe, anders blijven YouTube-video’s leeg."
+          }
+        }
+      }
+    },
+    "This video did not start. Check the internet connection. If Screen Time limits websites on this device, allow %@.": {
+      "comment": "Parent-facing media error; the placeholder is a list of websites",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Video ist nicht gestartet. Prüfe die Internetverbindung. Wenn die Bildschirmzeit auf diesem Gerät Websites beschränkt, erlaube %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este vídeo no se inició. Comprueba la conexión a internet. Si Tiempo de uso limita los sitios web en este dispositivo, permite %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette vidéo n’a pas démarré. Vérifiez la connexion internet. Si Temps d’écran limite les sites web sur cet appareil, autorisez %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze video is niet gestart. Controleer de internetverbinding. Als Schermtijd websites beperkt op dit apparaat, sta dan %@ toe."
+          }
+        }
+      }
+    },
+    "YouTube could not load. Check the internet connection. If Screen Time limits websites on this device, allow %@.": {
+      "comment": "Parent-facing media error; the placeholder is a list of websites",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube konnte nicht geladen werden. Prüfe die Internetverbindung. Wenn die Bildschirmzeit auf diesem Gerät Websites beschränkt, erlaube %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cargar YouTube. Comprueba la conexión a internet. Si Tiempo de uso limita los sitios web en este dispositivo, permite %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube n’a pas pu se charger. Vérifiez la connexion internet. Si Temps d’écran limite les sites web sur cet appareil, autorisez %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube kon niet laden. Controleer de internetverbinding. Als Schermtijd websites beperkt op dit apparaat, sta dan %@ toe."
+          }
+        }
+      }
     }
   },
   "version": "1.1"

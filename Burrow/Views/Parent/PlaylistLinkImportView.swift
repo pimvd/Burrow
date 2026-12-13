@@ -276,7 +276,10 @@ struct PlaylistLinkImportView: View {
                     }
                 } footer: {
                     if selectedLinkIndices.contains(where: { links[$0].items.contains { $0.type == .youtube } }) {
-                        Text(YouTubeSupportNotice.full)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(YouTubeSupportNotice.full)
+                            Text(YouTubeSupportNotice.screenTime)
+                        }
                     }
                 }
             }

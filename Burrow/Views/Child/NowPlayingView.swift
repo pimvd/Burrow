@@ -183,6 +183,7 @@ struct NowPlayingView: View {
                             videoID: videoID,
                             onFinished: { playback.youTubeDidFinish() },
                             onFailed: { playback.youTubeDidFail($0) },
+                            onUnreachable: { playback.youTubeDidNotLoad() },
                             onStartedPlaying: { playback.youTubeDidStartPlaying() },
                             onPaused: { playback.youTubeDidPause() },
                             isPlaying: playback.isPlaying

@@ -218,6 +218,7 @@ struct AddMediaItemView: View {
                     comment: "YouTube explanation"
                 )
                 Text(YouTubeSupportNotice.short)
+                Text(YouTubeSupportNotice.screenTime)
             }
         }
     }
