@@ -112,10 +112,6 @@ Privacy Policy: https://vandijkcloud.nl/Burrow/privacy.html
 **What's New** — this version, up to 4000 characters
 
 • YouTube videos that cannot load no longer leave an empty screen: Burrow moves on to the next item and tells you in the parent area what to allow in Screen Time (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com and gstatic.com).
-• Two ways to unlock everything: an annual plan whose first 14 days are free, or lifetime access bought once. Both work with Family Sharing.
-• Bought Burrow Full before? Nothing changes: you keep everything for good.
-• Started the free trial before this update? It keeps running until its last day.
-• The free version stays, with one profile, five tiles, three items per playlist and two games.
 
 ---
 
@@ -188,10 +184,6 @@ Datenschutz: https://vandijkcloud.nl/Burrow/privacy.html
 **What's New** — this version, up to 4000 characters
 
 • YouTube-Videos, die nicht laden, hinterlassen keinen leeren Bildschirm mehr: Burrow geht zum nächsten Eintrag weiter und sagt dir im Elternbereich, was du in der Bildschirmzeit erlauben musst (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com und gstatic.com).
-• Zwei Wege, alles freizuschalten: ein Jahresabo, dessen erste 14 Tage kostenlos sind, oder lebenslanger Zugang mit einem einzigen Kauf. Beides funktioniert mit der Familienfreigabe.
-• Burrow Full schon gekauft? Es ändert sich nichts: Du behältst alles für immer.
-• Den Gratiszeitraum vor diesem Update begonnen? Er läuft bis zu seinem letzten Tag weiter.
-• Die kostenlose Version bleibt: ein Profil, fünf Kacheln, drei Einträge pro Playlist und zwei Spiele.
 
 ---
 
@@ -264,10 +256,6 @@ Privacidad: https://vandijkcloud.nl/Burrow/privacy.html
 **What's New** — this version, up to 4000 characters
 
 • Los vídeos de YouTube que no cargan ya no dejan la pantalla en blanco: Burrow pasa al siguiente elemento y te indica en la zona de padres qué permitir en Tiempo de uso (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com y gstatic.com).
-• Dos formas de desbloquearlo todo: un plan anual con los primeros 14 días gratis, o el acceso de por vida con una sola compra. Ambos funcionan con En familia.
-• ¿Ya compraste Burrow Full? No cambia nada: lo conservas todo para siempre.
-• ¿Empezaste la prueba gratuita antes de esta actualización? Sigue hasta su último día.
-• La versión gratuita se queda: un perfil, cinco mosaicos, tres elementos por lista y dos juegos.
 
 ---
 
@@ -340,10 +328,6 @@ Confidentialité : https://vandijkcloud.nl/Burrow/privacy.html
 **What's New** — this version, up to 4000 characters
 
 • Les vidéos YouTube qui ne se chargent pas ne laissent plus un écran vide : Burrow passe à l'élément suivant et vous indique dans l'espace parents ce qu'il faut autoriser dans Temps d'écran (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com et gstatic.com).
-• Deux façons de tout débloquer : une formule annuelle dont les 14 premiers jours sont gratuits, ou l'accès à vie en un seul achat. Les deux fonctionnent avec le partage familial.
-• Vous aviez acheté Burrow Full ? Rien ne change : vous gardez tout pour de bon.
-• Vous aviez commencé l'essai gratuit avant cette mise à jour ? Il continue jusqu'à son dernier jour.
-• La version gratuite reste : un profil, cinq tuiles, trois éléments par liste et deux jeux.
 
 ---
 
@@ -416,10 +400,6 @@ Privacy: https://vandijkcloud.nl/Burrow/privacy.html
 **What's New** — this version, up to 4000 characters
 
 • YouTube-video's die niet laden laten geen leeg scherm meer achter: Burrow gaat door naar het volgende onderdeel en vertelt je in het ouderdeel wat je in Schermtijd moet toestaan (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com en gstatic.com).
-• Twee manieren om alles te ontgrendelen: een jaarabonnement waarvan de eerste 14 dagen gratis zijn, of levenslange toegang met één aankoop. Beide werken met Delen met gezin.
-• Burrow Full al gekocht? Er verandert niets: je houdt alles voorgoed.
-• De gratis proefperiode vóór deze update gestart? Die loopt door tot de laatste dag.
-• De gratis versie blijft: één profiel, vijf tegels, drie onderdelen per afspeellijst en twee spelletjes.
 
 ---
 
