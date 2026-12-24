@@ -1,6 +1,44 @@
 import SwiftUI
 import WebKit
 
+/// Where the child's YouTube player may go: nowhere but its own page.
+///
+/// The touch layer over the player already keeps taps away from YouTube's
+/// links. This is the second lock, for a tap that gets past it or a page that
+/// tries to move by itself.
+enum YouTubePlayerNavigation {
+    /// The origin the player page is served under. Must not be a YouTube
+    /// domain, or the embed is treated as framed by YouTube itself.
+    static let origin = "https://localhost"
+
+    enum Target {
+        /// The page itself.
+        case mainFrame
+        /// A frame inside the page, such as YouTube's embed.
+        case subframe
+        /// A new window or tab.
+        case newWindow
+    }
+
+    static func isAllowed(_ url: URL?, target: Target, isLink: Bool) -> Bool {
+        guard !isLink else { return false }
+        switch target {
+        case .mainFrame:
+            // Only the page Burrow loads itself, and the empty one that
+            // replaces it when the player closes.
+            guard let url else { return false }
+            return url.absoluteString == "about:blank"
+                || (url.scheme == "https" && url.host() == "localhost")
+        case .subframe:
+            // The embed loads itself, and frames of its own, from hosts that
+            // are YouTube's to choose; refusing one could break playback.
+            return true
+        case .newWindow:
+            return false
+        }
+    }
+}
+
 /// Plays a YouTube video through the official inline embed.
 ///
 /// The embed's JavaScript player API reports state changes back to the app, so
@@ -150,7 +188,7 @@ struct YouTubeWebView: UIViewRepresentable {
             // video. `localhost` is a legitimate secure origin.
             webView.loadHTMLString(
                 Self.playerHTML(videoID: videoID),
-                baseURL: URL(string: Self.playerOrigin)
+                baseURL: URL(string: YouTubePlayerNavigation.origin)
             )
         }
 
@@ -189,6 +227,24 @@ struct YouTubeWebView: UIViewRepresentable {
             default:
                 break
             }
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            decidePolicyFor navigationAction: WKNavigationAction
+        ) async -> WKNavigationActionPolicy {
+            let target: YouTubePlayerNavigation.Target
+            if let frame = navigationAction.targetFrame {
+                target = frame.isMainFrame ? .mainFrame : .subframe
+            } else {
+                target = .newWindow
+            }
+            let isAllowed = YouTubePlayerNavigation.isAllowed(
+                navigationAction.request.url,
+                target: target,
+                isLink: navigationAction.navigationType == .linkActivated
+            )
+            return isAllowed ? .allow : .cancel
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
@@ -291,10 +347,6 @@ struct YouTubeWebView: UIViewRepresentable {
             }
         }
 
-        /// The origin the player page is served under. Must not be a YouTube
-        /// domain, or the embed is treated as framed by YouTube itself.
-        private static let playerOrigin = "https://localhost"
-
         /// Privacy-enhanced host: no cookies are set until the child actually
         /// plays something.
         private static let playerHost = "https://www.youtube-nocookie.com"
@@ -360,7 +412,7 @@ struct YouTubeWebView: UIViewRepresentable {
                     modestbranding: 1,
                     iv_load_policy: 3,
                     cc_load_policy: 0,
-                    origin: '\(playerOrigin)'
+                    origin: '\(YouTubePlayerNavigation.origin)'
                   },
                   events: {
                     onReady: function (event) {
