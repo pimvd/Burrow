@@ -8,15 +8,24 @@ struct TrashView: View {
 
     @Query(sort: \Tile.trashedAt, order: .reverse) private var allTiles: [Tile]
 
+    @Query(sort: \ChildProfile.sortOrder) private var profiles: [ChildProfile]
+
     @State private var isConfirmingEmpty = false
 
     private var trashedTiles: [Tile] {
         allTiles.filter(\.isTrashed)
     }
 
+    /// The trash, plus tiles that were restored after their profile was deleted
+    /// and have been in no list since. They never expire, and emptying the trash
+    /// leaves them alone.
+    private var listedTiles: [Tile] {
+        trashedTiles + allTiles.filter { !$0.isTrashed && TrashService.isStranded($0, profiles: profiles) }
+    }
+
     var body: some View {
         List {
-            ForEach(trashedTiles) { tile in
+            ForEach(listedTiles) { tile in
                 HStack(spacing: 12) {
                     TileImageView(
                         tileID: tile.id,
@@ -32,22 +41,24 @@ struct TrashView: View {
                         Text(tile.title)
                             .font(.headline)
 
-                        Text(
-                            "\(TrashService.daysRemaining(for: tile)) days left",
-                            comment: "Trash retention countdown"
-                        )
+                        Group {
+                            if tile.isTrashed {
+                                Text(
+                                    "\(TrashService.daysRemaining(for: tile)) days left",
+                                    comment: "Trash retention countdown"
+                                )
+                            } else {
+                                Text("Its profile was deleted", comment: "Tile without a profile, listed in the trash")
+                            }
+                        }
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     }
 
                     Spacer(minLength: 0)
 
-                    Button {
-                        restore(tile)
-                    } label: {
-                        Text("Restore", comment: "Restore a tile from the trash")
-                    }
-                    .buttonStyle(.bordered)
+                    restoreControl(for: tile)
+                        .buttonStyle(.bordered)
                 }
                 .padding(.vertical, 2)
                 .swipeActions(edge: .trailing) {
@@ -75,7 +86,7 @@ struct TrashView: View {
             }
         }
         .overlay {
-            if trashedTiles.isEmpty {
+            if listedTiles.isEmpty {
                 ContentUnavailableView {
                     Label(
                         String(localized: "The trash is empty", comment: "Empty trash"),
@@ -115,8 +126,34 @@ struct TrashView: View {
         }
     }
 
-    private func restore(_ tile: Tile) {
-        tile.restoreFromTrash()
+    /// A tile whose profile is gone needs a new one, or it would come back
+    /// somewhere nobody can see it.
+    @ViewBuilder
+    private func restoreControl(for tile: Tile) -> some View {
+        if profiles.contains(where: { $0.id == tile.ownerProfileID }) {
+            Button {
+                restore(tile)
+            } label: {
+                Text("Restore", comment: "Restore a tile from the trash")
+            }
+        } else {
+            Menu {
+                ForEach(profiles) { profile in
+                    Button {
+                        restore(tile, newOwner: profile)
+                    } label: {
+                        Text(verbatim: profile.name)
+                    }
+                }
+            } label: {
+                Text("Restore", comment: "Restore a tile from the trash")
+            }
+            .disabled(profiles.isEmpty)
+        }
+    }
+
+    private func restore(_ tile: Tile, newOwner: ChildProfile? = nil) {
+        TrashService.restore(tile, newOwner: newOwner)
         ModelSaver.save(modelContext, describing: "restoring a tile")
     }
 

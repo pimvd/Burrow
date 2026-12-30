@@ -17,6 +17,11 @@ enum ModelContainerFactory {
     /// tell the parent that their content is staying on this device.
     private(set) static var isCloudBacked = false
 
+    /// Whether neither the synced nor the local store could be opened, so the app
+    /// runs on an empty store in memory. The parent's content is still on disk,
+    /// but nothing of it shows and nothing added now would be kept.
+    private(set) static var isStoreUnavailable = false
+
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {
         let schema = Schema(versionedSchema: BurrowSchemaV1.self)
 
@@ -60,6 +65,7 @@ enum ModelContainerFactory {
                 configurations: [configuration]
             )
             isCloudBacked = cloudBacked
+            isStoreUnavailable = false
             return container
         } catch {
             logger.error("Could not open the synced store: \(error.localizedDescription, privacy: .public)")
@@ -73,19 +79,22 @@ enum ModelContainerFactory {
                         isStoredInMemoryOnly: false,
                         cloudKitDatabase: .none
                     )
-                    return try ModelContainer(
+                    let container = try ModelContainer(
                         for: schema,
                         migrationPlan: BurrowMigrationPlan.self,
                         configurations: [localConfiguration]
                     )
+                    isStoreUnavailable = false
+                    return container
                 } catch {
                     logger.error("Could not open the local store either: \(error.localizedDescription, privacy: .public)")
                 }
             }
 
             // A container is required for the app to function at all. An
-            // in-memory store keeps the app usable for the current launch and
-            // is the last resort before crashing.
+            // in-memory store is the last resort before crashing. The app shows
+            // `StoreUnavailableView` on it rather than an empty first launch.
+            isStoreUnavailable = true
             do {
                 let memoryConfiguration = ModelConfiguration(
                     schema: schema,

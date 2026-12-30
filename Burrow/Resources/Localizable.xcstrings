@@ -12529,6 +12529,93 @@
           }
         }
       }
+    },
+    "Your tiles cannot be opened right now": {
+      "comment": "Store could not be opened, title",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Kacheln können gerade nicht geöffnet werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus mosaicos no se pueden abrir en este momento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos tuiles ne peuvent pas être ouvertes pour le moment"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je tegels kunnen nu niet worden geopend"
+          }
+        }
+      }
+    },
+    "Nothing has been deleted. Check that this device has free storage, then try again or restart it. Do not delete Burrow.": {
+      "comment": "Store could not be opened, explanation",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurde nichts gelöscht. Prüfe, ob auf diesem Gerät noch Speicher frei ist, und versuche es erneut oder starte es neu. Lösche Burrow nicht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha eliminado nada. Comprueba que quede espacio libre en este dispositivo y vuelve a intentarlo o reinícialo. No elimines Burrow."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n’a été supprimé. Vérifiez qu’il reste de l’espace sur cet appareil, puis réessayez ou redémarrez-le. Ne supprimez pas Burrow."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is niets verwijderd. Kijk of dit apparaat nog vrije opslag heeft en probeer het opnieuw, of start het apparaat opnieuw op. Verwijder Burrow niet."
+          }
+        }
+      }
+    },
+    "Its profile was deleted": {
+      "comment": "Tile without a profile, listed in the trash",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Profil wurde gelöscht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su perfil se eliminó"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son profil a été supprimé"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het profiel is verwijderd"
+          }
+        }
+      }
     }
   },
   "version": "1.1"
