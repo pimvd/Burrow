@@ -18,6 +18,7 @@ struct TileEditorView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(StoreManager.self) private var store
 
     @State private var tile: Tile?
@@ -34,6 +35,9 @@ struct TileEditorView: View {
     @State private var errorMessage: String?
     @State private var limitMessage: String?
 
+    /// Set once the parent saved or cancelled, so closing has nothing left to do.
+    @State private var isFinished = false
+
     private var category: TileCategory {
         switch mode {
         case .create(let category, _): return category
@@ -44,6 +48,11 @@ struct TileEditorView: View {
     private var isCreating: Bool {
         if case .create = mode { return true }
         return false
+    }
+
+    /// Whether a new tile holds anything worth keeping.
+    private var draftHasContent: Bool {
+        !title.trimmingCharacters(in: .whitespaces).isEmpty || !imageData.isEmpty || !mediaItems.isEmpty
     }
 
     private var mediaItems: [MediaItem] { tile?.orderedMediaItems ?? [] }
@@ -232,6 +241,14 @@ struct TileEditorView: View {
             await loadSelectedPhoto()
         }
         .onAppear(perform: prepare)
+        // A stray swipe must not throw a new tile away; Cancel does that.
+        .interactiveDismissDisabled(isCreating && draftHasContent)
+        // Leaving the app locks the parent area, which closes this editor
+        // without Save or Cancel: typically a parent fetching a link elsewhere.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { keepDraft() }
+        }
+        .onDisappear(perform: closeDraft)
     }
 
     // MARK: - Playlist
@@ -457,10 +474,41 @@ struct TileEditorView: View {
             errorMessage = error.localizedDescription
             return
         }
+        isFinished = true
         dismiss()
     }
 
+    /// Stores a new tile as it stands, so it is in the list when the parent
+    /// comes back.
+    private func keepDraft() {
+        guard isCreating, !isFinished, let tile, draftHasContent else { return }
+        let trimmed = title.trimmingCharacters(in: .whitespaces)
+        // A tile without a title reads as an abandoned draft and is unreadable
+        // in the list, so it gets the name of its type.
+        tile.title = trimmed.isEmpty ? category.localizedTitle : trimmed
+        tile.imageData = imageData
+        tile.loopPlaylist = loopPlaylist
+        tile.isHidden = isHidden
+        tile.lastModified = Date()
+        TileImageCache.shared.invalidate(tileID: tile.id)
+        ModelSaver.save(modelContext, describing: "keeping an unfinished tile")
+    }
+
+    /// The editor went away without Save or Cancel: keep what was made, and
+    /// leave no empty placeholder behind.
+    private func closeDraft() {
+        guard isCreating, !isFinished, let tile else { return }
+        if draftHasContent {
+            keepDraft()
+        } else {
+            TrashService.permanentlyDelete(tile, in: modelContext)
+            ModelSaver.save(modelContext, describing: "discarding an empty new tile")
+        }
+        isFinished = true
+    }
+
     private func cancel() {
+        isFinished = true
         if isCreating, let tile {
             // Remove the placeholder tile and anything already attached to it.
             TrashService.permanentlyDelete(tile, in: modelContext)

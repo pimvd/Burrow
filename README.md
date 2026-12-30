@@ -181,6 +181,12 @@ player, and lives behind the parental gate like the rest of the parent area.
 **Deleting is reversible for 14 days.** `TrashService` soft-deletes tiles and
 purges expired ones on launch, taking their media files, their usage rows and
 any sharing references with them.
+A tile whose profile was deleted is restored to a profile the parent picks, and
+one that ended up without a profile is listed in the trash screen too.
+
+**An unopened store is not an empty one.** When neither the synced nor the local
+store opens, the app shows `StoreUnavailableView` and tries again whenever it
+comes forward, rather than looking like a fresh install.
 
 **CloudKit conflicts are surfaced, not merged silently.** Every model carries a
 `lastModified` stamp. Editors snapshot it when they open and compare on save; if
