@@ -10153,6 +10153,35 @@
         }
       }
     },
+    "Video progress": {
+      "comment": "Accessibility label of the bar showing how far a video is",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videofortschritt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progreso del vídeo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progression de la vidéo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voortgang van de video"
+          }
+        }
+      }
+    },
     "Video unavailable — it was removed or made private.": {
       "comment": "YouTube embed error",
       "localizations": {

@@ -66,6 +66,10 @@ struct YouTubeWebView: UIViewRepresentable {
     let onStartedPlaying: () -> Void
     let onPaused: () -> Void
 
+    /// Called about twice a second while the video moves. Left out where only
+    /// the sound is used.
+    var onProgress: (PlaybackProgress) -> Void = { _ in }
+
     /// Drives the embed. The IFrame player can only be paused by calling into
     /// its JavaScript API, so the transport state has to be pushed in here.
     let isPlaying: Bool
@@ -76,7 +80,8 @@ struct YouTubeWebView: UIViewRepresentable {
             onFailed: onFailed,
             onUnreachable: onUnreachable,
             onStartedPlaying: onStartedPlaying,
-            onPaused: onPaused
+            onPaused: onPaused,
+            onProgress: onProgress
         )
     }
 
@@ -124,6 +129,7 @@ struct YouTubeWebView: UIViewRepresentable {
         private let onUnreachable: () -> Void
         private let onStartedPlaying: () -> Void
         private let onPaused: () -> Void
+        private let onProgress: (PlaybackProgress) -> Void
         private var loadedVideoID: String?
 
         /// The transport state last pushed into the embed, so a command is only
@@ -144,13 +150,15 @@ struct YouTubeWebView: UIViewRepresentable {
             onFailed: @escaping (String) -> Void,
             onUnreachable: @escaping () -> Void,
             onStartedPlaying: @escaping () -> Void,
-            onPaused: @escaping () -> Void
+            onPaused: @escaping () -> Void,
+            onProgress: @escaping (PlaybackProgress) -> Void
         ) {
             self.onFinished = onFinished
             self.onFailed = onFailed
             self.onUnreachable = onUnreachable
             self.onStartedPlaying = onStartedPlaying
             self.onPaused = onPaused
+            self.onProgress = onProgress
         }
 
         /// Pushes the transport state into the embed's JavaScript player.
@@ -212,6 +220,12 @@ struct YouTubeWebView: UIViewRepresentable {
                 onStartedPlaying()
             case "paused":
                 onPaused()
+            case "progress":
+                if let elapsed = body["elapsed"] as? Double,
+                   let duration = body["duration"] as? Double,
+                   let progress = PlaybackProgress(elapsed: elapsed, duration: duration) {
+                    onProgress(progress)
+                }
             case "unreachable":
                 reportUnreachable()
             case "error":
@@ -398,6 +412,19 @@ struct YouTubeWebView: UIViewRepresentable {
                 }, 700);
               }
 
+              // The player has no event for its position, so it is asked. Only a
+              // change is reported, which keeps a paused video quiet.
+              var lastElapsed = -1;
+              function reportProgress() {
+                try {
+                  var elapsed = player.getCurrentTime();
+                  var duration = player.getDuration();
+                  if (!(duration > 0) || elapsed === lastElapsed) { return; }
+                  lastElapsed = elapsed;
+                  post({ event: 'progress', elapsed: elapsed, duration: duration });
+                } catch (e) {}
+              }
+
               function onYouTubeIframeAPIReady() {
                 player = new YT.Player('player', {
                   host: '\(playerHost)',
@@ -417,6 +444,7 @@ struct YouTubeWebView: UIViewRepresentable {
                   events: {
                     onReady: function (event) {
                       post({ event: 'ready' });
+                      setInterval(reportProgress, 500);
                       event.target.playVideo();
                     },
                     onStateChange: function (event) {

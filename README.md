@@ -110,6 +110,12 @@ time ran out, or a playlist that had already failed its way to the end, is not
 handed back at all. The rebuild rides on the existing `playToken`, the same
 mechanism that lets a repeat restart an embed.
 
+**A video shows how far it is.** `VideoProgressBar` sits above the transport row
+whenever a picture is playing: a bar for the child, with the elapsed and total
+time beside it. It cannot be dragged, and in landscape it comes and goes with the
+other controls. Local video is read from the player; the YouTube embed reports
+its own position.
+
 **A video can be locked against touches.** A padlock sits in the player's header
 whenever a picture is playing. One tap and the player stops answering touches at
 all: the close button, the transport row and the picture itself all go quiet, so

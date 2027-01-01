@@ -41,6 +41,10 @@ final class MediaPlaybackService {
     /// player falls back to the tile picture.
     private(set) var currentArtwork: UIImage?
 
+    /// How far the current video is. `nil` until its length is known, and for
+    /// entries without a picture. Stays at its last value when a playlist ends.
+    private(set) var progress: PlaybackProgress?
+
     /// Changes every time an entry starts, including when the same entry comes
     /// round again. Views key their YouTube web view on it so a repeat actually
     /// restarts the embed instead of leaving a finished player on screen.
@@ -152,6 +156,7 @@ final class MediaPlaybackService {
         stopAllEngines()
         playlist = nil
         currentEntry = nil
+        progress = nil
         isPlaying = false
         childFacingMessage = nil
         hasExhaustedPlaylist = false
@@ -334,6 +339,31 @@ final class MediaPlaybackService {
         updateNowPlayingInfo()
     }
 
+    /// The embed reported its position. `token` is the `playToken` the embed was
+    /// built for, so a last report from the previous video is not taken for this
+    /// one's.
+    func youTubeDidReportProgress(_ reported: PlaybackProgress, token: UUID) {
+        guard currentEntry?.type == .youtube, token == playToken else { return }
+        progress = reported
+    }
+
+    // MARK: - Progress
+
+    /// Reads the position of a local video from the player. Called by the
+    /// progress bar while it is on screen, so nothing is sampled otherwise.
+    func refreshLocalVideoProgress() {
+        guard currentEntry?.type == .localVideo,
+              let item = queuePlayer.currentItem,
+              let current = PlaybackProgress(
+                  elapsed: item.currentTime().seconds,
+                  duration: item.duration.seconds
+              ),
+              current != progress else {
+            return
+        }
+        progress = current
+    }
+
     // MARK: - Play order
 
     private static func makePlayOrder(entries: [PlaybackEntry], shuffled: Bool) -> [UUID] {
@@ -413,6 +443,7 @@ final class MediaPlaybackService {
         }
 
         currentEntry = entry
+        progress = nil
         playToken = UUID()
         // Whatever the app was away from, this is playback starting for real —
         // so the suspension is over however we arrived here, `next` included.
