@@ -179,6 +179,7 @@ struct NowPlayingView: View {
 
                 case .youtube:
                     if tile.category.showsYouTubeVideo, let videoID = entry.youtubeVideoID {
+                        let token = playback.playToken
                         YouTubeWebView(
                             videoID: videoID,
                             onFinished: { playback.youTubeDidFinish() },
@@ -186,9 +187,10 @@ struct NowPlayingView: View {
                             onUnreachable: { playback.youTubeDidNotLoad() },
                             onStartedPlaying: { playback.youTubeDidStartPlaying() },
                             onPaused: { playback.youTubeDidPause() },
+                            onProgress: { playback.youTubeDidReportProgress($0, token: token) },
                             isPlaying: playback.isPlaying
                         )
-                        .id(playback.playToken)
+                        .id(token)
                         .aspectRatio(16 / 9, contentMode: .fit)
                         // The child must never reach the embed itself: a tap
                         // on it would pause YouTube behind the app's back, and
@@ -274,6 +276,10 @@ struct NowPlayingView: View {
 
     private var footer: some View {
         VStack(spacing: 16) {
+            if isShowingVideo {
+                VideoProgressBar(tint: profile.theme.tint)
+            }
+
             HStack(spacing: 36) {
                 transportButton(systemImage: "backward.fill", label: String(localized: "Previous", comment: "Transport button")) {
                     playback.previous()
