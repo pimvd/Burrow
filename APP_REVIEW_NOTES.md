@@ -3,7 +3,7 @@
 
 # App Review Notes — Burrow
 
-Version 1.2.1: bug fixes only (YouTube videos that cannot load, tiles that seemed to disappear). Purchases are unchanged from 1.2.
+Version 1.2.2: the video player shows how long a video lasts and how far along it is. Purchases are unchanged from 1.2.
 
 Burrow is a media player for young children that plays only what a parent puts into it. A parent creates "tiles" — each is one playlist, music or video — and fills them with audio/video files from the device, Apple Music songs, or YouTube links. The child sees only those tiles: no search, no browsing, no recommendations, no way to reach anything the parent did not add. There is no account or sign-in, so no demo account applies. Localized in English, German, Spanish, French and Dutch.
 
