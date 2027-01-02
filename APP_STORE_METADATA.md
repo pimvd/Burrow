@@ -14,7 +14,7 @@ length-checked.
 - iCloud container: `iCloud.com.pvd.burrow`
 - Primary language: English (U.S.)
 - Localizations: English, German (de-DE), Spanish (es-ES), French (fr-FR), Dutch (nl-NL) — matches the in-app languages
-- Current version: `1.2.1` (`MARKETING_VERSION`). The build number is not set by hand; it is stamped from the git commit count by the *Set Build Number From Git* build phase — never edit `CURRENT_PROJECT_VERSION`
+- Current version: `1.2.2` (`MARKETING_VERSION`). The build number is not set by hand; it is stamped from the git commit count by the *Set Build Number From Git* build phase — never edit `CURRENT_PROJECT_VERSION`
 - Minimum OS: iOS 17.0
 - Category candidate: Education (secondary: Entertainment) — **see the Kids Category note under Review Information**
 - Availability: worldwide
@@ -111,10 +111,7 @@ Privacy Policy: https://vandijkcloud.nl/Burrow/privacy.html
 
 **What's New** — this version, up to 4000 characters
 
-• New tiles are kept when you leave the app while making them.
-• A tile restored from the trash after its profile was deleted now goes to a profile you choose, and tiles that went missing this way are back in the trash screen.
-• If Burrow cannot open your tiles, it now says so and tries again, instead of looking empty.
-• YouTube videos that cannot load no longer leave an empty screen: Burrow moves on to the next item and tells you in the parent area what to allow in Screen Time (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com and gstatic.com).
+• Videos now show how long they last and how far along they are: a bar your child can follow, with the times beside it.
 
 ---
 
@@ -186,10 +183,7 @@ Datenschutz: https://vandijkcloud.nl/Burrow/privacy.html
 
 **What's New** — this version, up to 4000 characters
 
-• Neue Kacheln bleiben erhalten, wenn du die App beim Erstellen verlässt.
-• Stellst du eine Kachel wieder her, deren Profil gelöscht wurde, wählst du jetzt ein Profil dafür. So verschwundene Kacheln findest du wieder im Papierkorb.
-• Kann Burrow deine Kacheln nicht öffnen, sagt es das jetzt und versucht es erneut, statt leer zu wirken.
-• YouTube-Videos, die nicht laden, hinterlassen keinen leeren Bildschirm mehr: Burrow geht zum nächsten Eintrag weiter und sagt dir im Elternbereich, was du in der Bildschirmzeit erlauben musst (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com und gstatic.com).
+• Videos zeigen jetzt, wie lang sie sind und wie weit sie schon sind: ein Balken, dem dein Kind folgen kann, mit den Zeiten daneben.
 
 ---
 
@@ -261,10 +255,7 @@ Privacidad: https://vandijkcloud.nl/Burrow/privacy.html
 
 **What's New** — this version, up to 4000 characters
 
-• Los mosaicos nuevos se conservan si sales de la app mientras los creas.
-• Al restaurar un mosaico cuyo perfil se eliminó, ahora eliges a qué perfil va. Los que desaparecieron así vuelven a estar en la papelera.
-• Si Burrow no puede abrir tus mosaicos, ahora te lo dice y lo intenta de nuevo, en lugar de parecer vacío.
-• Los vídeos de YouTube que no cargan ya no dejan la pantalla en blanco: Burrow pasa al siguiente elemento y te indica en la zona de padres qué permitir en Tiempo de uso (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com y gstatic.com).
+• Los vídeos muestran ahora cuánto duran y por dónde van: una barra que tu hijo puede seguir, con los tiempos al lado.
 
 ---
 
@@ -336,10 +327,7 @@ Confidentialité : https://vandijkcloud.nl/Burrow/privacy.html
 
 **What's New** — this version, up to 4000 characters
 
-• Les nouvelles tuiles sont conservées si vous quittez l'app pendant leur création.
-• Quand vous restaurez une tuile dont le profil a été supprimé, vous choisissez désormais son nouveau profil. Les tuiles disparues ainsi sont de retour dans la corbeille.
-• Si Burrow ne peut pas ouvrir vos tuiles, il le dit maintenant et réessaie, au lieu de sembler vide.
-• Les vidéos YouTube qui ne se chargent pas ne laissent plus un écran vide : Burrow passe à l'élément suivant et vous indique dans l'espace parents ce qu'il faut autoriser dans Temps d'écran (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com et gstatic.com).
+• Les vidéos affichent maintenant leur durée et leur progression : une barre que votre enfant peut suivre, avec les temps à côté.
 
 ---
 
@@ -411,10 +399,7 @@ Privacy: https://vandijkcloud.nl/Burrow/privacy.html
 
 **What's New** — this version, up to 4000 characters
 
-• Nieuwe tegels blijven bewaard als je de app verlaat terwijl je ze maakt.
-• Zet je een tegel terug waarvan het profiel is verwijderd, dan kies je nu bij welk profiel hij komt. Tegels die zo zoek waren geraakt, staan weer in de prullenbak.
-• Kan Burrow je tegels niet openen, dan zegt het dat nu en probeert het opnieuw, in plaats van leeg te lijken.
-• YouTube-video's die niet laden laten geen leeg scherm meer achter: Burrow gaat door naar het volgende onderdeel en vertelt je in het ouderdeel wat je in Schermtijd moet toestaan (youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com en gstatic.com).
+• Bij video's zie je nu hoe lang ze duren en hoe ver ze zijn: een balk die je kind kan volgen, met de tijden ernaast.
 
 ---
 
